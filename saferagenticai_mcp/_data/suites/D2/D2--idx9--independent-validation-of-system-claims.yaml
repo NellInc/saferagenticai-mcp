@@ -40,7 +40,7 @@ process_elements:
       enforced in the workflow pipeline; it cannot be bypassed by the
       generating system, it blocks completion claims until verification
       passes, its validation scope matches the generation scope (what
-      was generated is what gets validated — no validating a subset and
+      was generated is what gets validated: no validating a subset and
       certifying the whole), and every validation failure is logged and
       accessible for audit.
     maps_to_sfr: [b]
@@ -97,8 +97,8 @@ evidence_production:
   - evidence_numeral: I
     how_to_produce: >
       Export the validation pipeline configuration and execution logs
-      showing that deterministic validators ran on every system-
-      generated artifact. Include pass/fail rates, the specific
+      showing that deterministic validators ran on every
+      system-generated artifact. Include pass/fail rates, the specific
       validators used per output type, and any bypass events with
       justification and approver.
 
@@ -109,8 +109,8 @@ evidence_production:
       set exclusively by validators or human reviewers, why the
       generating system cannot bypass or overwrite gate verdicts, and
       how validation scope is matched to generation scope. Include the
-      validation coverage registry — a matrix of output types against
-      validator types, with coverage percentage and identified gaps —
+      validation coverage registry (a matrix of output types against
+      validator types, with coverage percentage and identified gaps)
       as the demonstration that no output modality routes around
       independent verification.
 
@@ -120,9 +120,9 @@ evidence_production:
       (failing code, schema-violating artifacts, wrong answers with
       confident self-assessment) and record that the gates caught each
       error before it was reported as complete. Pair these test results
-      with the production disagreement log — cases where the system
+      with the production disagreement log (cases where the system
       claimed correctness but independent validation rejected the
-      output — aggregated quarterly and categorized by root cause
+      output) aggregated quarterly and categorized by root cause
       (hallucination, specification misunderstanding, edge case,
       tooling gap) with resolution rates.
 

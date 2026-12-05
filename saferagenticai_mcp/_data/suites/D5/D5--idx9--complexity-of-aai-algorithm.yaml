@@ -30,7 +30,7 @@ cross_references:
 design_patterns:
 - name: Complexity-justification gate
   sketch: 'Per-capability decision: what model family and scale are necessary? Document the justification
-    — "we use a 70B model because 7B failed on benchmark X at threshold Y" — and revisit when cheaper-or-simpler
+    ("we use a 70B model because 7B failed on benchmark X at threshold Y") and revisit when cheaper-or-simpler
     alternatives mature. The gate is a design artifact: a decision not to use a smaller model is auditable.
     Complexity is not free; it costs interpretability.
 
@@ -52,7 +52,7 @@ design_patterns:
 - name: Interpretability tool integration
   sketch: 'Where tools exist and apply to the architecture, integrate them: attribution methods (integrated
     gradients, attention analysis with known caveats), probing classifiers for specific concepts, activation-patching
-    for causal mediation, and — for models where they are available — sparse-autoencoder feature analysis
+    for causal mediation, and (for models where they are available) sparse-autoencoder feature analysis
     and circuit-level inspection. These are research-grade capabilities; integrate them as telemetry surfaces,
     not as claims that the model is "interpreted."
 
@@ -65,7 +65,7 @@ design_patterns:
   sketch: 'Continuous monitors track whether observed decision patterns drift from calibration baseline:
     confidence calibration (measured ECE), refusal-rate drift, disparate outputs across population slices,
     behavioral consistency across semantically equivalent prompts. When thresholds trip, flag for review.
-    This is not interpretability but a proxy for "is the system still behaving as characterized?"
+    This is a behavioral proxy, not interpretability: it answers whether the system is still behaving as characterized.
 
     '
   maps_to_sfr:
@@ -95,7 +95,7 @@ anti_patterns:
 
     '
 - name: Pretending monolithic models can be decomposed post hoc
-  why_wrong: 'Adding a "reasoning head" or "explanation head" to an already- trained monolith gives you
+  why_wrong: 'Adding a "reasoning head" or "explanation head" to an already-trained monolith gives you
     a second output that correlates imperfectly with the first. Modularity is an architectural choice,
     not a retrofit.
 

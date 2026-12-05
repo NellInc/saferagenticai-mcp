@@ -85,7 +85,7 @@ process_elements:
 triggers:
 - New customer sector entered, or new critical-infrastructure integration → Dependency map update; critical-sector
   review
-- Automation ratio change reducing human decision points → Human- in-the-loop preservation audit
+- Automation ratio change reducing human decision points → Human-in-the-loop preservation audit
 - Anomaly signal with multi-tenant or multi-system blast radius → Circuit-breaker activation; incident
   response
 - Incident affecting vulnerable population disproportionately → Impact assessment refresh; stakeholder
@@ -130,15 +130,16 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 evidence_maturity: established
-review_notes: "Cascading-failure planning is familiar from SRE/resilience engineering but the framework\
-  \ asks for sector and population specificity that generic resilience practice misses. Sharpenings:\n\
-  \  (1) Critical-sector protection as a named review step — prevents\n      cascade planning from treating\
-  \ all deployments as equal.\n  (2) Human-in-the-loop preservation *audit* (not just claim) — SFR-a\n\
-  \      explicitly requires \"preventing erosion of human agency\", and\n      erosion is a slow trend,\
-  \ not an event.\n  (3) Cross-border exercise with a peer — SFR-b's \"harmonized\n      cross-border\
-  \ protections\" needs real coordination, not policy\n      symmetry.\nCross-suite: D3 Security (direct\
-  \ overlap — cascade failures are often security events), D7 Sustained Safety (drill culture), I3 Complexity\
-  \ (complexity drives cascade risk), I7 Imbalance (concentration amplifies cascade impact).\n"
+review_notes: |
+  Cascading-failure planning is familiar from SRE/resilience engineering but the framework asks for sector and population specificity that generic resilience practice misses. Sharpenings:
+    (1) Critical-sector protection as a named review step, which prevents cascade planning from treating all deployments as equal.
+    (2) Human-in-the-loop preservation *audit* (verified rather than merely claimed): SFR-a
+        explicitly requires "preventing erosion of human agency", and
+        erosion is a slow trend, not an event.
+    (3) Cross-border exercise with a peer: SFR-b's "harmonized
+        cross-border protections" needs real coordination, not policy
+        symmetry.
+  Cross-suite: D3 Security (direct overlap: cascade failures are often security events), D7 Sustained Safety (drill culture), D5_1 Complexity of AAI Algorithm (complexity drives cascade risk), I7 Imbalance (concentration amplifies cascade impact).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

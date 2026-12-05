@@ -57,7 +57,7 @@ process_elements:
       held outside the system under test. Generated parameters (for
       example masses, frictions and joint limits predicted by a
       physical-property model from a mesh) are treated as estimates
-      with systematic, not only random, error. Domain randomization
+      with systematic, as well as random, error. Domain randomization
       bands are set wide enough to cover that systematic error, then
       confirmed by spot measurement on a sample of real objects.
     maps_to_sfr: [b]

@@ -6,7 +6,7 @@ subgoal_title: Mission Portfolio and Agent Assignment
 content_type: governance
 summary: 'Agent-to-mission assignment is a first-class governance concern: which services exist, what
   capabilities they need, who decides which agent is assigned, and what review exists. The subgoal introduces
-  the notion of "ombudsman AI" — a specialized arbitrator service — as an optional matching mechanism.
+  the notion of "ombudsman AI" (a specialized arbitrator service) as an optional matching mechanism.
   Organizations need a maintained catalogue and transparent selection process whether or not they use
   such a service.
 
@@ -57,11 +57,11 @@ policy_elements:
     '
   maps_to_sfr:
   - b
-- name: Ombudsman AI — optional arbitration layer
+- name: Ombudsman AI (optional arbitration layer)
   description: 'Where the organization elects to use an ombudsman AI (a specialized matching service),
     it must be: (a) declared as a distinct service in the catalogue, (b) operating under the same governance
     framework (including D8.10 independent validation), (c) producing explainable decisions with reviewable
-    reasoning, (d) not making unilateral decisions — each recommendation that shapes a matching decision
+    reasoning, (d) not making unilateral decisions; each recommendation that shapes a matching decision
     is confirmed against the documented selection criteria or by human sign-off before taking effect.
     Its absence is fine; its presence without these guardrails is not.
 
@@ -156,14 +156,13 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'The framework''s "ombudsman AI" language is somewhat novel and underspecified — it may
-  be a thin wrapper over a capability-matching service, or it may intend something like an autonomous
+review_notes: 'The framework''s "ombudsman AI" language is somewhat novel and underspecified: it may be a thin wrapper over a capability-matching service, or it may intend something like an autonomous
   arbitrator. We err conservative: if present, it operates under the same governance as any service, with
   human-approval for material decisions. Legal/compliance may need to weigh in on whether using an ombudsman
   AI for employment-adjacent decisions triggers specific regulatory obligations (EU AI Act high-risk classification,
   workers'' rights, collective bargaining). Suspected cross-suite dependency: D9 Governance (catalogue
   integrates with the Jurisdictional Compliance Matrix); I7 Imbalance (assignment fairness is an internal-ecosystem
-  concern); I4 Rights of Users if ombudsman AI decisions affect users directly.
+  concern); D4.8 Contestability and Recourse for Affected Individuals if ombudsman AI decisions affect users directly.
 
   '
 drafted_by: claude-opus-4.7-author

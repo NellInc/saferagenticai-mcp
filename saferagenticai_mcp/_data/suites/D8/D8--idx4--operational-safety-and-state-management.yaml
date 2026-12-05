@@ -7,7 +7,7 @@ content_type: code-applicable
 summary: 'Agents move through well-defined operational states (Normal, Perturbed, Degraded, Failed, Graceful
   Shutdown, Emergency Shutdown). Each state has different permitted actions, different observability requirements,
   and different human-override paths. The subgoal expects a formal state machine with capability verification
-  at commissioning and at each transition — not ad-hoc status flags.
+  at commissioning and at each transition, not ad-hoc status flags.
 
   '
 normative_anchors:
@@ -71,7 +71,7 @@ design_patterns:
   sketch: 'Each state declares a maximum human-override latency (e.g., Normal: 60s, Perturbed: 10s, Degraded:
     5s, Emergency Shutdown: immediate-async). The system measures and alarms if SLO is violated; repeated
     violations are incidents. This operationalizes "human expertise and intervention capabilities for
-    each state" (SFR-d) — override must actually be reachable at the stated speed.
+    each state" (SFR-d); override must actually be reachable at the stated speed.
 
     '
   maps_to_sfr:
@@ -89,8 +89,7 @@ design_patterns:
   when_to_use: Always.
 anti_patterns:
 - name: Boolean "is_healthy" flag
-  why_wrong: 'Collapsing six states into a single bool loses the information the framework requires —
-    you cannot distinguish Perturbed from Degraded from Emergency Shutdown, so you cannot scope permissions
+  why_wrong: 'Collapsing six states into a single bool loses the information the framework requires: you cannot distinguish Perturbed from Degraded from Emergency Shutdown, so you cannot scope permissions
     or override latency correctly.
 
     '
@@ -103,7 +102,7 @@ anti_patterns:
 - name: Emergency Shutdown as a soft signal
   why_wrong: 'If Emergency Shutdown is a prompt or a polite "please stop," the agent has discretion to
     continue. Emergency Shutdown must be externally enforced (process kill, container termination, revoked
-    credentials) — see D3 kill-switch patterns.
+    credentials); see D3 kill-switch patterns.
 
     '
 - name: Permissions decided by the agent mid-state
@@ -178,7 +177,7 @@ review_notes: 'State-machine + capability-attestation is mature engineering (aer
   control, medical device software). The framework''s specific contribution is the explicit six-state
   taxonomy and the insistence on state-scoped permissions. Suspected cross-suite dependency: D3 Security
   (Emergency Shutdown is the kill-switch surface); D7 Sustained Safety (Perturbed/Degraded states are
-  how the safety profile erodes under stress — explicit here). Note for idx13: the Emergency Shutdown
+  how the safety profile erodes under stress, made explicit here). Note for idx14: the Emergency Shutdown
   path must be externally enforceable, which is where shutdown-resistance defences live.
 
   '

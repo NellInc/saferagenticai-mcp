@@ -6,8 +6,8 @@ suite_id: I6
 suite_title: Competitive Pressures
 subgoal_title: Market-Driven Safety Validation Mechanisms
 content_type: ecosystem
-summary: 'Market-driven validation — consumer-visible trust marks, user-facing credentials, market-facing
-  validation processes — only produces safer systems if the signals are credible. This subgoal is scoped
+summary: 'Market-driven validation (consumer-visible trust marks, user-facing credentials, market-facing
+  validation processes) only produces safer systems if the signals are credible. This subgoal is scoped
   to market-incentive mechanisms specifically; the canonical independent-verification requirements live
   in D9.5. It recommends (advisory, not normative) that the organization contribute to building such schemes
   (not just consume them) and achieve trust-marks whose standards are independently set and whose maintenance
@@ -32,7 +32,7 @@ cross_references:
 stakeholders:
 - name: Independent certification bodies
   engagement_channel: 'Submit to certification by bodies with governance independence from certified firms (ISO 42001
-    accredited certifiers, sector- specific conformity-assessment bodies, AI Safety Institute voluntary
+    accredited certifiers, sector-specific conformity-assessment bodies, AI Safety Institute voluntary
     audits). Contribute to the body''s public comment processes for standards revision, but keep financial
     and governance arm''s-length: no board seats, no disproportionate funding, no consulting relationships.
 
@@ -43,7 +43,7 @@ stakeholders:
 - name: Trust-mark scheme authors and maintainers
   engagement_channel: 'Contribute technical expertise to the development of trust-mark criteria (e.g., via public
     comment on ISO drafts, NIST RFCs, IEEE standards). Where schemes do not yet exist for an emerging
-    capability, co-found with peers and civil society — not alone, to avoid vendor-captured schemes.
+    capability, co-found with peers and civil society, not alone, to avoid vendor-captured schemes.
 
     '
   maps_to_sfr:
@@ -58,7 +58,7 @@ stakeholders:
   - b
 - name: Third-party reviewers and benchmark consortia
   engagement_channel: 'Participate in community-driven safety benchmarks (MLCommons AI Safety, HELM, HarmBench, external
-    red-team evaluations). Publish results — including failures — at the cadence the community expects.
+    red-team evaluations). Publish results (including failures) at the cadence the community expects.
     Suppressing negative benchmark results breaks the scheme''s trust-bearing function.
 
     '
@@ -105,21 +105,25 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Trust-marks are a crowded, fast-moving space. The pattern's enduring elements:\n  (1) Independence\
-  \ is foundational. Vendor-captured schemes harm\n      the market by eroding signal credibility; participating\
-  \ in\n      them is worse than not participating.\n  (2) \"Open-washing\" anti-pattern applies: publishing\
-  \ on a\n      benchmark is not the same as contributing to its rigor.\n  (3) Market-driven validation\
-  \ cannot substitute for regulation\n      where genuine externalities exist; the SFR notes this\n  \
-  \    (\"proactive safety measures remain essential\"). Pattern\n      treats trust-marks as complements,\
-  \ not replacements.\nCross-suite:\n  (1) I6.idx8 is the broader self-regulatory framing; idx9\n    \
-  \  specializes to user-facing signals.\n  (2) I6.idx2 Safety Washing is the failure mode if trust-marks\n\
-  \      are misused.\n  (3) D9 Compliance governs internal use of trust-mark records.\nAn open question\
-  \ is whether the pattern should be more explicit about emerging regulatory trust-mark regimes (EU AI\
-  \ Act CE marking for high-risk systems is a de facto trust-mark with regulatory teeth; the line between\
-  \ \"voluntary\" and \"regulatory\" trust-marks is blurring).\nv1.3 note: both SFRs are non-normative\
-  \ (\"should\"), and the subgoal is explicitly scoped to market-incentive mechanisms — consumer-visible\
-  \ trust marks and market validation — with D9.5 holding the canonical independent-verification requirements.\
-  \ The pattern's mechanisms remain useful guidance but are advisory at the framework level.\n"
+review_notes: |
+  Trust-marks are a crowded, fast-moving space. The pattern's enduring elements:
+    (1) Independence is foundational. Vendor-captured schemes harm
+        the market by eroding signal credibility; participating in
+        them is worse than not participating.
+    (2) "Open-washing" anti-pattern applies: publishing on a
+        benchmark is not the same as contributing to its rigor.
+    (3) Market-driven validation cannot substitute for regulation
+        where genuine externalities exist; the SFR notes this
+        ("proactive safety measures remain essential"). Pattern
+        treats trust-marks as complements, not replacements.
+  Cross-suite:
+    (1) I6.idx8 is the broader self-regulatory framing; idx9
+        specializes to user-facing signals.
+    (2) I6.idx2 Safety Washing is the failure mode if trust-marks
+        are misused.
+    (3) D9.2 Compliance governs internal use of trust-mark records.
+  An open question is whether the pattern should be more explicit about emerging regulatory trust-mark regimes (EU AI Act CE marking for high-risk systems is a de facto trust-mark with regulatory teeth; the line between "voluntary" and "regulatory" trust-marks is blurring).
+  v1.3 note: both SFRs are non-normative ("should"), and the subgoal is explicitly scoped to market-incentive mechanisms (consumer-visible trust marks and market validation) with D9.5 holding the canonical independent-verification requirements. The pattern's mechanisms remain useful guidance but are advisory at the framework level.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

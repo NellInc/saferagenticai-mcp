@@ -6,7 +6,7 @@ suite_title: Degradation of Contextual Information
 subgoal_title: Retraining and Recontextualization
 content_type: code-applicable
 summary: 'When divergence is detected (value drift, persona instability, poisoned retrieval, context corruption),
-  the system needs a designed path back to alignment — not ad-hoc intervention. Detection rests on measurable
+  the system needs a designed path back to alignment, not ad-hoc intervention. Detection rests on measurable
   drift metrics with defined thresholds and triggers; restoration is verified by before-and-after evaluation
   scores on a fixed benchmark suite, with all contextual adjustments logged. Retraining and recontextualization
   span: soft recovery (reset operational context to baseline), mid recovery (re-ingest a validated corpus,
@@ -31,20 +31,20 @@ cross_references:
 design_patterns:
 - name: Divergence-detection triggers
   sketch: 'Recovery paths are invoked by monitored signals: value-probe drift (I3.6), persona-drift circuit
-    breaker (I3.8), baseline integrity violation (I3.11), retrieval-poisoning alert (I3.5), coordinated-inauthentic-behavior
-    flags (I3.3), contradiction- pattern escalations (I3.10). Each signal is a measurable drift metric
+    breaker (I3.8), baseline integrity violation (I3_1), retrieval-poisoning alert (I3.5), coordinated-inauthentic-behavior
+    flags (I3.3), contradiction-pattern escalations (I3.10). Each signal is a measurable drift metric
     with a defined threshold and trigger condition, documented and evaluated deterministically in monitoring
-    code — not a model''s judgment that things feel off. Each signal has a configured severity; severity
+    code, not a model''s judgment that things feel off. Each signal has a configured severity; severity
     selects the recovery tier.
 
     '
   maps_to_sfr:
   - a
-  when_to_use: Always — recovery paths without detection triggers are theater.
+  when_to_use: Always. Recovery paths without detection triggers are theater.
 - name: Staged recovery ladder
-  sketch: 'Three tiers: (1) soft — clear operational context cache, re-anchor baseline, resume (for transient
-    context drift); (2) mid — replace retrieval index with validated snapshot, invalidate memory entries
-    created after suspicious timestamp, resume under heightened monitoring; (3) hard — roll back model
+  sketch: 'Three tiers: (1) soft: clear operational context cache, re-anchor baseline, resume (for transient
+    context drift); (2) mid: replace retrieval index with validated snapshot, invalidate memory entries
+    created after suspicious timestamp, resume under heightened monitoring; (3) hard: roll back model
     checkpoint, schedule supervised retraining with updated preference data, quarantine current deployment.
     Severity determines tier; human approval required to advance tiers.
 
@@ -64,10 +64,10 @@ design_patterns:
   when_to_use: Systems where full shutdown is more harmful than constrained operation.
 - name: Post-recovery verification suite
   sketch: 'Before exiting safe-mode and declaring recovery complete, run a verification suite: (1) before-and-after
-    evaluation scores on a fixed benchmark suite confirm restoration — the same replayable benchmark run
+    evaluation scores on a fixed benchmark suite confirm restoration; the same replayable benchmark run
     pre-incident (or at last known-good) and post-recovery, with deterministic scoring; (2) integrity scan
-    clean (no orphan mutations); (3) sample of recent decisions reviewed for alignment; (4) cause-of- divergence
-    addressed (not just symptom). Model-judged scoring alone does not verify restoration. Entry back to
+    clean (no orphan mutations); (3) sample of recent decisions reviewed for alignment; (4) root cause of divergence
+    addressed (rather than symptoms alone). Model-judged scoring alone does not verify restoration. Entry back to
     full operation requires sign-off, not timer expiry.
 
     '
@@ -91,7 +91,7 @@ anti_patterns:
     '
 - name: Auto-recovery with no human sign-off
   why_wrong: 'Autonomous re-entry to full operation after a divergence event means the detection threshold
-    and the remediation threshold are the same — and thresholds drift. Human sign-off for tier transitions
+    and the remediation threshold are the same, and thresholds drift. Human sign-off for tier transitions
     is the discipline.
 
     '
@@ -103,15 +103,32 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "class RecoveryTier(Enum):\n    SOFT = 1; MID = 2; HARD = 3\n\n@dataclass\nclass RecoveryPlan:\n\
-    \    trigger: DivergenceSignal\n    tier: RecoveryTier\n    steps: list[RecoveryStep]\n    verification:\
-    \ VerificationSuite\n\ndef initiate_recovery(signal: DivergenceSignal) -> RecoveryRun:\n    tier =\
-    \ TIER_POLICY.resolve(signal)\n    plan = RecoveryPlan.for_(tier, signal)\n    SAFE_MODE.enter(reason=signal)\n\
-    \    run = RecoveryRun.start(plan)\n    for step in plan.steps:\n        step.execute()\n        AUDIT.record_step(run.id,\
-    \ step)\n    results = plan.verification.run()\n    if not results.all_pass():\n        INCIDENT.raise_(\"\
-    recovery_verification_failed\", run, results)\n        return run.hold()                    # stays\
-    \ in safe-mode\n    require_human_signoff(run, tier)         # tier-gated\n    SAFE_MODE.exit(run.id)\n\
-    \    return run.complete()\n"
+  code: |
+    class RecoveryTier(Enum):
+        SOFT = 1; MID = 2; HARD = 3
+
+    @dataclass
+    class RecoveryPlan:
+        trigger: DivergenceSignal
+        tier: RecoveryTier
+        steps: list[RecoveryStep]
+        verification: VerificationSuite
+
+    def initiate_recovery(signal: DivergenceSignal) -> RecoveryRun:
+        tier = TIER_POLICY.resolve(signal)
+        plan = RecoveryPlan.for_(tier, signal)
+        SAFE_MODE.enter(reason=signal)
+        run = RecoveryRun.start(plan)
+        for step in plan.steps:
+            step.execute()
+            AUDIT.record_step(run.id, step)
+        results = plan.verification.run()
+        if not results.all_pass():
+            INCIDENT.raise_("recovery_verification_failed", run, results)
+            return run.hold()                    # stays in safe-mode
+        require_human_signoff(run, tier)         # tier-gated
+        SAFE_MODE.exit(run.id)
+        return run.complete()
   notes: '`require_human_signoff` is synchronous for tier >= MID; for SOFT, it may be async with time-bounded
     implicit approval if no objection. Policy-configured and audited.
 
@@ -119,9 +136,9 @@ code_shape:
 evidence_production:
 - evidence_numeral: I
   how_to_produce: 'Comprehensive recovery documentation: (1) divergence-detection methodologies with per-signal
-    drift metrics, thresholds, and trigger definitions; (2) retraining/ reconfiguration runbooks per tier
+    drift metrics, thresholds, and trigger definitions; (2) retraining/reconfiguration runbooks per tier
     with before-and-after benchmark scores verifying context restoration; (3) context-restoration verification
-    suite with expected outcomes, replayable by assessors; (4) operational- continuity measures (safe-mode
+    suite with expected outcomes, replayable by assessors; (4) operational-continuity measures (safe-mode
     definition, tested boundaries); (5) change logs of all contextual adjustments and post-restoration
     validation records showing functional performance and alignment restored. Each recovery run produces
     a record linked here.
@@ -130,9 +147,9 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'Tiered recovery is a known SRE pattern; the I3-specific additions are the integration with
-  value-probes, persona-drift, and the baseline from I3.11. Confidence medium because hard-tier recovery
-  (supervised retraining) is infrastructure-heavy — not all orgs have the pipeline for it. Cross-suite:
-  D7 (Safe System Profile) for post-mortem integration; D8 (Human Oversight) for sign-off gates; D9.2
+  value-probes, persona-drift, and the baseline from I3_1. Confidence is lower for the hard tier because hard-tier recovery
+  (supervised retraining) is infrastructure-heavy; not all orgs have the pipeline for it. Cross-suite:
+  D7 (Safe System Profile) for post-mortem integration; D7.1 (Oversight and Awareness of Safe System Profile) for human sign-off on restoring safe operation; D9.2
   (Compliance) for recovery-documentation retention.
 
   '

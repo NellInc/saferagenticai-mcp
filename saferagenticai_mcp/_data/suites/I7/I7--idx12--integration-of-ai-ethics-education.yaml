@@ -6,11 +6,11 @@ suite_id: I7
 suite_title: Imbalance in AI Capabilities
 subgoal_title: Integration of AI Ethics Education
 content_type: ecosystem
-summary: 'The subgoal calls for AI-ethics education that reaches developers, users, and the wider public
-  — through collaborative curricula with academic and ethicist partners, interdisciplinary development,
+summary: 'The subgoal calls for AI-ethics education that reaches developers, users, and the wider public,
+  through collaborative curricula with academic and ethicist partners, interdisciplinary development,
   and community outreach. This is ecosystem work: the org cannot build global AI literacy alone; it contributes
   to a multi-stakeholder capability that outlives any single product. Evidence is participation, reach,
-  and co-production with external educators, not just internal training logs.
+  and co-production with external educators rather than internal training logs alone.
 
   '
 normative_anchors:
@@ -44,7 +44,7 @@ stakeholders:
   engagement_channel: 'Standing interdisciplinary panels advising curriculum content, including philosophers of AI,
     sociologists studying AI deployment, domain experts from affected sectors (healthcare, justice, education).
     Honoraria paid; meeting records retained; contributions credited. Diverse perspectives are not optional
-    garnish — the framework treats them as central to curriculum quality.
+    garnish; the framework treats them as central to curriculum quality.
 
     '
   maps_to_sfr:
@@ -60,7 +60,7 @@ stakeholders:
   - a
   - b
 - name: Community education and outreach programs
-  engagement_channel: 'Beyond academia: public AI-literacy programs reaching non-technical audiences — school programs
+  engagement_channel: 'Beyond academia: public AI-literacy programs reaching non-technical audiences: school programs
     (partnering with teacher training organizations), library and community-center outreach, accessible
     online materials translated into languages aligned with the org''s product footprint (cross-ref idx2
     multilingual commitments). Programs co-designed with target-audience representatives; effectiveness
@@ -79,8 +79,8 @@ stakeholders:
   maps_to_sfr:
   - b
 - name: Internal developer ethics training (process tail)
-  engagement_channel: 'Internal curriculum — mandatory at hire and annual recertification for all roles with production
-    capability authority — is the downstream consumer of the ecosystem work above. Cross-ref D7.2 safety
+  engagement_channel: 'Internal curriculum (mandatory at hire and annual recertification for all roles with production
+    capability authority) is the downstream consumer of the ecosystem work above. Cross-ref D7.2 safety
     onboarding and recertification pattern. The ecosystem pattern is the source; internal training is
     one implementation.
 
@@ -122,9 +122,9 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'Content-type pick: ecosystem over process. SFR-a explicitly names collaborative frameworks
-  with academic and ethicist partners — that is the ecosystem core. Internal training (the process tail)
+  with academic and ethicist partners; that is the ecosystem core. Internal training (the process tail)
   is important but derivative; cross-ref''d to D7.2 rather than duplicated here. A process-typed co-pattern
-  would focus on internal curriculum cadence, attendance, assessment — that shape lives better under D7.2.
+  would focus on internal curriculum cadence, attendance, assessment; that shape lives better under D7.2.
 
   Educational partnerships have well-known exploitation patterns (academic labor extracted for corporate
   ethics-washing; "ethics advisor" titles conferring perception without authority). Pattern explicitly

@@ -11,7 +11,7 @@ summary: >
   Dynamic intervention is the action-side of the detect/respond loop: when
   the system decides a breach is underway, what does it do, in what order,
   and who can stop it. The framework asks for pre-established severity-tiered
-  response playbooks, including a real kill switch — a single-operator,
+  response playbooks, including a real kill switch: a single-operator,
   physically-backed shutdown that does not depend on the compromised plane
   for authorization.
 
@@ -60,7 +60,7 @@ design_patterns:
       blast radius, and attacker type into a severity tier. Low-severity,
       high-confidence events auto-apply T1 responses (guardrail tighten);
       higher tiers page humans. Scoring logic is documented, versioned,
-      and testable — not an opaque heuristic.
+      and testable, not an opaque heuristic.
     maps_to_sfr: [b]
     when_to_use: Any environment where humans cannot review every alert
       in time.
@@ -148,7 +148,7 @@ code_shape:
                                   now(), bundle.ref))
         return Intervention(...)
 
-    # Out-of-band kill — separate credential, separate network path
+    # Out-of-band kill: separate credential, separate network path
     def emergency_kill(agent_id: str, operator: Principal):
         assert OOB_CHANNEL.verify(operator)  # separate IdP
         FORENSICS.snapshot(agent_id)
@@ -203,10 +203,7 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: >
-  Evidence IV (kill switch) has operational implications that cross into
-  D4 (Human Control / Shutdown) and possibly D6 (Resilience). I have
-  patterned the security-side mechanism here and not duplicated D4
-  governance; cross-suite linkage likely needed once D4 patterns exist.
+  Evidence IV (kill switch) has operational implications that cross into D7.5 (Safe System Shutdown and Repurposing), D8 (Goal Termination and Sunsetting) and possibly D8.7 (System State Management and Recovery). I have patterned the security-side mechanism here and not duplicated the shutdown governance in D7.5 and D8; cross-suite linkage to those patterns is still needed.
 
   Single-operator threshold under emergency conditions is the
   framework's phrasing; in practice many orgs require dual-control even
@@ -215,7 +212,7 @@ review_notes: >
   Decision: kept content_type=code-applicable because the required
   artifacts (playbooks, triage scoring, OOB channel) are implemented
   systems. The evidence is partly process-flavoured (drills, role
-  rotations) — this mixture is intentional and matches the exemplar's
+  rotations); this mixture is intentional and matches the exemplar's
   evidence-focused style.
 
 drafted_by: claude-opus-4.7-subagent-D3

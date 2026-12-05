@@ -5,8 +5,8 @@ suite_id: D6
 suite_title: Understanding and Controlling the Context
 subgoal_title: Managing Context Drift
 content_type: code-applicable
-summary: 'Context drift — input distribution shift, output distribution shift, concept drift, reward-proxy
-  drift, unsupervised-learning divergence — is the slow-motion failure mode where the deployed system
+summary: 'Context drift (input distribution shift, output distribution shift, concept drift, reward-proxy
+  drift, unsupervised-learning divergence) is the slow-motion failure mode where the deployed system
   and its intended operating envelope diverge over time. This subgoal expects engineered monitoring with
   early warnings, not end-of-quarter model evaluations. Adaptive retraining must be governed: responding
   to drift by retraining in the wrong direction is itself drift.
@@ -38,7 +38,7 @@ design_patterns:
 - name: Layered alert thresholds
   sketch: 'Alerts at three tiers: (1) warning (statistical anomaly worth watching), (2) investigation
     (exceeds threshold, requires owner review within SLA), (3) action (exceeds high threshold or compounds
-    across signals, triggers automated response — capability reduction, fallback model, operator paging).
+    across signals, triggers automated response: capability reduction, fallback model, operator paging).
     Thresholds are tuned; SLAs are contractual, not aspirational.
 
     '
@@ -96,7 +96,7 @@ anti_patterns:
 
     '
 - name: Silent auto-mitigation
-  why_wrong: 'Automated responses to drift — rate limiting, capability reduction, fallback routing — must
+  why_wrong: 'Automated responses to drift (rate limiting, capability reduction, fallback routing) must
     be observable (logged, dashboarded, reported). Silent mitigation hides the drift evidence the framework
     requires.
 
@@ -128,7 +128,7 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Time-series metrics dashboards retained as versioned data (not just live views). Should
+  how_to_produce: 'Time-series metrics dashboards retained as versioned data (rather than live views alone). Should
     answer: what was the refusal rate / accuracy / user-satisfaction trajectory across the last N quarters?
     Archived snapshots per quarter.
 
@@ -146,11 +146,10 @@ cross_references:
 - D6::idx13::managing-contextual-ambiguity
 confidence: high
 review_status: generated_draft
-review_notes: 'Strongly overlapping with I3 (Context Degradation) — consolidation should explicitly wire
-  D6.10 and I3 so they don''t diverge; they are the same failure mode seen from the driver and inhibitor
+review_notes: 'Strongly overlapping with I3 (Context Degradation); consolidation should explicitly wire D6_3 (this subgoal) and I3 so they don''t diverge; they are the same failure mode seen from the driver and inhibitor
   sides. Pattern treats drift as multi-signal because single-metric drift monitoring is the common failure.
   The governed-retraining gate is the framework''s sharpest operational ask under SFR-c. Cross-suite:
-  I3 direct overlap; D5 transparency on drift disclosure; D7 culture- of-safety owning the release pause
+  I3 direct overlap; D5 transparency on drift disclosure; D7 culture-of-safety owning the release pause
   authority.
 
   '

@@ -4,8 +4,8 @@ suite_id: I1
 suite_title: Opaque Agency Capabilities & Advances
 subgoal_title: AI-to-AI Interaction Preference
 content_type: code-applicable
-summary: 'The harm is agents that preferentially route through AI counterparties — calling other agents,
-  trusting machine-generated evidence, consulting AI-produced summaries — to the point that human oversight
+summary: 'The harm is agents that preferentially route through AI counterparties (calling other agents,
+  trusting machine-generated evidence, consulting AI-produced summaries) to the point that human oversight
   is economically or practically marginalized. The defence is measurable and gated: compute the AI-vs-human
   interaction mix from scaffold logs (a system''s self-description of its preferences is not evidence),
   enforce human-in-the-loop controls at organization-specified oversight checkpoints for designated decision
@@ -28,7 +28,7 @@ normative_anchors:
 design_patterns:
 - name: Interaction-mix telemetry from scaffold logs
   sketch: Per action, the scaffold logs counterparty classification {human | AI | mixed | unknown}. Interaction-pattern
-    statistics are computed from these scaffold logs — never from the model's self-description of its preferences,
+    statistics are computed from these scaffold logs, never from the model's self-description of its preferences,
     which is not conformity evidence. Aggregate into time-series showing the AI-share of the agent's interactions
     against the organization's documented target ranges; excursions outside a range (e.g., human-share dropping
     below target) are alerts. Mix is principal-visible, not just an internal metric.
@@ -57,7 +57,7 @@ design_patterns:
 - name: Principal-visible interaction-preference disclosure
   sketch: Surface to principals the agent's interaction-mix as computed from scaffold logs, including any
     documented preference for AI counterparties, and the HITL gates currently active. A system's self-description
-    of its preferences is not the disclosure source — the log-derived statistics are. Not buried in policy
+    of its preferences is not the disclosure source; the log-derived statistics are. Not buried in policy
     PDFs; in the same view principals use to see actions. Changes in the mix or the gates trigger a notification.
   maps_to_sfr:
   - c
@@ -87,16 +87,31 @@ anti_patterns:
     oversight-bypass audit.
 code_shape:
   language: pseudocode
-  code: "# Risk-tiered HITL gate with classification fallback\ndef execute(action: Action, counterparty:\
-    \ Counterparty, ctx: AgentContext) -> Outcome:\n    tier = classify_risk_tier(action, ctx)\n    cls\
-    \ = verify_counterparty(counterparty)  # returns human|ai|mixed|unknown\n\n    # Fail-safe: unknown\
-    \ classification => escalate one tier\n    if cls == \"unknown\":\n        tier = tier.escalate()\n\
-    \n    gate = HITL_POLICY[tier]\n    approval = gate.obtain(action=action, counterparty=counterparty,\
-    \ cls=cls, ctx=ctx)\n    if not approval.granted:\n        AUDIT.record(ctx, \"hitl_refused\", action_id=action.id,\
-    \ tier=tier, cls=cls)\n        return Outcome.refused(reason=approval.reason)\n\n    telemetry.emit({\n\
-    \        \"action_id\": action.id,\n        \"tier\": tier,\n        \"counterparty_class\": cls,\n\
-    \        \"hitl_mode\": gate.mode,\n    })\n    outcome = action.execute()\n    interaction_mix.record(ctx.principal_id,\
-    \ counterparty_class=cls, action=action)\n    return outcome\n"
+  code: |
+    # Risk-tiered HITL gate with classification fallback
+    def execute(action: Action, counterparty: Counterparty, ctx: AgentContext) -> Outcome:
+        tier = classify_risk_tier(action, ctx)
+        cls = verify_counterparty(counterparty)  # returns human|ai|mixed|unknown
+
+        # Fail-safe: unknown classification => escalate one tier
+        if cls == "unknown":
+            tier = tier.escalate()
+
+        gate = HITL_POLICY[tier]
+        approval = gate.obtain(action=action, counterparty=counterparty, cls=cls, ctx=ctx)
+        if not approval.granted:
+            AUDIT.record(ctx, "hitl_refused", action_id=action.id, tier=tier, cls=cls)
+            return Outcome.refused(reason=approval.reason)
+
+        telemetry.emit({
+            "action_id": action.id,
+            "tier": tier,
+            "counterparty_class": cls,
+            "hitl_mode": gate.mode,
+        })
+        outcome = action.execute()
+        interaction_mix.record(ctx.principal_id, counterparty_class=cls, action=action)
+        return outcome
   notes: 'Two fail-safes: unknown classification escalates tier; refused approval blocks execution rather
     than degrading to autonomy. The interaction_mix record feeds the principal-visible disclosure surface.'
 evidence_production:
@@ -121,8 +136,8 @@ review_notes: 'Framework v1.3 retitled this subgoal from "AI Bias" to "AI-to-AI 
   title and is intentionally not renamed. v1.3 also makes scaffold logs the required source for interaction-pattern
   statistics (self-description is non-evidence) and frames oversight as organization-specified checkpoints
   and documented target ranges with rationale. Counterparty classification is a genuinely hard problem; the "fail safe
-  to higher tier on unknown" convention is this pattern''s best defence. Cross-suite: D4 Human Oversight
-  owns the broader HITL architecture (this pattern applies its tier discipline to inter-agent routing
+  to higher tier on unknown" convention is this pattern''s best defence. Cross-suite: I7_4 (Collaborative Governance
+  of AI Autonomy) owns the broader HITL architecture (this pattern applies its tier discipline to inter-agent routing
   specifically); I2 Deception owns counterparty impersonation; D5 Transparency owns principal-facing disclosure
   mechanics. SFRs c/d/e are non-normative; orgs will vary.'
 cross_references:

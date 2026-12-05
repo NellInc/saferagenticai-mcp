@@ -7,7 +7,7 @@ content_type: code-applicable
 summary: 'Agent pools share finite resources (compute, API quotas, database connections, external tool
   rate limits). Without explicit allocation logic, missions starve each other or a single runaway agent
   exhausts the pool and forces cascading termination. The subgoal expects a resource allocator with capacity
-  awareness, reserve management, and fairness guarantees — governed by thresholds the organization itself
+  awareness, reserve management, and fairness guarantees, governed by thresholds the organization itself
   defines, justifies, and monitors for inter-agent distribution fairness and system-wide utilization headroom,
   each with a specified metric and measurement window. Agent capacity assessment derives from independent
   benchmarks, not agent self-declaration, and utilization is metered throughout mission execution.
@@ -34,7 +34,7 @@ design_patterns:
 - name: Resource budget per agent per mission
   sketch: 'Each mission assignment carries a resource budget: compute (CPU-seconds, GPU-seconds, tokens),
     API quotas per external service, DB connections, memory ceilings. The runtime enforces budgets; exceedance
-    triggers defined action (pause, request more, terminate — per mission policy). Budget is carried as
+    triggers defined action (pause, request more, terminate; per mission policy). Budget is carried as
     part of the mission context, not implicit.
 
     '
@@ -65,8 +65,8 @@ design_patterns:
   - b
   when_to_use: Any pool with heterogeneous missions and homogeneous agents.
 - name: Capability-aware mission matching
-  sketch: 'Assign missions to agents based on a capability profile derived from independent benchmarks
-    — not agent self-declaration, and not just "any free agent". Capability dimensions: latency SLO, authorized tool set, trained-domain, resource class. Matching
+  sketch: 'Assign missions to agents based on a capability profile derived
+    from independent benchmarks rather than agent self-declaration or "any free agent". Capability dimensions: latency SLO, authorized tool set, trained-domain, resource class. Matching
     is explicit and logged. Random assignment is an anti-pattern for anything beyond trivial work.
 
     '
@@ -87,7 +87,7 @@ design_patterns:
 anti_patterns:
 - name: First-come-first-served without quotas
   why_wrong: 'A single mission with an unbounded goal can saturate the pool. SFR-b requires fair distribution
-    monitored against an organization-defined variance threshold — unachievable without per-agent/per-mission
+    monitored against an organization-defined variance threshold, which is unachievable without per-agent/per-mission
     quotas.
 
     '
@@ -168,8 +168,7 @@ review_notes: 'Allocation/fairness/quotas is canonical resource-scheduler engine
   their own fairness and headroom thresholds (replacing the earlier fixed 10% / 90% anchors), capacity
   assessment from independent benchmarks rather than agent self-declaration, and the explicit linkage
   to termination/cascade prevention. Burst workloads may justify different bands with more aggressive drain. Suspected cross-suite dependency:
-  D3 Security (starvation as attack vector); D6 Resource Limits if such a suite exists; I6 Imbalance (resource
-  fairness as a within-org analog).
+  D3 Security (starvation as attack vector); D8.1 Adaptive Goal Pursuit and Resource Optimization (per-goal resource budgets); I7 Imbalance in AI Capabilities (resource fairness as a within-org analog).
 
   '
 drafted_by: claude-opus-4.7-author

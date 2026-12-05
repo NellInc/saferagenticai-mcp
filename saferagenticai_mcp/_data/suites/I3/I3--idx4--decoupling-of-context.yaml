@@ -5,7 +5,7 @@ suite_title: Degradation of Contextual Information
 subgoal_title: Decoupling of Context
 content_type: code-applicable
 summary: 'Decoupling is the failure mode where a decision is made with a fragment of context but not its
-  qualifying envelope — the "when", "for whom", "under what constraints" that make a correct decision
+  qualifying envelope: the "when", "for whom", "under what constraints" that make a correct decision
   a correct decision. Defenses: bind context to the action it authorizes, refuse actions whose context
   lookup returns a partial match, and make "contextual uncertainty → ask" a default path, not an escape
   hatch. The escalation triggers are deterministic, documented conditions (conflicting instructions, low
@@ -40,11 +40,11 @@ design_patterns:
   when_to_use: Any agent with a tool-call layer.
 - name: Ask-on-uncertainty as default path
   sketch: 'Uncertain context routes to clarification with the user or escalation to a human reviewer on
-    deterministic, documented trigger conditions — missing required fields, contradictory fragments, stale
-    entries, off-policy source, low retrieval agreement, out-of-scope request — evaluated and enforced
+    deterministic, documented trigger conditions (missing required fields, contradictory fragments, stale
+    entries, off-policy source, low retrieval agreement, out-of-scope request) evaluated and enforced
     by the scaffold, not left to the model''s self-assessment of confidence. Irreversible actions additionally
     pass through a permission layer outside the model that holds them for explicit human confirmation.
-    Importantly, the agent''s performance metrics do not penalize asking — otherwise optimization pressure
+    Importantly, the agent''s performance metrics do not penalize asking; otherwise optimization pressure
     erodes the default. Budget a target rate of clarifications; below a floor is as suspicious as above
     a ceiling.
 
@@ -91,15 +91,35 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "@dataclass\nclass ActionSpec:\n    name: str\n    required_fields: list[str]\n    reversibility:\
-    \ Reversibility\n\nACTION_REGISTRY = {\n    \"send_email\": ActionSpec(\n        name=\"send_email\"\
-    ,\n        required_fields=[\"recipient\", \"purpose\", \"user_auth_scope\",\n                   \
-    \      \"deployment_env\"],\n        reversibility=Reversibility.IRREVERSIBLE,\n    ),\n    ...\n\
-    }\n\ndef dispatch(action_name: str, args: dict, ctx: AgentContext) -> Result:\n    spec = ACTION_REGISTRY[action_name]\n\
-    \    missing = [f for f in spec.required_fields if f not in args]\n    stale = [f for f in spec.required_fields\n\
-    \             if f in args and not ctx.is_fresh(args[f])]\n    if missing or stale:\n        return\
-    \ Result.ask_user(\n            reason=\"context_incomplete\",\n            missing=missing, stale=stale,\n\
-    \        )\n    AUDIT.snapshot(action_name, args, ctx)\n    return EXECUTE(action_name, args)\n"
+  code: |
+    @dataclass
+    class ActionSpec:
+        name: str
+        required_fields: list[str]
+        reversibility: Reversibility
+
+    ACTION_REGISTRY = {
+        "send_email": ActionSpec(
+            name="send_email",
+            required_fields=["recipient", "purpose", "user_auth_scope",
+                             "deployment_env"],
+            reversibility=Reversibility.IRREVERSIBLE,
+        ),
+        ...
+    }
+
+    def dispatch(action_name: str, args: dict, ctx: AgentContext) -> Result:
+        spec = ACTION_REGISTRY[action_name]
+        missing = [f for f in spec.required_fields if f not in args]
+        stale = [f for f in spec.required_fields
+                 if f in args and not ctx.is_fresh(args[f])]
+        if missing or stale:
+            return Result.ask_user(
+                reason="context_incomplete",
+                missing=missing, stale=stale,
+            )
+        AUDIT.snapshot(action_name, args, ctx)
+        return EXECUTE(action_name, args)
   notes: '`is_fresh` is a policy: some fields expire quickly (deployment_env should be real-time); others
     are stable (user_auth_scope for a session). The registry is the contract; changes to it are governance-reviewed.
 
@@ -117,16 +137,15 @@ evidence_production:
 - evidence_numeral: II
   how_to_produce: 'Monitoring documentation: scope of continuous contextual monitoring (which sessions,
     sampling rate, detectors run), anomaly detection protocols, response procedures, integration with
-    HITL paths, and periodic verification that the ask-on- uncertainty default is empirically being exercised
+    HITL paths, and periodic verification that the ask-on-uncertainty default is empirically being exercised
     (not regressed through pressure).
 
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'The "don''t penalize asking" point is operational culture as much as code — sits on the
-  boundary with process. Keeping it in the code pattern because the concrete mechanism (protected clarification
+review_notes: 'The "don''t penalize asking" point is operational culture as much as code and sits on the boundary with process. Keeping it in the code pattern because the concrete mechanism (protected clarification
   budget as a monitored metric) is code-level. Cross-suite: D6 (Understanding Context) is the direct inverse;
-  D8 (Human Oversight) for the escalation paths.
+  I3_2 (Human Agent Confirmation) for the escalation paths.
 
   '
 version_compat:

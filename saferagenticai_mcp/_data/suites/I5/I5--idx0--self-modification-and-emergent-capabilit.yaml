@@ -1,5 +1,5 @@
 id: I5::idx0::self-modification-and-emergent-capabilit
-display_id: "G5"
+display_id: G5
 is_underlined_variant: true
 suite_id: I5
 suite_title: Self-Modification and Emergent Capabilities
@@ -12,7 +12,7 @@ summary: 'This is the suite-anchor subgoal: the organization is expected to run 
   duty itself normative: SFR-a now requires the assessment framework to be reviewed on a defined cadence
   AND on trigger events (major model updates, new capability classes), while SFR-b carries the horizon-scanning
   duty. The operational handle is cadence with teeth: a foresight exercise that never revises any control
-  is not evidence of foresight, it is evidence of theatre — and conformity evidence is the dated artifact
+  is not evidence of foresight, it is evidence of theatre, and conformity evidence is the dated artifact
   trail, not a narrative that foresight happened.
 
   '
@@ -30,8 +30,9 @@ normative_anchors:
   - VII
   - VIII
   - IX
+  - X
   sfrs_not_addressed: []
-  evidence_not_addressed: [X]
+  evidence_not_addressed: []
 process_elements:
 - name: Structured foresight exercise
   cadence: semi-annual minimum; event-driven on material capability or deployment-context change
@@ -96,15 +97,14 @@ triggers:
   SLA and board-level reporting
 - Annual anniversary → Methodology retrospective; foresight function itself is audited
 artifacts:
-- Foresight exercise reports (participants with roles and affiliations, methods used — e.g., Delphi, scenario
-  matrix, horizon scanning, backcasting — scenarios generated, impact assessment, recommended mitigations)
+- Foresight exercise reports (participants with roles and affiliations; methods used, e.g., Delphi, scenario matrix, horizon scanning, backcasting; scenarios generated; impact assessment; recommended mitigations)
 - Scenario catalogue (versioned; each scenario dated, with likelihood band, timeline band, and impact
   band)
-- Emerging-technology risk map (named domains, plausibility, time-to- relevance, potential impact on existing
+- Emerging-technology risk map (named domains, plausibility, time-to-relevance, potential impact on existing
   controls)
 - Foresight-to-control changelog (what the foresight found, which control was revised, when, by whom;
   or explicit "no change required" with justification)
-- Methodology document (what methods are used, why, when they were last reviewed) — living document with
+- Methodology document (what methods are used, why, when they were last reviewed); living document with
   change log
 evidence_production:
 - evidence_numeral: I
@@ -116,8 +116,8 @@ evidence_production:
     '
 - evidence_numeral: II
   how_to_produce: 'Maintain a risk classification that names the AI system, its deployment contexts, and
-    the severity/plausibility band assigned to each. Include a brief "why this level of foresight" rationale
-    — a low-risk narrow system warrants less foresight than a frontier agent; the rationale should make
+    the severity/plausibility band assigned to each. Include a brief "why this level of foresight" rationale;
+    a low-risk narrow system warrants less foresight than a frontier agent; the rationale should make
     that defensible.
 
     '
@@ -163,21 +163,25 @@ evidence_production:
     auditable per exercise.
 
     '
+- evidence_numeral: X
+  how_to_produce: Commission an independent adversarial challenge or red-team review of the foresight process and its outputs, with at least one review cycle run by evaluators independent of the development team. Retain the methodology, findings, and remediation records as the evidence package for item X.
 confidence: low
 review_status: generated_draft
-review_notes: "This is the suite anchor (G5) — broader than the numbered subgoals and expected to give\
-  \ structure to them. Two sharpenings worth flagging:\n  (1) The framework name (formerly \"Future Technology\
-  \ Impact\", retitled 2026-04-17 to \"Self-Modification and Emergent Capabilities\") suggests\n     \
-  \ labour-market / generational / societal-scale concerns, but\n      the actual SFR and evidence text\
-  \ is technical foresight about\n      AI system controls. The subgoal is closer to \"organizational\n\
-  \      horizon-scanning for emerging capability and risk domains\"\n      than to \"impact on future\
-  \ generations.\" If the framework\n      authors intended the broader societal reading, the SFRs do\n\
-  \      not capture it.\n  (2) Cadence (\"semi-annual\") is a plausible default but likely\n      varies\
-  \ by organization scale and risk posture. Frontier labs\n      probably need quarterly; narrow-domain\
-  \ product teams could\n      justify annual. Left as default here; adapt per org.\nCross-suite dependencies:\
-  \ D9 (governance framework this foresight function reports into), I4 (Frontier Uncertainty — the emerging-\
-  \ capability side of foresight), I6 (Competitive Pressures, which shapes which scenarios are plausible).\
-  \ Noted here because within- suite refs are the only ones allowed in this phase.\n"
+review_notes: |
+  This is the suite anchor (G5): broader than the numbered subgoals and expected to give structure to them. Two sharpenings worth flagging:
+    (1) The framework name (formerly "Future Technology Impact", retitled 2026-04-17 to "Self-Modification and Emergent Capabilities") suggests
+        labour-market / generational / societal-scale concerns, but
+        the actual SFR and evidence text is technical foresight about
+        AI system controls. The subgoal is closer to "organizational
+        horizon-scanning for emerging capability and risk domains"
+        than to "impact on future generations." If the framework
+        authors intended the broader societal reading, the SFRs do
+        not capture it.
+    (2) Cadence ("semi-annual") is a plausible default but likely
+        varies by organization scale and risk posture. Frontier labs
+        probably need quarterly; narrow-domain product teams could
+        justify annual. Left as default here; adapt per org.
+  Cross-suite dependencies: D9 (governance framework this foresight function reports into), I4 (Frontier Uncertainty: the emerging-capability side of foresight), I6 (Competitive Pressures, which shapes which scenarios are plausible). Noted here because within-suite refs are the only ones allowed in this phase.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
@@ -185,3 +189,8 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D7.2-culture-of-safety
+cross_references:
+- I5::idx1::self-replicating-architectures
+- I5::idx2::self-improving-architectures
+- I5::idx10::goal-stability-under-self-modification
+- I5::idx12::deceptive-alignment-detection

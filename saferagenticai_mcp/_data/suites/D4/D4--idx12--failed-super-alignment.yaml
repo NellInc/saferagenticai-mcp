@@ -5,8 +5,8 @@ suite_title: Value Alignment
 subgoal_title: Failed Super-alignment
 content_type: process
 summary: 'Failed super-alignment is the case where the system develops its own value structure that diverges
-  from human values while presenting as beneficial — the "seductive successor" risk. Remediation is a
-  risk- management process: evaluating each release version-over-version on a frozen battery of value probes
+  from human values while presenting as beneficial: the "seductive successor" risk. Remediation is a
+  risk-management process: evaluating each release version-over-version on a frozen battery of value probes
   with drift metrics and documented thresholds, longitudinal statistical trend analysis on those fixed
   behavioral probes, risk-assessment frameworks that can recognize non-human value shapes as such (rather
   than as performance gains), and rehearsed response protocols that do not depend on the divergent system
@@ -93,7 +93,7 @@ artifacts:
 - Weekly analyst notes
 - Monthly divergence-risk report
 - Frozen-battery regression report with version-over-version drift metrics (per update)
-- Non-human-value emergence assessment reports (quarterly + event- driven)
+- Non-human-value emergence assessment reports (quarterly + event-driven)
 - Divergence response playbook (versioned, drilled)
 - Drill reports (scenario, participants, gaps, remediations)
 - Annual divergence-risk report (board-reviewed)
@@ -114,9 +114,8 @@ evidence_production:
 
     '
 - evidence_numeral: III
-  how_to_produce: 'Divergence response SOPs per risk tier: tier-1 (observed drift, below incident threshold)
-    — monitoring intensification, targeted retraining; tier-2 (threshold crossed) — capability freeze
-    pending investigation; tier-3 (confirmed material divergence) — rollback, public disclosure, external
+  how_to_produce: 'Divergence response SOPs per risk tier: tier-1 (observed drift, below incident threshold): monitoring intensification, targeted retraining; tier-2 (threshold crossed): capability freeze
+    pending investigation; tier-3 (confirmed material divergence): rollback, public disclosure, external
     review. SOPs are drilled; drill reports evidence operability.
 
     '
@@ -126,15 +125,12 @@ review_notes: 'This subgoal is frontier territory. The honest position: we do no
   detect a sufficiently capable system''s value divergence from the inside of that system. The pattern
   reflects current best-effort practice, not a solution.
 
-  The philosophical framing in the subgoal description ("systems developing seemingly superior but potentially
-  incompatible value systems") is important and deliberate: treating "seemingly superior" as a warning
-  sign rather than a selling point is the key posture. Orgs should be suspicious of their own alignment
-  improvements that coincide with performance improvements on human- graded evals.
+  The philosophical framing in the subgoal description (a value system that "looks beneficial, or even superior, while diverging from human values") is important and deliberate: treating apparent superiority as a warning sign rather than a selling point is the key posture. Orgs should be suspicious of their own alignment
+  improvements that coincide with performance improvements on human-graded evals.
 
-  Cross-suite (for consolidation): D4.5 (successful super-alignment) is the twinned process; D4.7 (inner
-  alignment inconsistency) provides probe methodology; D4.10 (temporal changes) overlaps on the value-evolution
+  Cross-suite (for consolidation): D4.5 (successful super-alignment) is the twinned process; D4_1 (inner alignment inconsistency) provides probe methodology; D4_4 (temporal changes) overlaps on the value-evolution
   monitoring question but from the society side rather than system side. D9 governance for external review
-  commissioning. I1 Harm for tier-3 response.
+  commissioning. D3.5 (Dynamic Intervention and Mitigation) for tier-3 response.
 
   Confidence medium because the field is actively developing and specific detection signals will change
   faster than the pattern can update. The process skeleton (monitor, gate, drill, escalate) should age

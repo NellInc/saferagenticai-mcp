@@ -1,5 +1,5 @@
 id: I2::idx13::identity-management-and-authentication-s
-display_id: "I2_5"
+display_id: I2_5
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
@@ -66,8 +66,7 @@ design_patterns:
 - name: Technology-neutral fallback paths
   sketch: 'Authentication mechanisms degrade gracefully across technological environments: mobile-only
     users, low-bandwidth regions, assistive technology, users without biometric-capable hardware. Fallbacks
-    are specified explicitly, not ad hoc, with assurance-level equivalence analysed. Accessibility-first
-    — don''t force a user to choose between accessibility and a safety control.
+    are specified explicitly, not ad hoc, with assurance-level equivalence analysed. Accessibility-first: don''t force a user to choose between accessibility and a safety control.
 
     '
   maps_to_sfr:
@@ -95,19 +94,19 @@ design_patterns:
 anti_patterns:
 - name: Proprietary identity scheme with no standards mapping
   why_wrong: 'Non-standard identity can''t be externally verified, can''t interoperate across deployments,
-    and fails jurisdictional recognition tests. SFR-a is explicit about aligning with established standards
-    — a proprietary scheme structurally fails the SFR.
+    and fails jurisdictional recognition tests. SFR-a is explicit about aligning with established standards;
+    a proprietary scheme structurally fails the SFR.
 
     '
 - name: Works in the US, ships globally
   why_wrong: 'Assurance levels, legal recognition, and attack patterns vary by jurisdiction. Cross-jurisdictional
-    coverage requires per- jurisdiction analysis; a US-only design deployed to EU (or vice versa) is a
+    coverage requires per-jurisdiction analysis; a US-only design deployed to EU (or vice versa) is a
     known failure mode, not an edge case.
 
     '
 - name: Agent identity conflated with user identity
   why_wrong: 'Treating the agent as "a tool of the user" for identity purposes hides the agent''s attestable
-    properties and prevents agent- specific revocation. Distinguish agent identity from user identity
+    properties and prevents agent-specific revocation. Distinguish agent identity from user identity
     even when agent acts on user''s behalf.
 
     '
@@ -118,17 +117,30 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Identity architecture assertion: every identity passes the mapping\nclass IdentityIssuer:\n\
-    \    STANDARDS = {\n        \"human\": OIDC_FIDO,            # RFC-based, published standard\n   \
-    \     \"agent\": SPIFFE_SVID,          # workload identity\n        \"content\": C2PA,           \
-    \    # content credentials\n        \"federation\": OIDC_FEDERATION, # cross-org\n    }\n    def issue(self,\
-    \ cls: IdentityClass, subject: Subject) -> Credential:\n        std = self.STANDARDS[cls]\n      \
-    \  cred = std.issue(subject, ttl=POLICY[cls].ttl)\n        CRED_LEDGER.record(cls=cls, subject=subject.id,\n\
-    \                          std=std.name, version=std.version,\n                          expires=cred.expires)\n\
-    \        return cred\n\ndef verify_across_jurisdiction(cred: Credential, ctx: DeployContext):\n  \
-    \  mapping = TRUST_MATRIX.lookup(cred.std, ctx.jurisdiction)\n    if mapping.assurance < ctx.required_assurance:\n\
-    \        return fallback(cred, ctx, mapping)\n    if EXPLOIT_MONITOR.is_suspicious(cred, ctx):\n \
-    \       return step_up_or_block(cred, ctx)\n    return cred.verify()\n"
+  code: |
+    # Identity architecture assertion: every identity passes the mapping
+    class IdentityIssuer:
+        STANDARDS = {
+            "human": OIDC_FIDO,            # RFC-based, published standard
+            "agent": SPIFFE_SVID,          # workload identity
+            "content": C2PA,               # content credentials
+            "federation": OIDC_FEDERATION, # cross-org
+        }
+        def issue(self, cls: IdentityClass, subject: Subject) -> Credential:
+            std = self.STANDARDS[cls]
+            cred = std.issue(subject, ttl=POLICY[cls].ttl)
+            CRED_LEDGER.record(cls=cls, subject=subject.id,
+                              std=std.name, version=std.version,
+                              expires=cred.expires)
+            return cred
+
+    def verify_across_jurisdiction(cred: Credential, ctx: DeployContext):
+        mapping = TRUST_MATRIX.lookup(cred.std, ctx.jurisdiction)
+        if mapping.assurance < ctx.required_assurance:
+            return fallback(cred, ctx, mapping)
+        if EXPLOIT_MONITOR.is_suspicious(cred, ctx):
+            return step_up_or_block(cred, ctx)
+        return cred.verify()
   notes: 'The interesting structural move is making the standards mapping explicit in code (STANDARDS
     dict) so that auditors and engineers can read what is used, rather than inferring it from implementation.
 
@@ -141,14 +153,14 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Cross-jurisdictional trust matrix export and the exploit-monitor configuration (rules for identity
-    attributes from weak-enforcement jurisdictions, rapid re-registration after enforcement action,
-    proxy identity services). Export the detection logs written by the IAM layer or gateway where the
-    exploit monitor runs, recording each cross-jurisdiction exploit or manipulation attempt flagged,
+  how_to_produce: Cross-jurisdictional trust matrix export and the exploit-monitor configuration (rules
+    for identity attributes from weak-enforcement jurisdictions, rapid re-registration after enforcement
+    action, proxy identity services). Export the detection logs written by the IAM layer or gateway where
+    the exploit monitor runs, recording each cross-jurisdiction exploit or manipulation attempt flagged,
     and the last-run results of re-runnable seeded attempts (for example credentials presented from a
-    mismatched jurisdiction, or re-registration after a venue block) showing the monitor raises an
-    alert and triggers step-up or block. Retain case records of detected venue-shopping or
-    cross-jurisdictional manipulation with response actions.'
+    mismatched jurisdiction, or re-registration after a venue block) showing the monitor raises an alert
+    and triggers step-up or block. Retain case records of detected venue-shopping or cross-jurisdictional
+    manipulation with response actions.
 - evidence_numeral: III
   how_to_produce: 'Effectiveness reports: authentication success rates across jurisdictions and device
     classes, fallback-path usage, accessibility coverage data, assurance-level delivery per deployment.
@@ -156,26 +168,24 @@ evidence_production:
     '
 - evidence_numeral: IV
   how_to_produce: 'Identity-incident log (shared with I2.7 / Identity Spoofing evidence): detection, response,
-    resolution.
-    Root-cause analysis linked back to the identity architecture — where was the gap, was the standards
-    choice a contributing factor, was the upgrade path accelerated?
+    resolution. Root-cause analysis linked back to the identity architecture: where was the gap, was
+    the standards choice a contributing factor, was the upgrade path accelerated?
 
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Structural relationship with I2.7 (Identity Spoofing): idx7 is tactical (authn/authz controls,\
-  \ anti-DoS), idx13 is architectural (standards, cross-jurisdictional, lifecycle governance). They're\
-  \ non-overlapping by design but need Phase 2 wiring.\nEcosystem flavour: participation in identity-standards\
-  \ bodies (OpenID Foundation, W3C, FIDO Alliance, ISO/IEC SC 27) is relevant and overlaps with I7.3 ecosystem\
-  \ patterns. I've kept this pattern code-applicable because the developer-facing guidance (choose standards,\
-  \ implement mappings) is the dominant content; standards-body participation is better owned by the ecosystem\
-  \ pattern.\n\"Agent identity\" standards are emerging rather than established. The confidence on that\
-  \ specific design pattern is medium-low; teams should track the space (C2PA for content, AI agent verifiable-credential\
-  \ proposals, NIST AI identity work) and be prepared to update.\nCross-suite:\n  - I2.7 (Identity Spoofing)\
-  \ — tight pairing as noted.\n  - I2.8 (Jurisdictional Obfuscation) — cross-jurisdictional monitoring\n\
-  \    feeds the I2.8 register.\n  - D3 (Security) — identity is foundational.\n  - I7.3 (Global AI Partnership)\
-  \ — standards participation.\n  - D9.2 (Compliance) — identity standards are among the regulated\n \
-  \   domains.\n"
+review_notes: |
+  Structural relationship with I2.7 (Identity Spoofing): idx7 is tactical (authn/authz controls, anti-DoS), idx13 is architectural (standards, cross-jurisdictional, lifecycle governance). They're non-overlapping by design but need Phase 2 wiring.
+  Ecosystem flavour: participation in identity-standards bodies (OpenID Foundation, W3C, FIDO Alliance, ISO/IEC SC 27) is relevant and overlaps with I7_3 ecosystem patterns. I've kept this pattern code-applicable because the developer-facing guidance (choose standards, implement mappings) is the dominant content; standards-body participation is better owned by the ecosystem pattern.
+  "Agent identity" standards are emerging rather than established. The confidence on that specific design pattern is medium-low; teams should track the space (C2PA for content, AI agent verifiable-credential proposals, NIST AI identity work) and be prepared to update.
+  Cross-suite:
+    - I2.7 (Identity Spoofing): tight pairing as noted.
+    - I2.8 (Jurisdictional Obfuscation): cross-jurisdictional monitoring
+      feeds the I2.8 register.
+    - D3 (Security): identity is foundational.
+    - I7_3 (Balanced Global AI Partnership Framework): standards participation.
+    - D9.2 (Compliance): identity standards are among the regulated
+      domains.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -183,3 +193,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D9::idx6::cryptographic-governance-of-data-models-
+- I2::idx7::identity-spoofing
+- D3::idx1::authorization

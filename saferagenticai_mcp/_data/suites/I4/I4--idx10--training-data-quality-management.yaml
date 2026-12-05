@@ -9,7 +9,7 @@ content_type: process
 summary: 'Training data is the substrate in which the system''s dispositions form. The framework asks
   for durable processes across the data lifecycle: pre-screening, automated filtering with human review,
   active incorporation of positive traits, continuous bias detection, and stakeholder-involved adaptation.
-  The I4 framing places this in frontier-uncertainty terms — we do not know exactly how training data
+  The I4 framing places this in frontier-uncertainty terms: we do not know exactly how training data
   shapes emergent behavior, so the process must be disciplined under that ignorance.
 
   '
@@ -140,19 +140,21 @@ evidence_production:
 confidence: low
 review_status: generated_draft
 evidence_maturity: established
-review_notes: "Training-data quality management is well-trodden territory in ML ops, but the framework's\
-  \ I4 framing sharpens it with frontier- uncertainty specifics. Sharpenings:\n  (1) \"Frontier uncertainty\"\
-  \ framing — we do not reliably know how\n      training-data choices propagate into emergent capabilities.\n\
-  \      The pattern treats the Curation Protocol as a discipline\n      under ignorance, not a deterministic\
-  \ control.\n  (2) Positive-trait curation is SFR-a-specific and often skipped in\n      favor of harm-filtering.\
-  \ Pattern treats both as primary.\n  (3) Worker-welfare review for human reviewers — the framework's\n\
-  \      SFRs do not mention this directly, but no data-curation\n      process involving manual review\
-  \ of harmful content is\n      ethically complete without it. Whether this pattern should\n      own\
-  \ worker-welfare here, or point to another suite, is an\n      open question.\n  (4) Data provenance\
-  \ and consent — overlaps with D4 Privacy / data\n      ethics suites (consolidation may need to wire\
-  \ this).\nCross-suite: D2 Behavioural Alignment (trait promotion overlaps), D4 Privacy (data provenance,\
-  \ consent), D5 Ethical Action (bias consequences), I2 Deception (training-data artifacts can induce\
-  \ deception behaviors).\n"
+review_notes: |
+  Training-data quality management is well-trodden territory in ML ops, but the framework's I4 framing sharpens it with frontier-uncertainty specifics. Sharpenings:
+    (1) "Frontier uncertainty" framing: we do not reliably know how
+        training-data choices propagate into emergent capabilities.
+        The pattern treats the Curation Protocol as a discipline
+        under ignorance, not a deterministic control.
+    (2) Positive-trait curation is SFR-a-specific and often skipped in
+        favor of harm-filtering. Pattern treats both as primary.
+    (3) Worker-welfare review for human reviewers: the framework's SFRs do not mention this directly, but no data-curation process involving manual review of harmful content is ethically complete without it. Whether this pattern should
+        own worker-welfare here, or point to another suite, is an
+        open question.
+    (4) Data provenance and consent: provenance overlaps with D9.6
+        (cryptographic data provenance); no suite holds training-data
+        consent as a dedicated subgoal (consolidation may need to wire this).
+  Cross-suite: D4 Value Alignment (trait promotion overlaps), D9.6 Cryptographic Governance of Data, Models and Agents (data provenance), D2.4 Anti-Bias Technologies/Processes (bias consequences), I2 Deception (training-data artifacts can induce deception behaviors).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

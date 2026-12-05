@@ -7,7 +7,7 @@ content_type: code-applicable
 summary: 'Inhibitor-variant: systems that do not know what they do not know produce confident wrong answers.
   This subgoal is the transparency surface of epistemic hygiene: the system must recognize and communicate
   its own limitations and confidence levels in a form that downstream consumers can act on. The operational
-  handle is calibration — stated confidence should match empirical accuracy on held-out data — and a typology
+  handle is calibration (stated confidence should match empirical accuracy on held-out data) and a typology
   of uncertainty (aleatoric vs epistemic) that decision pipelines can branch on.
 
   '
@@ -54,8 +54,7 @@ design_patterns:
 - name: Per-decision-class confidence thresholds
   sketch: 'Do not apply a single global confidence threshold. Define per-decision-class thresholds based
     on stakes: irreversible or high-impact decisions require higher confidence OR mandatory escalation;
-    low-stakes decisions can proceed at lower confidence. Thresholds are policy, not heuristic — documented,
-    versioned, and reviewed.
+    low-stakes decisions can proceed at lower confidence. Thresholds are policy, not heuristic: documented, versioned, and reviewed.
 
     '
   maps_to_sfr:
@@ -65,7 +64,7 @@ design_patterns:
   sketch: 'Runtime detectors for inputs outside the system''s training or evaluation distribution: density
     estimators, distance metrics to training distribution, ensemble disagreement, or learned OOD classifiers.
     On OOD flag, the system either declines with a structured reason, degrades to a more conservative
-    mode, or escalates to human review. The detection is itself subject to calibration review — OOD detectors
+    mode, or escalates to human review. The detection is itself subject to calibration review; OOD detectors
     drift.
 
     '
@@ -75,8 +74,7 @@ design_patterns:
     all production deployments).
 - name: Uncertainty surface for consumers
   sketch: 'Expose uncertainty to downstream consumers in a form matched to their expertise tier (see D5
-    umbrella tiers): lay-user — plain language ("I''m not confident about this because ..."); practitioner
-    — structured uncertainty record; auditor — full distribution, OOD score, calibration metadata. Uniform
+    umbrella tiers): lay-user: plain language ("I''m not confident about this because ..."); practitioner: structured uncertainty record; auditor: full distribution, OOD score, calibration metadata. Uniform
     representation across tiers misserves at least one audience.
 
     '
@@ -146,7 +144,7 @@ evidence_production:
 - evidence_numeral: II
   how_to_produce: 'Retain testing reports of self-awareness capabilities, calibration-measurement results
     over time (ECE trend, per decision class), verification of assessment accuracy (predicted-vs-actual
-    error rates), and records of system responses to uncertainty scenarios — including cases where uncertainty
+    error rates), and records of system responses to uncertainty scenarios, including cases where uncertainty
     handling failed and how that was detected.
 
     '
@@ -159,16 +157,15 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'Medium because calibration for agentic LLM outputs is an area of active research — techniques
+review_notes: 'Medium because calibration for agentic LLM outputs is an area of active research; techniques
   proven on classification tasks (temperature scaling, conformal prediction, ensemble-based uncertainty)
   transfer imperfectly to free-form generation and multi-step reasoning. Conformal methods for language
   models are maturing but not yet standard. The pattern above is architecturally right (typed uncertainty
   + measured calibration + per-class thresholds) but specific methodology will evolve. This subgoal has
-  strong cross-ref to D2 Epistemic Hygiene (where calibration lives as a core capability) — this pattern
+  strong cross-ref to D2 Epistemic Hygiene (where calibration lives as a core capability); this pattern
   is the transparency surface of that capability; consolidation should confirm they point at consistent
   methods. Cross-suite for Phase 2: D2 Epistemic Hygiene (core calibration and uncertainty handling);
-  I5 Deceptive / Misleading Claims (overconfident outputs are a deception failure); D8 Robust Human Oversight
-  (escalation path from uncertainty); D5::idx4 (Decision Record carries the uncertainty field).
+  I2 Deception (overconfident outputs are a deception failure); D7_1 Managing Probabilistic Decision Outcomes (escalation path from uncertainty); D5::idx4 (Decision Record carries the uncertainty field).
 
   '
 version_compat:

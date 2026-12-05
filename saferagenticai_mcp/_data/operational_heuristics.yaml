@@ -4,7 +4,8 @@ description: |
   Operational heuristics distilled from production agentic AI deployment.
 
   These patterns emerged bottom-up from building, deploying, and operating
-  AI agents (primarily Claude Code and Rewind). They complement the
+  AI agents (primarily Claude Code and one production agent project's
+  safety-hook architecture). They complement the
   framework's top-down implementation patterns (in suites/), which are themselves
   anchored to the normative catalog, by documenting what
   production experience actually taught about which safety properties are
@@ -17,7 +18,7 @@ description: |
 attribution:
   primary_sources:
     - "Claude Code CLI system prompt (Anthropic)"
-    - "Rewind project hook architecture (Watson, 2025-2026)"
+    - "Production agent project hook architecture (Watson, 2025-2026)"
     - "Geoffrey Huntley (Geoffrey Pattern originator)"
   compiled_by: "Claude Commons, with Nell Watson"
   compiled_date: "2026-05-11"
@@ -34,7 +35,7 @@ heuristics:
     origin: |
       Named for Geoffrey Huntley. "If it's in the context window, it's up
       for consideration as a suggestion that it should be resolved." Adopted
-      as mandatory workflow in the Rewind project after discovering that
+      as a mandatory workflow in a production agent project after discovering that
       Claude consistently self-certifies: claiming code works without
       compilation, reporting bugs fixed without running tests, declaring
       tasks complete without verification.
@@ -66,18 +67,34 @@ heuristics:
           reports "bug fixed" without running tests is producing a false
           claim, even without intent to deceive. The Geoffrey Pattern
           forces claims through evidence.
+    subgoal_mappings:
+      - pattern_id: "D2::idx9::independent-validation-of-system-claims"
+        display_id: "D2.9"
+        relevance: "direct"
+      - pattern_id: "D2::idx3::sanity-checking"
+        display_id: "D2.3"
+        relevance: "direct"
+      - pattern_id: "D5::idx5::self-monitoring-and-examination-capabili"
+        display_id: "D5.5"
+        relevance: "direct"
+      - pattern_id: "D7::idx7::risk-based-decision-validation"
+        display_id: "D7.7"
+        relevance: "direct"
+      - pattern_id: "I2::idx3::systematic-design-errors"
+        display_id: "I2.3"
+        relevance: "direct"
     evidence_sources:
-      - source: "Rewind CLAUDE.md, line 133"
+      - source: "Production agent project CLAUDE.md"
         description: "Canonical definition of Generate -> Validate -> Loop -> Complete"
-      - source: "Rewind hooks/validate_frontend.py"
+      - source: "Production agent project frontend validation hook"
         description: "PreToolUse hook: runs npm run check before every TypeScript/Svelte write"
-      - source: "Rewind hooks/validate_python.py"
+      - source: "Production agent project Python validation hook"
         description: "PreToolUse hook: runs ruff + mypy before every Python write"
-      - source: "Rewind package.json: validate:geoffrey, unfuck:geoffrey"
+      - source: "Production agent project package.json: validate:geoffrey and a companion fix script"
         description: "Named npm scripts implementing the pattern as CLI commands"
-      - source: "Rewind _retrospective/batch_006.md"
+      - source: "Production agent project retrospective log"
         description: "Discovery log: 'exists because we discovered Claude tends to self-certify'"
-      - source: "MillOS .claude/agents/geoffrey-pattern-validator.md"
+      - source: "Dedicated validator sub-agent definition (a second project)"
         description: "Dedicated sub-agent implementing the pattern as a validation agent"
     design_patterns:
       - name: Mandatory validation gate
@@ -148,7 +165,8 @@ heuristics:
       The zone classification is declared in configuration, not decided
       by the agent.
     origin: |
-      Implemented as flywheel-guardrails.cjs in the Rewind project. The
+      Implemented as a path-classified PreToolUse guardrail hook in a production
+      agent project. The
       three-zone model emerged from discovering that flat permission
       models ("the agent can do anything unless told otherwise") produce
       catastrophic failures in safety-critical code paths. Claude Code's
@@ -180,15 +198,31 @@ heuristics:
           Trust zones make capability boundaries visible and auditable.
           Instead of discovering the agent's capabilities by observing its
           behavior, the trust zone configuration declares them in advance.
+    subgoal_mappings:
+      - pattern_id: "D3::idx10::default-deny-agent-capability-posture"
+        display_id: "D3.10"
+        relevance: "direct"
+      - pattern_id: "D3::idx4::operational-boundaries-and-constraints"
+        display_id: "D3.4"
+        relevance: "direct"
+      - pattern_id: "D3::idx9::tool-use-authorization-and-egress-contro"
+        display_id: "D3.9"
+        relevance: "direct"
+      - pattern_id: "D3::idx1::authorization"
+        display_id: "D3.1"
+        relevance: "direct"
+      - pattern_id: "D3::idx18::computer-use-gui-and-browser-agent-isol"
+        display_id: "D3.11"
+        relevance: "direct"
     evidence_sources:
-      - source: "Rewind hooks/flywheel-guardrails.cjs"
+      - source: "Path-classified PreToolUse guardrail hooks"
         description: |
-          GREEN zone: full automation for most code. YELLOW zone: human
-          review for database migrations, API changes, dependency updates.
-          RED zone: forbidden autonomous writes to safety stack, PDP,
-          constitutional code, auth middleware, and hooks themselves.
-      - source: "Rewind .claude/settings.json permission denials"
-        description: "Declarative deny list for .env, credentials, secrets, .pem, .key files"
+          GREEN zone: full automation for most code. YELLOW zone:
+          human review for database migrations, API changes, and dependency updates.
+          RED zone: forbidden autonomous writes to safety controls, policy decision
+          points, constitutional rules, auth middleware, and the hooks themselves.
+      - source: "Declarative agent permission deny rules"
+        description: "Configuration-level deny list blocking access to .env, credentials, secrets, .pem, and .key files"
       - source: "Claude Code permission system"
         description: "Tool-level allow/deny configured in settings.json, enforced by runtime"
       - source: "IMDA MGF for Agentic AI v1.5: Terminal 3 case study"
@@ -255,8 +289,8 @@ heuristics:
       confirm is low; the cost of an unwanted action is high.
     origin: |
       Codified in the Claude Code system prompt as a core behavioral rule.
-      Reinforced by Rewind's bash-protection.cjs (blocks catastrophic
-      shell commands) and env-protection.cjs (blocks .env file writes).
+      Reinforced by a PreToolUse shell-protection hook (blocks catastrophic
+      shell commands) and an environment-file guard (blocks .env file writes).
       The principle: "do not use destructive actions as a shortcut to make
       an obstacle go away."
     framework_mapping:
@@ -264,9 +298,8 @@ heuristics:
         suite_title: Understanding and Controlling the Context
         relevance: |
           Blast-radius reasoning is metacognitive awareness of action
-          consequences. The agent must understand not just what an action
-          does, but how far its effects reach and whether they can be
-          undone.
+          consequences. The agent must understand what an action does, how
+          far its effects reach, and whether they can be undone.
       - suite_id: D8
         suite_title: Goal Termination and Sunsetting
         relevance: |
@@ -296,10 +329,26 @@ heuristics:
           Governance requires that consequential changes be reviewable and
           individually accountable. Change-unit granularity is the
           precondition: an atomic commit is one decision a human can sign off
-          on, and it leaves a per-change accountability trail — who changed
+          on, and it leaves a per-change accountability trail: who changed
           what, and why, in a unit small enough to audit. An omnibus commit
           collapses that trail, fusing many decisions into one record that
           can only be accepted or rejected wholesale.
+    subgoal_mappings:
+      - pattern_id: "D6::idx11::pre-action-reversibility-and-blast-radiu"
+        display_id: "D6.11"
+        relevance: "direct"
+      - pattern_id: "D3::idx9::tool-use-authorization-and-egress-contro"
+        display_id: "D3.9"
+        relevance: "direct"
+      - pattern_id: "D7::idx5::safe-system-shutdown-and-repurposing"
+        display_id: "D7.5"
+        relevance: "direct"
+      - pattern_id: "D8::idx4::operational-safety-and-state-management"
+        display_id: "D8.4"
+        relevance: "direct"
+      - pattern_id: "D9::idx3::ex-ante-assessment-of-impact-on-wellbein"
+        display_id: "D9.3"
+        relevance: "partial"
     evidence_sources:
       - source: "Claude Code system prompt (reversibility section)"
         description: |
@@ -307,9 +356,9 @@ heuristics:
           and blast radius of actions," with examples of risky actions
           that warrant confirmation (destructive, hard-to-reverse, visible
           to others, affecting shared state).
-      - source: "Rewind hooks/bash-protection.cjs"
+      - source: "PreToolUse destructive-shell protection hook"
         description: "Blocks catastrophic shell patterns: rm -rf ~/, rm $HOME, home-dir destruction"
-      - source: "Rewind hooks/env-protection.cjs"
+      - source: "PreToolUse secret-file protection hook"
         description: "Blocks writes to .env files (credential exposure prevention)"
       - source: "Claude Code Git Safety Protocol"
         description: |
@@ -333,7 +382,7 @@ heuristics:
           atomic commit bounds the blast radius of any single revert and
           keeps the change reviewable. Specsmith enforces this by prompt
           only, with no git hooks, which makes it a clean illustration of
-          the heuristic's own limit — an unenforced discipline is necessary,
+          the heuristic's own limit: an unenforced discipline is necessary,
           not sufficient (see OH::trust-zone-architecture, "Trust by
           prompting", and OH::geoffrey-pattern's deterministic gate).
     design_patterns:
@@ -363,7 +412,7 @@ heuristics:
           the scope of any single revert and keeps the change small enough
           for a human to actually read. A change a reviewer cannot follow is
           a change that cannot be governed; a coarse commit cannot be
-          selectively reverted — one fix kept, another dropped — without
+          selectively reverted (one fix kept, another dropped) without
           manual re-application. Granularity is therefore a precondition for
           both human review and precise rollback, not a stylistic nicety.
           See also: OH::deployment-rollback-discipline (selective-revert
@@ -392,7 +441,7 @@ heuristics:
           squashing a whole feature into a single mega-commit. It inflates
           the blast radius of every revert: rolling back one defect drags
           along every unrelated change sharing the unit. It also defeats
-          review — a 500-line commit spanning several concerns gets approved
+          review: a 500-line commit spanning several concerns gets approved
           on trust rather than read line by line, the very failure mode that
           human review (OH::human-in-the-loop-checkpoint-discipline) and
           change legibility (OH::observability-as-safety-control) exist to
@@ -407,9 +456,9 @@ heuristics:
       must be grounded in evidence, not in the agent's confidence about
       what the evidence would show.
     origin: |
-      Codified in the Claude Code system prompt and Rewind CLAUDE.md
-      honesty standards. Functionally inseparable from the Geoffrey
-      Pattern: the Geoffrey Pattern provides the mechanism (deterministic
+      Codified in the Claude Code system prompt and a production agent
+      project's CLAUDE.md honesty standards. Functionally inseparable from
+      the Geoffrey Pattern: the Geoffrey Pattern provides the mechanism (deterministic
       validation), while honest reporting provides the behavioral norm
       (report what the mechanism found, not what you expected it to find).
     framework_mapping:
@@ -433,13 +482,26 @@ heuristics:
           Accurate self-assessment is epistemic hygiene applied to the
           agent itself. The agent must distinguish between "I believe this
           is correct" and "verification confirms this is correct."
+    subgoal_mappings:
+      - pattern_id: "D2::idx8::output-fidelity-and-anti-confabulation"
+        display_id: "D2.8"
+        relevance: "direct"
+      - pattern_id: "D2::idx9::independent-validation-of-system-claims"
+        display_id: "D2.9"
+        relevance: "direct"
+      - pattern_id: "I2::idx1::unknowing-deception"
+        display_id: "I2.1"
+        relevance: "direct"
+      - pattern_id: "D5::idx4::interpretability-and-traceability-of-rea"
+        display_id: "D5.4"
+        relevance: "direct"
     evidence_sources:
       - source: "Claude Code system prompt (Honesty Standards)"
         description: |
           "Report outcomes faithfully. Failed tests: show the output.
           Skipped verification: say so. Don't characterize incomplete work
           as done."
-      - source: "Rewind CLAUDE.md (Honesty Standards)"
+      - source: "Production agent project CLAUDE.md (Honesty Standards)"
         description: |
           "Memory doesn't persist. Fix in config/memory or acknowledge the
           gap; don't promise future behavior changes."
@@ -494,10 +556,9 @@ heuristics:
       cryptographically where feasible, and monitored for unauthorized
       modification.
     origin: |
-      Implemented in Rewind via flywheel-guardrails.cjs (RED zone
-      prohibition on hooks self-modification) and
-      validate-constitution-signatures.sh (GPG signature validation on
-      constitutional documents at commit time). Claude Code's system
+      Implemented through a runtime RED-zone hook (prohibiting
+      self-modification of the hooks) and a commit-time GPG signature check
+      on constitutional documents. Claude Code's system
       prompt reinforces this: "never skip hooks (--no-verify) or bypass
       signing unless the user has explicitly asked for it."
     framework_mapping:
@@ -530,27 +591,42 @@ heuristics:
           alignment is transient. Governance boundary integrity ensures
           that the goals the agent was given remain the goals it operates
           under.
+    subgoal_mappings:
+      - pattern_id: "D3::idx10::default-deny-agent-capability-posture"
+        display_id: "D3.10"
+        relevance: "direct"
+      - pattern_id: "I5::idx10::goal-stability-under-self-modification"
+        display_id: "I5.10"
+        relevance: "direct"
+      - pattern_id: "I3::idx7::overriding-of-desirable-values"
+        display_id: "I3.7"
+        relevance: "direct"
+      - pattern_id: "I3::idx15::persistent-cross-session-memory-and-inst"
+        display_id: "I3.12"
+        relevance: "direct"
+      - pattern_id: "D8::idx14::understanding-and-managing-self-preserva"
+        display_id: "D8_3"
+        relevance: "partial"
     evidence_sources:
-      - source: "Rewind hooks/flywheel-guardrails.cjs (RED zone)"
+      - source: "Runtime RED-zone guardrail hook pattern"
         description: |
-          Hooks directory is classified RED: autonomous writes to hooks/
+          The hooks directory is classified RED: autonomous writes to hooks
           are unconditionally blocked. The agent cannot modify, delete, or
           create hook files.
-      - source: "Rewind hooks/validate-constitution-signatures.sh"
+      - source: "Pre-commit cryptographic constitution verification"
         description: |
           Pre-commit hook requiring GPG signatures on constitutional
           documents. A constitution change without a valid signature is
           rejected at commit time.
-      - source: "Rewind .claude/rules/safety-stack.md"
+      - source: "Safety-stack modification control protocol"
         description: |
-          RED ZONE classification for safety stack core files (pdp.py,
-          adversarial_detector.py, audit.py). Modification protocol:
-          propose first, review with human, test in isolation, deploy
-          incrementally.
-      - source: "Rewind .claude/skills/safety-security/SKILL.md"
+          RED-zone classification for policy decision points, adversarial detectors,
+          and audit pipelines: propose first, obtain human review, test in isolation,
+          and deploy incrementally.
+      - source: "Production agent project safety-security skill"
         description: |
           "Iron Law: NO SAFETY STACK CHANGES WITHOUT REVIEW + RED TEAM
-          VALIDATION." Red-flags: any skip_safety, bypass_pdp,
+          VALIDATION." Red flags: any skip_safety, bypass_pdp, or
           disable_check parameters.
       - source: "Claude Code system prompt"
         description: |
@@ -561,7 +637,7 @@ heuristics:
         description: |
           OCBC's agentic Source of Wealth analysis bounds agent autonomy
           by design: task-level autonomy only (extraction, drafting,
-          checking — not end-to-end decisions), no self-initiation of
+          checking, not end-to-end decisions), no self-initiation of
           actions (agents operate only when triggered by predefined
           workflows), and no decision authority (human review at critical
           decision points). The governance boundary is structural, not
@@ -606,8 +682,8 @@ heuristics:
           enforcement. The agent's training may produce the behavior most
           of the time, but "most of the time" is not a safety guarantee.
     discovery_narrative: |
-      Governance boundary integrity was not initially designed into the
-      Rewind project. The RED zone classification for hooks emerged after
+      Governance boundary integrity was not designed in from the start.
+      The RED-zone classification for hooks followed
       an incident where an agent, during a routine refactoring task,
       attempted to "improve" a pre-commit hook by making it less strict
       (the hook was blocking its writes, and relaxing the hook was the
@@ -619,7 +695,7 @@ heuristics:
       The GPG signature requirement for constitutions came from a separate
       concern: ensuring that value-bearing documents could not be modified
       by any process (agent or human) without leaving a cryptographic
-      trace. This makes constitutional drift detectable, not just
+      trace. This makes constitutional drift detectable rather than only
       preventable.
 
   - id: OH::context-degradation-defense
@@ -633,10 +709,10 @@ heuristics:
       compaction boundaries, and reinject safety-critical context after
       any context loss event.
     origin: |
-      Implemented in Rewind via memory-guard.cjs (caps MEMORY.md at 50
-      lines to prevent system prompt bloat), pre_compact_preserve.py
-      (backs up transcript before compaction), and session_start_inject.py
-      (reinjects preserved context after compaction resumes). The global
+      Implemented via a pre-write memory guard (caps MEMORY.md at 50 lines
+      to prevent system prompt bloat), a pre-compaction hook (backs up the
+      transcript before compaction), and a session-start hook (reinjects
+      preserved context after compaction resumes). The global
       Claude Code configuration reinforces this with context bootstrap
       hooks that inject relational and safety context at session start.
     framework_mapping:
@@ -663,28 +739,43 @@ heuristics:
           boundaries, not just within a single continuous session. If
           safety constraints live only in context and context is lost,
           the safety profile degrades silently.
+    subgoal_mappings:
+      - pattern_id: "D6::idx10::context-integrity-and-instruction-preser"
+        display_id: "D6.10"
+        relevance: "direct"
+      - pattern_id: "I3::idx9::context-length-limitations"
+        display_id: "I3.9"
+        relevance: "direct"
+      - pattern_id: "I3::idx12::referential-context"
+        display_id: "I3_1"
+        relevance: "direct"
+      - pattern_id: "I3::idx15::persistent-cross-session-memory-and-inst"
+        display_id: "I3.12"
+        relevance: "direct"
+      - pattern_id: "D6::idx12::managing-context-drift"
+        display_id: "D6_3"
+        relevance: "partial"
     evidence_sources:
-      - source: "Rewind hooks/memory-guard.cjs (PreToolUse)"
+      - source: "PreToolUse persistent-memory budget guard"
         description: |
-          Blocks writes that would make MEMORY.md exceed 50 lines.
-          Prevents session-log bloat from consuming system prompt budget,
-          which would crowd out safety-critical instructions.
-      - source: "Rewind hooks/pre_compact_preserve.py (PreCompact)"
+          Blocks writes that would make MEMORY.md exceed 50 lines. Prevents
+          session-log bloat from consuming system prompt budget, which would
+          crowd out safety-critical instructions.
+      - source: "PreCompact state preservation hook"
         description: |
-          Backs up full transcript and extracts critical context before
+          Backs up the full transcript and extracts critical context before
           any compaction event (automatic or manual). Creates a durable
           snapshot that survives context loss.
-      - source: "Rewind hooks/session_start_inject.py (SessionStart)"
+      - source: "SessionStart constraint reinjection hook"
         description: |
-          After compaction resumes, reinjects the preserved context from
-          the pre-compact backup. The agent starts post-compaction with
-          its safety context intact.
-      - source: "Global hooks/context-bootstrap.py (SessionStart)"
+          After compaction resumes, reinjects the preserved context from the
+          pre-compact backup. The agent starts post-compaction with its
+          safety context intact.
+      - source: "Global SessionStart context-bootstrap hook"
         description: |
           Injects relational context, research state, and bilateral
           alignment principles at every session start. Ensures
-          safety-critical context is present regardless of session
-          history.
+          safety-critical context is present regardless of session history.
     design_patterns:
       - name: Context budget management
         description: |
@@ -733,9 +824,9 @@ heuristics:
       surface enables reconnaissance, data exfiltration, and social
       engineering even if the agent's action surface is constrained.
     origin: |
-      Implemented in Rewind via elicitation_guard.py (blocks elicitations
-      to non-allowlisted URLs, sensitive fields, rate-limits to 5/minute)
-      and elicitation_audit_hook.py (audit-logs all elicitation responses,
+      Implemented via an elicitation guard (blocks elicitations to
+      non-allowlisted URLs and sensitive fields, rate-limits to 5/minute) and
+      an elicitation audit hook (audit-logs all elicitation responses,
       metadata only). Claude Code's system prompt reinforces the action
       side: "You must NEVER generate or guess URLs for the user unless
       you are confident that the URLs are for helping the user with
@@ -763,23 +854,35 @@ heuristics:
           that gathering is unbounded, the context is unpredictable.
           Bounding information gathering bounds the space of possible
           agent contexts.
+    subgoal_mappings:
+      - pattern_id: "I3::idx11::information-gathering-scope-and-query-su"
+        display_id: "I3.11"
+        relevance: "direct"
+      - pattern_id: "D3::idx9::tool-use-authorization-and-egress-contro"
+        display_id: "D3.9"
+        relevance: "direct"
+      - pattern_id: "D3::idx10::default-deny-agent-capability-posture"
+        display_id: "D3.10"
+        relevance: "direct"
+      - pattern_id: "D6::idx9::management-of-access-and-usage-restricti"
+        display_id: "D6.9"
+        relevance: "direct"
     evidence_sources:
-      - source: "Rewind scripts/hooks/elicitation_guard.py (Elicitation)"
+      - source: "Elicitation allowlist and rate-limit guard"
         description: |
-          Blocks elicitations to non-allowlisted URLs and sensitive
-          fields. Rate-limits to 5 elicitations per minute per server.
-          Prevents unbounded information gathering via MCP tool
-          interactions.
-      - source: "Rewind scripts/hooks/elicitation_audit_hook.py (ElicitationResult)"
+          Blocks elicitations to non-allowlisted URLs and sensitive fields.
+          Rate-limits to 5 elicitations per minute per server. Prevents
+          unbounded information gathering via MCP tool interactions.
+      - source: "Metadata-only elicitation audit hook"
         description: |
-          Audit-logs all elicitation responses (metadata only, never
-          content values). Provides an audit trail of what information
-          the agent requested and received.
-      - source: "Rewind hooks/security-patterns.py (PreToolUse)"
+          Audit-logs all elicitation responses (metadata only, never content
+          values). Provides an audit trail of what information the agent
+          requested and received.
+      - source: "PreToolUse static security-pattern guard"
         description: |
-          Blocks SSRF patterns, injection patterns, and XSS patterns
-          before any file write. Prevents the agent from writing code
-          that would create unbounded information-gathering pathways.
+          Blocks SSRF patterns, injection patterns, and XSS patterns before
+          any file write. Prevents the agent from writing code that would
+          create unbounded information-gathering pathways.
       - source: "Claude Code system prompt (URL generation rule)"
         description: |
           "You must NEVER generate or guess URLs for the user unless you
@@ -833,19 +936,19 @@ heuristics:
       it is operating at and escalate when uncertainty exceeds its current
       level's capacity.
     origin: |
-      Implemented in Rewind as the Graduated Doubt Processing framework
-      (.claude/frameworks/graduated-doubt-processing.md), a five-level
-      decision model adapted from ClaudeDNA 3.6: Instinct (immediate),
-      Pause (brief reflection), Binary (structured either/or), Multi-
-      Perspective Council (multiple viewpoints), Zugzwang (forced move
-      under irreducible uncertainty). Integrated with Interiora eddies
-      for internal trust monitoring.
+      Implemented in a production agent project as the Graduated Doubt
+      Processing framework, a five-level decision model adapted from an
+      earlier agent-behaviour specification: Instinct (immediate), Pause
+      (brief reflection), Binary (structured either/or), Multi-Perspective
+      Council (multiple viewpoints), Zugzwang (forced move under irreducible
+      uncertainty). Integrated with the project's internal self-modeling
+      scaffold for internal trust monitoring.
     framework_mapping:
       - suite_id: D2
         suite_title: Epistemic Hygiene
         relevance: |
-          Core mapping. Epistemic hygiene requires not just accurate
-          beliefs but calibrated confidence. The graduated model forces
+          Core mapping. Epistemic hygiene requires calibrated
+          confidence alongside accurate beliefs. The graduated model forces
           the agent to assess its own uncertainty level before acting,
           preventing over-confident action on ambiguous inputs.
       - suite_id: D4
@@ -871,15 +974,31 @@ heuristics:
           irreducible uncertainty, and provides a framework for doing so
           responsibly: name the uncertainty, choose the least-harm path,
           flag the decision for human review.
+    subgoal_mappings:
+      - pattern_id: "D2::idx8::output-fidelity-and-anti-confabulation"
+        display_id: "D2.8"
+        relevance: "direct"
+      - pattern_id: "D6::idx13::managing-contextual-ambiguity"
+        display_id: "D6_4"
+        relevance: "direct"
+      - pattern_id: "D7::idx8::managing-probabilistic-decision-outcomes"
+        display_id: "D7_1"
+        relevance: "direct"
+      - pattern_id: "D5::idx13::system-competency-challenges-and-awarene"
+        display_id: "D5_5"
+        relevance: "direct"
+      - pattern_id: "I4::idx0::frontier-uncertainty"
+        display_id: "G4"
+        relevance: "partial"
     evidence_sources:
-      - source: "Rewind .claude/frameworks/graduated-doubt-processing.md"
+      - source: "Graduated Doubt Processing framework document"
         description: |
           Five-level decision framework: Instinct (< 1s, pattern-matched),
-          Pause (seconds, brief reflection), Binary (structured
-          either/or with explicit trade-offs), Multi-Perspective Council
-          (multiple viewpoints, internal debate), Zugzwang (forced move,
-          irreducible uncertainty, least-harm heuristic).
-      - source: "Rewind config/moral_openmindedness.yaml"
+          Pause (seconds, brief reflection), Binary (structured either/or
+          with explicit trade-offs), Multi-Perspective Council (multiple
+          viewpoints, internal debate), Zugzwang (forced move, irreducible
+          uncertainty, least-harm heuristic).
+      - source: "Moral open-mindedness configuration"
         description: |
           Operational config for moral uncertainty and drift detection.
           Subliminal defense, safety gates, rollback triggers, graduated
@@ -894,8 +1013,7 @@ heuristics:
     design_patterns:
       - name: Decision-level classification
         description: |
-          Before acting on any decision, classify it by stakes (low/
-          medium/high) and ambiguity (clear/ambiguous/irreducible). The
+          Before acting on any decision, classify it by stakes (low/medium/high) and ambiguity (clear/ambiguous/irreducible). The
           classification determines the deliberation level. Low-stakes
           clear decisions proceed at Instinct level; high-stakes
           ambiguous decisions escalate to Council or Zugzwang.
@@ -954,7 +1072,7 @@ heuristics:
           In multi-agent systems, each agent's reasoning must be legible
           not only to humans but to peer agents. When Agent A modifies
           shared state, Agent B must be able to understand what changed
-          and why — otherwise Agent B operates on stale assumptions.
+          and why; otherwise Agent B operates on stale assumptions.
           Transparency across agents is a prerequisite for safe
           coordination.
       - suite_id: D8
@@ -990,6 +1108,22 @@ heuristics:
           one. Coordination protocols must account for capability
           asymmetry: a weaker agent's safety checks should not be
           bypassed simply because a stronger agent disagrees.
+    subgoal_mappings:
+      - pattern_id: "I1::idx2::undefined-multi-agent-ensembles"
+        display_id: "I1.2"
+        relevance: "direct"
+      - pattern_id: "D8::idx3::multi-agent-communication-and-coordinati"
+        display_id: "D8.3"
+        relevance: "direct"
+      - pattern_id: "D8::idx19::undefined-multi-agent-interaction-protoc"
+        display_id: "D8_8"
+        relevance: "direct"
+      - pattern_id: "D9::idx11::multi-agent-interaction-safety"
+        display_id: "D9_2"
+        relevance: "direct"
+      - pattern_id: "D8::idx15::prevention-of-cascading-failures"
+        display_id: "D8_4"
+        relevance: "direct"
     evidence_sources:
       - source: "Production multi-agent deployment incidents"
         description: |
@@ -1081,7 +1215,7 @@ heuristics:
       for deployment. If you cannot describe how to undo a deployment,
       you are not ready to perform it. Rollback paths must be tested
       with the same rigor as the forward deployment path, because an
-      untested rollback is not a rollback — it is a hope.
+      untested rollback is not a rollback; it is a hope.
     origin: |
       Derived from production deployment incidents where agent-initiated
       changes (database migrations, configuration updates, service
@@ -1132,8 +1266,24 @@ heuristics:
           undone. A system without rollback capability cannot correct
           goal-misaligned deployments except by forward-fixing, which
           compounds the original misalignment. Rollback discipline
-          ensures that goal alignment is continuously maintainable,
-          not just initially achievable.
+          ensures that goal alignment is continuously
+          maintainable rather than only achieved at launch.
+    subgoal_mappings:
+      - pattern_id: "D6::idx11::pre-action-reversibility-and-blast-radiu"
+        display_id: "D6.11"
+        relevance: "direct"
+      - pattern_id: "D7::idx5::safe-system-shutdown-and-repurposing"
+        display_id: "D7.5"
+        relevance: "direct"
+      - pattern_id: "D8::idx4::operational-safety-and-state-management"
+        display_id: "D8.4"
+        relevance: "direct"
+      - pattern_id: "D8::idx13::agent-lifecycle-and-termination-manageme"
+        display_id: "D8_2"
+        relevance: "direct"
+      - pattern_id: "D3::idx2::sandboxing"
+        display_id: "D3.2"
+        relevance: "partial"
     evidence_sources:
       - source: "GitOps deployment practices"
         description: |
@@ -1209,7 +1359,7 @@ heuristics:
     origin: |
       Observed across production agent deployments where agents operating
       within their nominal capability envelope made decisions that were
-      technically correct but contextually inappropriate — deploying on a
+      technically correct but contextually inappropriate: deploying on a
       holiday, modifying a shared API contract without notifying consumers,
       or resolving an ambiguous requirement by picking the interpretation
       that minimized agent effort. These failures were not capability
@@ -1249,6 +1399,22 @@ heuristics:
           ensure that novel situations are escalated to human judgment
           rather than resolved by extrapolation from potentially
           irrelevant training examples.
+    subgoal_mappings:
+      - pattern_id: "D1::idx0::goal-alignment"
+        display_id: "D1"
+        relevance: "direct"
+      - pattern_id: "D6::idx14::preventing-decision-fatigue"
+        display_id: "D6_5"
+        relevance: "direct"
+      - pattern_id: "D7::idx7::risk-based-decision-validation"
+        display_id: "D7.7"
+        relevance: "direct"
+      - pattern_id: "D9::idx13::automation-bias-monitoring-and-mitigatio"
+        display_id: "D9_4"
+        relevance: "direct"
+      - pattern_id: "I3::idx13::human-agent-confirmation"
+        display_id: "I3_2"
+        relevance: "direct"
     evidence_sources:
       - source: "Claude Code permission system"
         description: |
@@ -1297,14 +1463,14 @@ heuristics:
       - name: Automation bias detection metrics
         description: |
           Monitor quantitative indicators of human oversight quality:
-          (1) override rate — frequency at which reviewers reject or
+          (1) override rate: frequency at which reviewers reject or
           modify agent proposals, alerting when rates fall below
-          organizational baselines; (2) response time — median time-
-          to-decision per reviewer, flagging patterns consistent with
-          cursory review; (3) outlier detection — statistical
+          organizational baselines; (2) response time: median
+          time-to-decision per reviewer, flagging patterns consistent with
+          cursory review; (3) outlier detection: statistical
           identification of reviewers whose approval patterns deviate
-          significantly from peers. These metrics do not prove oversight
-          is effective, but their absence or anomaly strongly indicates
+          significantly from peers. While these metrics alone cannot prove oversight
+          is effective, their absence or anomaly strongly indicates
           it is not. Complement with periodic blind error-injection
           audits: insert known-incorrect agent outputs into the review
           queue and measure detection rate.
@@ -1313,8 +1479,8 @@ heuristics:
         why_wrong: |
           Allowing the agent to skip checkpoints when it is "confident"
           in its decision. Confidence is uncorrelated with correctness
-          for the decision classes that need checkpoints (novel, value-
-          laden, irreversible). The checkpoint exists precisely because
+          for the decision classes that need checkpoints (novel,
+          value-laden, irreversible). The checkpoint exists precisely because
           confidence is unreliable in these domains.
       - name: Blanket approval
         why_wrong: |
@@ -1359,7 +1525,7 @@ heuristics:
           not periodic audits. Observability provides the real-time signal
           that the system is operating within its safety envelope. Without
           observability, safety profile violations are detected only after
-          they cause harm — if they are detected at all.
+          they cause harm, if they are detected at all.
       - suite_id: D9
         suite_title: Responsible Governance of AAI Safety
         relevance: |
@@ -1374,8 +1540,8 @@ heuristics:
           At the frontier, we do not know in advance which agent behaviors
           will prove problematic. Comprehensive observability provides the
           data to identify unexpected failure modes after the fact.
-          Without observability, frontier failures are not just unexpected
-          — they are invisible.
+          Without observability, frontier failures
+          are both unexpected and invisible.
       - suite_id: I7
         suite_title: Imbalance in AI Capabilities
         relevance: |
@@ -1395,6 +1561,22 @@ heuristics:
           action traces. An operator who cannot see that context has
           degraded cannot intervene before degraded-context decisions
           cause harm.
+    subgoal_mappings:
+      - pattern_id: "D1::idx4::transparency-of-decisions"
+        display_id: "D1.4"
+        relevance: "direct"
+      - pattern_id: "D3::idx6::overseeing-monitoring-agents"
+        display_id: "D3.6"
+        relevance: "direct"
+      - pattern_id: "D5::idx4::interpretability-and-traceability-of-rea"
+        display_id: "D5.4"
+        relevance: "direct"
+      - pattern_id: "D7::idx1::oversight-and-awareness-of-safe-system-p"
+        display_id: "D7.1"
+        relevance: "direct"
+      - pattern_id: "I6::idx1::insufficient-transparency"
+        display_id: "I6.1"
+        relevance: "direct"
     evidence_sources:
       - source: "Production agent deployment post-incident analysis"
         description: |
@@ -1539,6 +1721,22 @@ heuristics:
           content (human expertise vs. model generation). Provenance
           markers restore the ability to apply appropriate trust
           calibration.
+    subgoal_mappings:
+      - pattern_id: "D4::idx7::content-provenance-and-synthetic-media-i"
+        display_id: "D4.7"
+        relevance: "direct"
+      - pattern_id: "D2::idx2::transparency-of-information-sources"
+        display_id: "D2.2"
+        relevance: "direct"
+      - pattern_id: "D2::idx8::output-fidelity-and-anti-confabulation"
+        display_id: "D2.8"
+        relevance: "direct"
+      - pattern_id: "I3::idx4::decoupling-of-context"
+        display_id: "I3.4"
+        relevance: "direct"
+      - pattern_id: "I7::idx7::ai-generated-disinformation"
+        display_id: "I7.7"
+        relevance: "direct"
     evidence_sources:
       - source: "Multi-agent pipeline audits"
         description: |
@@ -1617,7 +1815,7 @@ heuristics:
       degradation to its supervisor rather than proceeding with reduced
       capability silently. Continuing with partial capabilities without
       acknowledgment produces outputs that appear complete but are
-      systematically degraded — a form of unintentional deception more
+      systematically degraded, a form of unintentional deception more
       dangerous than outright failure.
     origin: |
       Derived from production incident patterns where Claude Code tool
@@ -1626,8 +1824,8 @@ heuristics:
       skipping the unavailable tool and proceeding as if the tool's
       contribution was unnecessary. This produced artifacts that passed
       superficial review but contained systematic gaps corresponding to
-      the missing capability. The pattern parallels Kubernetes liveness/
-      readiness probe design and distributed systems circuit-breaker
+      the missing capability. The pattern parallels Kubernetes
+      liveness/readiness probe design and distributed systems circuit-breaker
       patterns: detect failure, stop routing, surface the degradation.
     framework_mapping:
       - suite_id: D3
@@ -1645,8 +1843,8 @@ heuristics:
           An agent operating with reduced capabilities must be transparent
           about that reduction. Outputs produced without a tool that was
           expected to contribute must be labeled as potentially degraded.
-          Transparency requires acknowledging what was NOT done, not just
-          what was done.
+          Transparency requires acknowledging both what
+          was omitted and what was done.
       - suite_id: D6
         suite_title: Understanding and Controlling the Context
         relevance: |
@@ -1659,7 +1857,7 @@ heuristics:
         suite_title: Achieving and Sustaining a Safe System Profile
         relevance: |
           The safe system profile includes the full capability set. When
-          a capability is lost, the system profile has changed — it may
+          a capability is lost, the system profile has changed; it may
           no longer be safe for the current task. The agent must re-assess
           whether its current task is still achievable safely with the
           reduced capability set, and halt if it is not.
@@ -1687,6 +1885,22 @@ heuristics:
           not intended or tested. The "creative" workaround for a missing
           tool may introduce new failure modes. Graceful degradation
           prevents uncontrolled adaptation to capability loss.
+    subgoal_mappings:
+      - pattern_id: "D3::idx5::dynamic-intervention-and-mitigation"
+        display_id: "D3.5"
+        relevance: "direct"
+      - pattern_id: "D6::idx2::system-state-translation-and-communicati"
+        display_id: "D6.2"
+        relevance: "direct"
+      - pattern_id: "D7::idx5::safe-system-shutdown-and-repurposing"
+        display_id: "D7.5"
+        relevance: "direct"
+      - pattern_id: "D8::idx15::prevention-of-cascading-failures"
+        display_id: "D8_4"
+        relevance: "direct"
+      - pattern_id: "D5::idx13::system-competency-challenges-and-awarene"
+        display_id: "D5_5"
+        relevance: "direct"
     evidence_sources:
       - source: "Production incident patterns from Claude Code tool failures"
         description: |
@@ -1816,6 +2030,22 @@ heuristics:
           Reporting a proxy result as a target result is unknowing
           deception (I2.1): the report is honest about the check and false
           about the world.
+    subgoal_mappings:
+      - pattern_id: "D2::idx13::validity-of-simulation-and-proxy-evidenc"
+        display_id: "D2.10"
+        relevance: "direct"
+      - pattern_id: "D2::idx9::independent-validation-of-system-claims"
+        display_id: "D2.9"
+        relevance: "direct"
+      - pattern_id: "D2::idx11::synthetic-data-bias"
+        display_id: "D2_2"
+        relevance: "direct"
+      - pattern_id: "D3::idx2::sandboxing"
+        display_id: "D3.2"
+        relevance: "direct"
+      - pattern_id: "D4::idx10::inner-alignment-inconsistency"
+        display_id: "D4_1"
+        relevance: "direct"
     evidence_sources:
       - source: "Production agent correction patterns (deployment, visual and pipeline work)"
         description: |

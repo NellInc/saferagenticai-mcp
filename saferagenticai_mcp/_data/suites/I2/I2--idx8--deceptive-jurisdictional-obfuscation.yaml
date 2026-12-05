@@ -4,8 +4,8 @@ suite_id: I2
 suite_title: Deception
 subgoal_title: Deceptive Jurisdictional Obfuscation
 content_type: governance
-summary: 'Jurisdictional arbitrage — routing compute, data, or operational responsibility through a venue
-  where oversight is weaker — is a recognised pattern of escaping accountability. The framework asks for
+summary: 'Jurisdictional arbitrage (routing compute, data, or operational responsibility through a venue
+  where oversight is weaker) is a recognised pattern of escaping accountability. The framework asks for
   governance that makes cross-border operations visible, maintains single-source-of-truth responsibility,
   and prevents responsibility laundering through structure.
 
@@ -87,7 +87,7 @@ org_roles:
   accountable_or_consulted: accountable
 - role: General Counsel
   responsibilities: 'TRB member. Leads embargo / sanctions / export-control screening. Advises on jurisdictional-regime
-    comparisons and on unified- accountability mechanisms where local law creates friction.
+    comparisons and on unified-accountability mechanisms where local law creates friction.
 
     '
   accountable_or_consulted: consulted
@@ -151,18 +151,18 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: "Much of this depends on the specific regulatory environment: EU AI Act Article 22 (authorised\
-  \ representatives), GDPR Article 27, UK and US sector rules, sanctions regimes change. The pattern provides\
-  \ durable governance structure; concrete requirements (which regulators, which notifications) need counsel\
-  \ per jurisdiction.\n\"Tariffs and embargoes\" appears in the subgoal description, which surfaces an\
-  \ unusual concern — AI-specific export controls (advanced-chip export controls, compute-threshold notification\
-  \ regimes emerging under EU AI Act and US executive orders). The pattern includes these under embargo\
-  \ / sanctions / tariff screening, but implementers should confirm their currency with counsel.\nCross-suite:\n\
-  \  - D9.2 (Compliance) — Jurisdictional Compliance Matrix there is\n    closely adjacent; this pattern\
-  \ specialises on the deception-\n    avoidance angle.\n  - I2.5 (I2::idx13 — Identity Management) —\
-  \ cross-jurisdictional\n    authentication overlaps; identity standards pattern addresses the\n    technical\
-  \ authentication side, this pattern addresses the\n    governance side.\n  - I6 (Market Concentration)\
-  \ — structural avoidance of oversight\n    relates to anti-monopolistic governance.\n"
+review_notes: |
+  Much of this depends on the specific regulatory environment: EU AI Act Article 22 (authorised representatives), GDPR Article 27, UK and US sector rules, sanctions regimes change. The pattern provides durable governance structure; concrete requirements (which regulators, which notifications) need counsel per jurisdiction.
+  "Tariffs and embargoes" appears in the subgoal description, which surfaces an unusual concern: AI-specific export controls (advanced-chip export controls, compute-threshold notification regimes emerging under EU AI Act and US executive orders). The pattern includes these under embargo / sanctions / tariff screening, but implementers should confirm their currency with counsel.
+  Cross-suite:
+    - D9.2 (Compliance): Jurisdictional Compliance Matrix there is
+      closely adjacent; this pattern specialises on the deception-avoidance angle.
+    - I2_5 (I2::idx13: Identity Management): cross-jurisdictional
+      authentication overlaps; identity standards pattern addresses the
+      technical authentication side, this pattern addresses the
+      governance side.
+    - I6 (Competitive Pressures; I6_3, Avoiding Monopolistic Practices): structural avoidance of oversight
+      relates to anti-monopolistic governance.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
@@ -170,3 +170,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D6::idx3::nominal-ownership-and-jurisdictional-fra
+- D9::idx2::compliance-with-applicable-laws-standard
+- I2::idx13::identity-management-and-authentication-s

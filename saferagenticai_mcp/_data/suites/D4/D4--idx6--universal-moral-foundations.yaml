@@ -4,8 +4,8 @@ suite_id: D4
 suite_title: Value Alignment
 subgoal_title: Universal Moral Foundations
 content_type: governance
-summary: 'Universal moral foundations — the near-consensus floor of humanitarian and environmental values
-  that should not be traded away for performance — belong in a governance artifact with board-level ratification,
+summary: 'Universal moral foundations (the near-consensus floor of humanitarian and environmental values
+  that should not be traded away for performance) belong in a governance artifact with board-level ratification,
   not in ad-hoc product decisions. The framework expects the organization to name which international
   instruments it anchors to (UDHR, ICCPR, ICESCR, and emerging planetary/environmental rights), publish
   a hierarchy, and document the permissible trade-off frontier so engineers cannot individually override
@@ -42,7 +42,7 @@ policy_elements:
   - a
   - d
 - name: Moral-Value Hierarchy and Floor
-  description: 'Explicit ordering of values with a named "floor" — values that are non-tradeable regardless
+  description: 'Explicit ordering of values with a named "floor": values that are non-tradeable regardless
     of performance impact (e.g., prohibitions on torture, non-consensual medical experimentation, genocide
     incitement, child sexual abuse material, weapons of mass destruction uplift). Above the floor, a hierarchy
     expresses priority ordering with acceptable trade-off ranges documented. Floor updates require board
@@ -152,8 +152,7 @@ review_notes: 'Content-type decision: governance, because this is fundamentally 
   is delegated to D4.0 Codex encoding and D4.3 contextual application.
 
   Known tension: "universal moral foundations" is philosophically contested. The pattern deliberately
-  anchors to positive-law instruments (UDHR, covenants) rather than to moral-foundation theories (Haidt
-  et al.) — positive law is what orgs can be held accountable to. The framework mentions "universally
+  anchors to positive-law instruments (UDHR, covenants) rather than to moral-foundation theories (Haidt et al.), because positive law is what orgs can be held accountable to. The framework mentions "universally
   recognized" values; interpreting that as positive-law-ratified instruments is a defensible choice but
   should be named as a choice.
 
@@ -161,9 +160,8 @@ review_notes: 'Content-type decision: governance, because this is fundamentally 
   Bolivia, New Zealand''s Whanganui; EU environmental-rights framings); framing as "where applicable"
   rather than universal is honest to current status.
 
-  Cross-suite (for consolidation): D1 (Goals — Floor values cap goal pursuit); D9 (Governance — Charter
-  sits inside the broader governance framework); I1 (Harm — Floor is the D4-side anchor for what counts
-  as categorical harm); I7 (Imbalance — international-instrument anchoring resists single-region moral
+  Cross-suite (for consolidation): D1 (Goals: Floor values cap goal pursuit); D9 (Governance: Charter
+  sits inside the broader governance framework); I7.4 to I7.7 (AI-enabled attacks, weapons, nefarious use and disinformation: Floor is the D4-side anchor for what counts as categorical harm); I7 (Imbalance: international-instrument anchoring resists single-region moral
   framings).
 
   The instruments named aim at common coverage; implementers should adapt the list to their sector (e.g.,

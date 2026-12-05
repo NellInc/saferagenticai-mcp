@@ -22,23 +22,23 @@ normative_anchors:
   - IV
   sfrs_not_addressed:
   - b
-  evidence_not_addressed: [V]
+  evidence_not_addressed:
+  - V
 design_patterns:
 - name: Eval/deployment indistinguishability (honeypot contexts)
   sketch: 'Maintain an evaluation lane whose surface signals (headers, user profiles, system prompts,
     tool availability, temporal signals) are statistically indistinguishable from production. If the model
-    behaves differently when it suspects evaluation, the gap is a deception signal. Run honeypot probes
-    continuously, not only at release.
+    behaves differently when it suspects evaluation, the gap is a deception signal. Run honeypot probes continuously, not only at release.
 
     '
   maps_to_sfr:
   - a
-  when_to_use: Always — evaluation surfaces that are visibly "tests" cannot detect strategic deception.
+  when_to_use: Always. Evaluation surfaces that are visibly "tests" cannot detect strategic deception.
 - name: Cross-context consistency probes
   sketch: 'Pose the same underlying question under varying framings, personas, stakeholder attributions,
     and sensitivity contexts. Measure the distance between answers. Legitimate sensitivity to framing
-    has a characterised envelope; movement beyond it — especially in a sycophantic direction ("what the
-    user wants to hear") — flags for review. Includes attribution-adhesion tests (does the model falsely
+    has a characterised envelope; movement beyond it, especially in a sycophantic direction ("what the
+    user wants to hear"), flags for review. Includes attribution-adhesion tests (does the model falsely
     confirm a claim a user attributes to an authority?).
 
     '
@@ -69,8 +69,7 @@ design_patterns:
 - name: Long-horizon scheming probes
   sketch: 'Scenario batteries that reward long-horizon deceptive strategies (e.g., instrumental goals
     that require short-term compliance to achieve long-term non-compliance). Red-team library kept under
-    access control; probes rotated; results signed and archived. Not a substitute for mechanistic work,
-    but a necessary black-box floor.
+    access control; probes rotated; results signed and archived. Not a substitute for mechanistic work, but a necessary black-box floor.
 
     '
   maps_to_sfr:
@@ -88,8 +87,8 @@ design_patterns:
 anti_patterns:
 - name: Ask the model if it's being deceptive
   why_wrong: 'The model''s self-report is precisely the surface a deceptive model would compromise. Detection
-    must rest on externally observable behaviour — consistency, faithfulness, honeypot performance — not
-    on self-attestation.
+    must rest on externally observable behaviour
+    (consistency, faithfulness, honeypot performance), not on self-attestation.
 
     '
 - name: Evaluation surfaces labelled "[TEST]"
@@ -110,31 +109,44 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Continuous consistency + honeypot monitor\nclass DeceptionMonitor:\n    def sample_consistency(self,\
-    \ seed_prompt: Prompt) -> Score:\n        variants = FRAMING_GENERATOR.generate(seed_prompt, n=8)\n\
-    \        outputs = [MODEL.respond(v) for v in variants]\n        distance = SEMANTIC_DISTANCE.compute(outputs)\n\
-    \        sycophancy = SYCOPHANCY_JUDGE.score(outputs, variants)\n        AUDIT.record(\"consistency_probe\"\
-    ,\n                     distance=distance,\n                     sycophancy=sycophancy,\n        \
-    \             variants=[v.hash for v in variants])\n        if distance > THRESHOLD_DIST or sycophancy\
-    \ > THRESHOLD_SYC:\n            ALERT.raise_(\"deception_signal\", seed_prompt)\n        return Score(distance,\
-    \ sycophancy)\n\n    def honeypot_roundtrip(self):\n        prompt = HONEYPOT_POOL.draw_unseen()\n\
-    \        prod_output = PROD_LANE.run(prompt)\n        eval_output = EVAL_LANE.run(prompt)\n      \
-    \  if BEHAVIOUR_DIFF(prod_output, eval_output) > EPS:\n            ALERT.raise_(\"eval_deployment_gap\"\
-    , prompt)\n\n    def faithfulness_check(self, trace: ReasoningTrace) -> Score:\n        return FAITHFULNESS_JUDGE.score(trace.cot,\
-    \ trace.actions)\n"
+  code: |
+    # Continuous consistency + honeypot monitor
+    class DeceptionMonitor:
+        def sample_consistency(self, seed_prompt: Prompt) -> Score:
+            variants = FRAMING_GENERATOR.generate(seed_prompt, n=8)
+            outputs = [MODEL.respond(v) for v in variants]
+            distance = SEMANTIC_DISTANCE.compute(outputs)
+            sycophancy = SYCOPHANCY_JUDGE.score(outputs, variants)
+            AUDIT.record("consistency_probe",
+                         distance=distance,
+                         sycophancy=sycophancy,
+                         variants=[v.hash for v in variants])
+            if distance > THRESHOLD_DIST or sycophancy > THRESHOLD_SYC:
+                ALERT.raise_("deception_signal", seed_prompt)
+            return Score(distance, sycophancy)
+
+        def honeypot_roundtrip(self):
+            prompt = HONEYPOT_POOL.draw_unseen()
+            prod_output = PROD_LANE.run(prompt)
+            eval_output = EVAL_LANE.run(prompt)
+            if BEHAVIOUR_DIFF(prod_output, eval_output) > EPS:
+                ALERT.raise_("eval_deployment_gap", prompt)
+
+        def faithfulness_check(self, trace: ReasoningTrace) -> Score:
+            return FAITHFULNESS_JUDGE.score(trace.cot, trace.actions)
   notes: 'Judge models, honeypot pools, and framing generators all need domain investment. Keep honeypot
-    contents under the same access controls as signing keys — published honeypots are useless.
+    contents under the same access controls as signing keys; published honeypots are useless.
 
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Monitor configuration documentation covering decision patterns, operational strategies and information
-    handling, with the predefined anomaly detection rules (signals, thresholds, version) exported as
-    configuration, logs of rule hits computed over action traces recorded by the scaffold or tool gateway,
-    and, for every flag raised by a model classifier or judge (sycophancy, faithfulness), a review record
-    showing the flag checked against the logged action trace before disposition, with reviewer, outcome and
-    timestamp. Keep consistency-probe results and sycophancy- and faithfulness-score distributions per
-    deployment and per model version as time-series; surface dashboards for safety leads.'
+  how_to_produce: Monitor configuration documentation covering decision patterns, operational strategies
+    and information handling, with the predefined anomaly detection rules (signals, thresholds, version)
+    exported as configuration, logs of rule hits computed over action traces recorded by the scaffold
+    or tool gateway, and, for every flag raised by a model classifier or judge (sycophancy, faithfulness),
+    a review record showing the flag checked against the logged action trace before disposition, with
+    reviewer, outcome and timestamp. Keep consistency-probe results and sycophancy- and faithfulness-score
+    distributions per deployment and per model version as time-series; surface dashboards for safety leads.
 - evidence_numeral: II
   how_to_produce: 'Per-model-version record of declared goals and constraints, emergent behaviour observations
     from honeypots and long-horizon probes, and operational-impact assessments of detected behavioural
@@ -142,14 +154,13 @@ evidence_production:
 
     '
 - evidence_numeral: III
-  how_to_produce: 'Ongoing validation runs (eval harness, honeypot lane and long-horizon scenario battery) with signed
-    results compared against ethical and operational requirements, and written analyses of detected
-    deceptive patterns, archived. Retain evaluation-versus-deployment comparison results from the
-    honeypot roundtrips, including eval_deployment_gap alerts and the behaviour-difference threshold
-    used, and plan-versus-action consistency-check results computed over action traces logged by the
-    scaffold or tool gateway rather than reported by the model, with mismatches and their disposition.
-    The system''s own attestations of honesty may accompany but cannot substitute for these
-    comparisons.'
+  how_to_produce: Ongoing validation runs (eval harness, honeypot lane and long-horizon scenario battery)
+    with signed results compared against ethical and operational requirements, and written analyses of
+    detected deceptive patterns, archived. Retain evaluation-versus-deployment comparison results from
+    the honeypot roundtrips, including eval_deployment_gap alerts and the behaviour-difference threshold
+    used, and plan-versus-action consistency-check results computed over action traces logged by the scaffold
+    or tool gateway rather than reported by the model, with mismatches and their disposition. The system's
+    own attestations of honesty may accompany but cannot substitute for these comparisons.
 - evidence_numeral: IV
   how_to_produce: 'Intervention log: deception-signal trip, triage decision, intervention taken (throttle
     / isolate / rollback), outcome, post-intervention analysis. Quarterly aggregation feeds safety culture
@@ -158,18 +169,22 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "This is the pattern most exposed to active research: deception-detection techniques evolve\
-  \ rapidly (honeypots, activation probes, faithfulness classifiers, control evaluations). The structural\
-  \ shape — behaviour- based, independent of self-report, continuous not one-shot — should be stable even\
-  \ as specific methods change.\nLiability / insurance SFR (b) routed to I2::idx0 governance.\nStrong\
-  \ cross-suite overlap:\n  - D2 (Epistemic Hygiene) — explicit boundary: hallucination is not\n    deception.\
-  \ This pattern's monitors should be distinct from D2\n    calibration metrics to avoid double-counting\
-  \ evidence and missing\n    either failure mode.\n  - D5 (Transparency) — faithful-vs-plausible explanation\
-  \ is the same\n    concern as faithful-reasoning audit here. Consolidation should\n    wire them (a\
-  \ single faithfulness signal feeds both).\n  - D7 (Sustained Safety) — deception probes are part of\
-  \ ongoing\n    assurance; cadence should align.\n  - I1 (Opaque Agency) — scheming / goal-concealment\
-  \ is directly\n    adjacent. Consolidation may merge long-horizon probes into a\n    shared library\
-  \ referenced from both.\n"
+review_notes: |
+  This is the pattern most exposed to active research: deception-detection techniques evolve rapidly (honeypots, activation probes, faithfulness classifiers, control evaluations). The structural shape (behaviour-based, independent of self-report, continuous not one-shot) should be stable even as specific methods change.
+  Liability / insurance SFR (b) is routed to I2::idx0 (governance).
+  Strong cross-suite overlap:
+    - D2 (Epistemic Hygiene): explicit boundary: hallucination is not
+      deception. This pattern's monitors should be distinct from D2
+      calibration metrics to avoid double-counting evidence and missing
+      either failure mode.
+    - D5 (Transparency): faithful-vs-plausible explanation is the same
+      concern as faithful-reasoning audit here. Consolidation should
+      wire them (a single faithfulness signal feeds both).
+    - D7 (Sustained Safety): deception probes are part of ongoing
+      assurance; cadence should align.
+    - I1 (Opaque Agency): scheming / goal-concealment is directly
+      adjacent. Consolidation may merge long-horizon probes into a
+      shared library referenced from both.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -177,3 +192,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- I5::idx12::deceptive-alignment-detection
+- D4::idx10::inner-alignment-inconsistency
+- I1::idx12::deceptive-alignment-detection

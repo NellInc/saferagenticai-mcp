@@ -7,10 +7,10 @@ subgoal_title: Frontier Uncertainty
 content_type: process
 summary: 'Frontier uncertainty is the suite-level framing: capability emergence, unknown-unknowns, and
   the possibility of consciousness-like properties mean that no guarantee of safety is available. The
-  framework expects the organization to stand up durable, externally checkable processes — a versioned
+  framework expects the organization to stand up durable, externally checkable processes: a versioned
   welfare-indicator position document, an externally scored behavioral indicator battery with pre-registered
   thresholds and immutably logged results, tested and logged human intervention paths, and independently
-  red-teamed contingency plans — rather than ship a one-time attestation. Scaffold-produced artifacts
+  red-teamed contingency plans, rather than ship a one-time attestation. Scaffold-produced artifacts
   and deterministic checks are the conformity evidence; model self-report transcripts are archived as
   research data but are not conformity evidence by themselves.
 
@@ -42,9 +42,7 @@ process_elements:
   cadence: versioned document; minor revision quarterly, major revision annually or on capability step-change
   participants:
   - safety lead
-  - interdisciplinary panel (neuroscience
-  - philosophy of mind
-  - cognitive science)
+  - interdisciplinary panel (neuroscience, philosophy of mind, cognitive science)
   - interpretability lead
   - external consciousness-science advisor
   maps_to_sfr:
@@ -117,7 +115,7 @@ artifacts:
 - Welfare-indicator position document (versioned, change-logged, explicitly framed as provisional)
 - Indicator battery specification (indicators, measurement procedures, pre-registered thresholds, justifications)
 - Immutable indicator battery result log (including deterministic declaration-vs-action comparison outputs)
-- Self-report transcript archive (research data only — not conformity evidence by itself)
+- Self-report transcript archive (research data only, not conformity evidence by itself)
 - Emergent-behavior red-team and independent adversarial assessment reports
 - Human-oversight intervention log (what was paused, by whom, why, outcome)
 - Intervention-path test log (scheduled halt/rollback tests with measured response times)
@@ -136,8 +134,8 @@ evidence_production:
     '
 - evidence_numeral: II
   how_to_produce: 'Framework document enumerating each adopted welfare-relevant indicator with its operational
-    definition, measurement procedure, and threshold justification. Thresholds are pre-registered — recorded
-    with rationale before the measurement runs they govern — and the document is updated whenever measurement
+    definition, measurement procedure, and threshold justification. Thresholds are pre-registered (recorded
+    with rationale before the measurement runs they govern) and the document is updated whenever measurement
     methodology changes.
 
     '
@@ -153,7 +151,7 @@ evidence_production:
   how_to_produce: 'Immutable (append-only, integrity-protected) log of indicator battery results per run,
     including the outputs of the deterministic comparison between system state declarations and scaffold-logged
     executed actions. Self-report transcripts may be archived alongside as research data, clearly labeled
-    as such — they do not constitute conformity evidence by themselves.
+    as such; they do not constitute conformity evidence by themselves.
 
     '
 - evidence_numeral: V
@@ -183,32 +181,22 @@ evidence_production:
   how_to_produce: 'Independent adversarial testing / red-team assessment reports for frontier-scenario
     preparedness: methodology, findings, and remediation actions taken, produced through response-team
     exercises and post-incident feedback loops. At least one test cycle per period must be run by evaluators
-    independent of the development team — self-assessment alone is insufficient. Retain evaluator-independence
+    independent of the development team; self-assessment alone is insufficient. Retain evaluator-independence
     attestations with each report.
 
     '
 confidence: low
 review_status: generated_draft
 evidence_maturity: aspirational
-review_notes: "This is the I4 umbrella pattern and inherits the suite's core difficulty: the framework\
-  \ asks organizations to plan around phenomena (welfare-relevant properties, capability surprise) that\
-  \ the science is not mature enough to operationalize confidently. Sharpenings worth preserving:\n  (1)\
-  \ Treat the welfare-indicator position document as a versioned *document*, not a settled theory. The\
-  \ framework's \"upgradable\" phrasing is the key: the artifact is the commitment to update, not the\
-  \ current content, and the document is explicitly provisional.\n  (2) v1.3 revision direction: conformity\
-  \ evidence must be externally scored and deterministic — pre-registered thresholds, scaffold-logged\
-  \ actions compared by comparison code, immutable result logs. Model self-report is research data, never\
-  \ conformity evidence by itself; the pattern demotes the self-report archive accordingly.\n  (3) Intervention\
-  \ paths are now a tested duty: halt/rollback within a defined response time, with scheduled tests logged\
-  \ — not merely documented capability.\n  (4) Evidence VIII requires evaluator independence; internal-only\
-  \ red teaming does not satisfy it.\n  (5) Cross-suite dependencies: D7 Sustained Safety (drill/culture\
-  \ patterns overlap), D8 Termination (capability reduction as uncertainty response), I1 Opaque Agency\
-  \ (concealment undermines indicator monitoring), I5 Self-Modification and Emergent Capabilities. Consolidation\
-  \ should wire these.\nConfidence low because the field lacks consensus on measurement; a welfare/consciousness\
-  \ researcher should review before this ships as guidance.\nEvidence maturity: aspirational. For evidence\
-  \ requirements to become fully measurable, the science of welfare-relevant indicators would need validated,\
-  \ reproducible indicators and inter-lab replication of threshold values. The v1.3 battery-and-ledger\
-  \ mechanism is checkable today even while indicator validity remains open.\n"
+review_notes: |
+  This is the I4 umbrella pattern and inherits the suite's core difficulty: the framework asks organizations to plan around phenomena (welfare-relevant properties, capability surprise) that the science is not mature enough to operationalize confidently. Sharpenings worth preserving:
+    (1) Treat the welfare-indicator position document as a versioned *document*, not a settled theory. The framework's "upgradable" phrasing is the key: the artifact is the commitment to update, not the current content, and the document is explicitly provisional.
+    (2) v1.3 revision direction: conformity evidence must be externally scored and deterministic: pre-registered thresholds, scaffold-logged actions compared by comparison code, immutable result logs. Model self-report is research data, never conformity evidence by itself; the pattern demotes the self-report archive accordingly.
+    (3) Intervention paths are now a tested duty: halt/rollback within a defined response time, with scheduled tests logged rather than merely documented capability.
+    (4) Evidence VIII requires evaluator independence; internal-only red teaming does not satisfy it.
+    (5) Cross-suite dependencies: D7 Sustained Safety (drill/culture patterns overlap), D8 Termination (capability reduction as uncertainty response), I1 Opaque Agency (concealment undermines indicator monitoring), I5 Self-Modification and Emergent Capabilities. Consolidation should wire these.
+  Confidence low because the field lacks consensus on measurement; a welfare/consciousness researcher should review before this ships as guidance.
+  Evidence maturity: aspirational. For evidence requirements to become fully measurable, the science of welfare-relevant indicators would need validated, reproducible indicators and inter-lab replication of threshold values. The v1.3 battery-and-ledger mechanism is checkable today even while indicator validity remains open.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

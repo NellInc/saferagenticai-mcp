@@ -5,8 +5,7 @@ suite_title: Responsible Governance of AAI Safety
 subgoal_title: Limited Legal Identity for Agentic AI Systems
 content_type: governance
 summary: 'Legal identity for AAI is an unsettled legal domain with live precedent candidates (quasi-municipal
-  corporations, guardian ad litem, agency law, vicarious liability). This subgoal is not asking the org
-  to solve it — it asks the org to adopt an internal framework that grants AAI bounded operational identity
+  corporations, guardian ad litem, agency law, vicarious liability). This subgoal is not asking the org to solve it. It asks the org to adopt an internal framework that grants AAI bounded operational identity
   with clear limits, linked to named human principals, that can evolve as law and understanding catch
   up. Evidence is policy and licensing documentation, not litigation.
 
@@ -48,15 +47,15 @@ policy_elements:
   description: 'Internal licensing mechanism: every production AAI agent type receives a "license" document
     binding (agent capability set, authorized principals, authorized domains, prohibited actions, licensing
     authority, validity, review date). Licenses are revocable on governance decision. Pairs with D9::6
-    cryptographic identity — license is the human-readable layer over the cryptographic certificate.
+    cryptographic identity: the license is the human-readable layer over the cryptographic certificate.
 
     '
   maps_to_sfr:
   - b
 - name: Agency Rules and Qualifiers
   description: 'Written rules of agency: what actions agents may take on behalf of principals, what qualifiers
-    apply (monetary limits, irreversible action restrictions, multi-party consent requirements, time-of-
-    day/jurisdiction scoping), what triggers an escalation or refusal. Echoes established agency-law patterns
+    apply (monetary limits, irreversible action restrictions, multi-party consent requirements,
+    time-of-day/jurisdiction scoping), what triggers an escalation or refusal. Echoes established agency-law patterns
     (actual authority, apparent authority, ratification) where helpful.
 
     '
@@ -65,7 +64,7 @@ policy_elements:
 - name: Discretion-Standards document
   description: 'For each class of agent decision, a standard for the discretion the agent is granted:
     none (deterministic workflow), bounded (decision within explicit parameter ranges), principled (discretion
-    guided by articulated standards), or human-in-the- loop. Categorisation is documented; agents operating
+    guided by articulated standards), or human-in-the-loop. Categorisation is documented; agents operating
     beyond their stated discretion class are a policy violation.
 
     '
@@ -89,7 +88,7 @@ policy_elements:
   maps_to_sfr:
   - c
 - name: Evolution Review
-  description: 'Named annual review — or triggered by legal / regulatory change — of the AAI Legal Identity
+  description: 'Named annual review (or triggered by legal / regulatory change) of the AAI Legal Identity
     Framework and licensing system, to incorporate new legal precedent, scholarship, and regulatory developments.
     Framework is explicitly expected to evolve as evidence about AI interests and welfare accumulates.
 
@@ -159,7 +158,7 @@ evidence_production:
 - evidence_numeral: III
   how_to_produce: 'Accountability framework extension: for each agent type, the named accountable principal,
     the fallback, the liaison for disputes, and the interaction map to other agents within the system.
-    International-considerations annex addressing cross- jurisdictional agent operation. Scalability annex
+    International-considerations annex addressing cross-jurisdictional agent operation. Scalability annex
     describing how the framework holds as deployments grow.
 
     '
@@ -180,15 +179,12 @@ review_status: generated_draft
 review_notes: 'Low confidence flagged. This subgoal occupies a live legal-research frontier; any pattern
   in 2026 will age as case law, legislation, and scholarship develop. The pattern tries to stay inside
   the org''s own governance ("internal framework," "internal licensing") and avoid claims about external
-  legal effect that would be speculative. Four points: (1) "limited legal identity" terminology varies
-  — some jurisdictions use "legal personhood," others "legal capacity," others reject the framing entirely;
+  legal effect that would be speculative. Four points: (1) "limited legal identity" terminology varies: some jurisdictions use "legal personhood," others "legal capacity," others reject the framing entirely;
   the pattern is neutral; (2) the analogues named (quasi-municipal corporation, guardian ad litem) come
-  from the subgoal description and may or may not be the best available — implementers should consult
-  an AI-law specialist; (3) SFR-e "standards for system discretion" sits adjacent to D5 Control and D6
-  Autonomy; this pattern could overlap with those subgoals and should be wired in at consolidation; (4)
+  from the subgoal description and may or may not be the best available; implementers should consult
+  an AI-law specialist; (3) SFR-e "standards for system discretion" sits adjacent to D5.8 System Boundedness and D3.4 Operational Boundaries and Constraints; this pattern could overlap with those subgoals and should be wired in at consolidation; (4)
   the framework''s own note about AI welfare and moral status suggests the pattern should be open to expanding
-  identity as evidence accumulates — the Evolution Review is the hook for that. Cross-suite: D5 (Control),
-  D6 (Autonomy), D4 (Value Alignment) on ethics dimensions, and the I- suite for societal/legal context.
+  identity as evidence accumulates; the Evolution Review is the hook for that. Cross-suite: D5.8 (System Boundedness), D3.4 (Operational Boundaries and Constraints), D4 (Value Alignment) on ethics dimensions, and the I-suite for societal/legal context.
 
   '
 drafted_by: claude-opus-4.7-subagent-D9

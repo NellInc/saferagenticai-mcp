@@ -6,7 +6,7 @@ subgoal_title: Prioritization of Human User Expectations
 content_type: process
 summary: 'Transparency measures that do not deliver value to their intended audience are theater. This
   subgoal asks the organization to structure its transparency work so user expectations shape what is
-  explained, at what depth, through what channel — and to rebalance when evidence says the current design
+  explained, at what depth, through what channel, and to rebalance when evidence says the current design
   is not landing. The process discipline is rebalancing: most orgs ship transparency features once and
   let them ossify.
 
@@ -77,7 +77,7 @@ triggers:
 - New stakeholder group onboarded → Stakeholder-value mapping session
 - User feedback signals explanation unclear at rate exceeding threshold → Transparency value review +
   comprehension study
-- Product capability change affects explanation surface → Adaptive- transparency change control
+- Product capability change affects explanation surface → Adaptive-transparency change control
 - Quarterly calendar → Transparency value review + metric review
 - External audit finding on explanation usefulness → Emergency value review
 artifacts:
@@ -107,7 +107,7 @@ evidence_production:
     '
 - evidence_numeral: II
   how_to_produce: 'Retain stakeholder survey results and analysis reports mapping transparency signals
-    to satisfaction and task-success metrics. Case studies — at least one per year — showing measurable
+    to satisfaction and task-success metrics. Case studies (at least one per year) showing measurable
     outcome improvements attributable to transparency adaptation.
 
     '
@@ -122,10 +122,9 @@ review_status: generated_draft
 review_notes: 'Process content-type because the deliverable is a cadence + roles + studies, not a code
   surface. The v1.3 revision resolved the earlier ambiguity in the word "prioritize": SFR-a now states
   explicitly that user expectations take priority over commercial and operational convenience "subject
-  to applicable safety, legal, and ethical constraints" — exactly the reading this pattern assumed
+  to applicable safety, legal, and ethical constraints"; exactly the reading this pattern assumed
   (expectations prioritized within the space of already-safe designs, a high-weight input rather than
-  a veto). No sharpening question remains open. Cross-suite for Phase 2: D8 Robust Human Oversight (user
-  expectations interact with operator expectations — may conflict); I5 Misuse (some user expectations
+  a veto). No sharpening question remains open. Cross-suite for Phase 2: D5.2 Clarity of Mutual Expectations (user expectations interact with operator expectations and may conflict); I7.6 Nefarious Use of Autonomous AI Agents (some user expectations
   should not be prioritized, e.g. expectations of harmful content).
 
   '

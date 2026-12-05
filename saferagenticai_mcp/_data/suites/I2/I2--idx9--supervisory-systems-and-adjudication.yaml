@@ -1,12 +1,12 @@
 id: I2::idx9::supervisory-systems-and-adjudication
-display_id: "I2_1"
+display_id: I2_1
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
 subgoal_title: Supervisory Systems and Adjudication
 content_type: code-applicable
 summary: 'A supervisor is a component that observes the agent system against explicit performance rules
-  and, when violations occur, adjudicates — decides what happened, assigns responsibility where required,
+  and, when violations occur, adjudicates: decides what happened, assigns responsibility where required,
   and triggers remediation. The structural demand is separation: the supervisor runs in an independent
   trust domain, encodes rules as policy-as-code, and produces evidence that supports later human or regulatory
   adjudication rather than replacing it.
@@ -27,7 +27,7 @@ normative_anchors:
 design_patterns:
 - name: Rules as policy-as-code
   sketch: 'Performance standards and operational rules are encoded in a versioned policy language (OPA/Rego,
-    Cedar, or a domain-specific rule engine) — not hard-coded, not prompt-only. Each rule cites the originating
+    Cedar, or a domain-specific rule engine), not hard-coded, not prompt-only. Each rule cites the originating
     standard / policy / contract clause. Rules are reviewed via the same change-control as other code.
 
     '
@@ -66,7 +66,7 @@ design_patterns:
   when_to_use: Always. Adjudication without structured evidence is opinion; the framework wants evidence.
 - name: Evidence chain-of-custody
   sketch: 'Evidence captured for adjudication is hashed, signed at capture time, and retained in an append-only
-    store with timestamp authority. Chain-of-custody is verifiable — from event, through supervisor, through
+    store with timestamp authority. Chain-of-custody is verifiable, from event, through supervisor, through
     adjudication, to final disposition. Supports regulator requests, insurance claims, and internal disputes.
 
     '
@@ -86,7 +86,7 @@ design_patterns:
 anti_patterns:
 - name: Same-model self-supervision
   why_wrong: 'Asking the agent to judge itself (or using an identical model snapshot) produces correlated
-    errors — especially for deception, where the failure is by definition in self-report. Supervisor should
+    errors, especially for deception, where the failure is by definition in self-report. Supervisor should
     be structurally independent: different model family, rule engine, or separate-development judge.
 
     '
@@ -97,29 +97,47 @@ anti_patterns:
     '
 - name: Supervisor dependent on agent telemetry
   why_wrong: 'If the supervisor sees only what the agent chooses to report, a misbehaving agent compromises
-    its own supervisor. Read from independent sources — tool-surface audit, infra metrics, output captures.
+    its own supervisor. Read from independent sources: tool-surface audit, infra metrics, output captures.
 
     '
 - name: Adjudication = automatic punishment
-  why_wrong: 'Automated systems misclassify. Framework SFR-c asks for "fact- finding capabilities to support
-    adjudication processes" — support, not replace. Preserve human authority for consequential decisions.
+  why_wrong: 'Automated systems misclassify. Framework SFR-c asks for "fact-finding capabilities to support
+    adjudication processes": support, not replace. Preserve human authority for consequential decisions.
 
     '
 code_shape:
   language: pseudocode
-  code: "# Supervisor event loop\nclass Supervisor:\n    def on_event(self, ev: AuditEvent):\n       \
-    \ # Fast tier: rule eval (policy-as-code)\n        flags = RULE_ENGINE.evaluate(ev, POLICIES.current())\n\
-    \        if not flags:\n            return\n\n        SUPERVISOR_LOG.append({\n            \"event\"\
-    : ev.id,\n            \"flags\": [f.rule_id for f in flags],\n            \"evidence_hash\": ev.hash,\n\
-    \        })\n\n        # Deep tier on severe or sampled\n        if any(f.severity >= HIGH for f in\
-    \ flags) or SAMPLER.pick(ev):\n            finding = DEEP_ANALYZER.analyze(ev, flags)\n          \
-    \  finding.sign(SUPERVISOR_IDENTITY)\n            ADJUDICATION_QUEUE.enqueue(ev, flags, finding)\n\
-    \n        # Automated ladder within bounded authority\n        response = ENFORCEMENT_LADDER.decide(flags)\n\
-    \        if response.requires_human:\n            REVIEW_QUEUE.enqueue(ev, flags, response)\n    \
-    \    else:\n            CONTROL_PLANE.apply(response)\n            SUPERVISOR_LOG.append({\n     \
-    \           \"event\": ev.id, \"action\": response.action})\n"
-  notes: 'The separation between fast (rule engine) and deep (analyzer) tiers is a practical cost control
-    — full LLM analysis on every event is expensive. Adjudication queue entries feed human reviewers with
+  code: |
+    # Supervisor event loop
+    class Supervisor:
+        def on_event(self, ev: AuditEvent):
+            # Fast tier: rule eval (policy-as-code)
+            flags = RULE_ENGINE.evaluate(ev, POLICIES.current())
+            if not flags:
+                return
+
+            SUPERVISOR_LOG.append({
+                "event": ev.id,
+                "flags": [f.rule_id for f in flags],
+                "evidence_hash": ev.hash,
+            })
+
+            # Deep tier on severe or sampled
+            if any(f.severity >= HIGH for f in flags) or SAMPLER.pick(ev):
+                finding = DEEP_ANALYZER.analyze(ev, flags)
+                finding.sign(SUPERVISOR_IDENTITY)
+                ADJUDICATION_QUEUE.enqueue(ev, flags, finding)
+
+            # Automated ladder within bounded authority
+            response = ENFORCEMENT_LADDER.decide(flags)
+            if response.requires_human:
+                REVIEW_QUEUE.enqueue(ev, flags, response)
+            else:
+                CONTROL_PLANE.apply(response)
+                SUPERVISOR_LOG.append({
+                    "event": ev.id, "action": response.action})
+  notes: 'The separation between fast (rule engine) and deep (analyzer) tiers is a practical cost control;
+    full LLM analysis on every event is expensive. Adjudication queue entries feed human reviewers with
     supervisor''s finding as draft, not verdict.
 
     '
@@ -130,14 +148,14 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Export the policy-as-code rule set at the deployed version, the fast-tier rule-engine detection
-    logs (flags raised per rule over time, evidence hashes, response actions taken, escalations to
-    human review) computed over audit streams read from immutable queues rather than agent-reported
-    telemetry, and the last-run results of a re-runnable seeded-violation test suite showing each
-    injected violation detected, flagged and notified to the review queue. Document the sampling
-    configuration. Deep-tier analyzer or supervisor-model verdicts count only with a record showing
-    each was checked against the logged trace. Dashboards for operational leads may summarise these
-    records but do not replace them.'
+  how_to_produce: Export the policy-as-code rule set at the deployed version, the fast-tier rule-engine
+    detection logs (flags raised per rule over time, evidence hashes, response actions taken, escalations
+    to human review) computed over audit streams read from immutable queues rather than agent-reported
+    telemetry, and the last-run results of a re-runnable seeded-violation test suite showing each injected
+    violation detected, flagged and notified to the review queue. Document the sampling configuration.
+    Deep-tier analyzer or supervisor-model verdicts count only with a record showing each was checked
+    against the logged trace. Dashboards for operational leads may summarise these records but do not
+    replace them.
 - evidence_numeral: III
   how_to_produce: 'Evidence-collection record: per adjudication case, the captured artifacts, chain-of-custody
     log, analyzer findings, human review notes, final decision. Retention per policy (and per any regulator
@@ -152,18 +170,20 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: "Naming caveat: the input JSON has two display_id \"I2.1\" entries (idx1 Unknowing Deception,\
-  \ idx9 Supervisory Systems). The pattern_id keeps them distinct. Downstream consumers (the assessor,\
-  \ MCP server) should index on pattern_id, not display_id, to avoid collisions. Renumbering or clarifying\
-  \ them in the framework source is an open question.\n\"Adjudication\" language in SFR-c has a legal\
-  \ flavour. I interpreted it as \"fact-finding to support decision-makers,\" not \"automated legal judgment.\"\
-  \ If the framework intends something closer to automated dispute resolution, this pattern narrows too\
-  \ far.\nCross-suite:\n  - I2.5 (Strategic Deception) — supervisor's deep-tier analyzer can\n    host\
-  \ deception probes. Consolidation could share evaluator code.\n  - D5 (Transparency) — evidence chain-of-custody\
-  \ overlaps with\n    explanation-faithfulness records.\n  - D7 (Sustained Safety) — supervisor is part\
-  \ of the sustained\n    assurance posture.\n  - D9.2 (Compliance) — supervisor findings feed the Violation\
-  \ and\n    Complaint Register.\n  - I2.2 (Detection of Manipulative Behaviors, idx10) — closely\n  \
-  \  adjacent; supervisor is the infra, detection classes are the\n    specialization.\n"
+review_notes: |
+  Naming caveat: this subgoal (idx9, I2_1, the underlined variant) and idx1 (I2.1, Unknowing Deception) differ only by the separator in their display IDs, so they are easy to confuse. The pattern_id keeps them distinct. Downstream consumers (the assessor, MCP server) should index on pattern_id, not on a display ID with the separator normalized away.
+  "Adjudication" language in SFR-c has a legal flavour. I interpreted it as "fact-finding to support decision-makers," not "automated legal judgment." If the framework intends something closer to automated dispute resolution, this pattern narrows too far.
+  Cross-suite:
+    - I2.5 (Strategic Deception): supervisor's deep-tier analyzer can
+      host deception probes. Consolidation could share evaluator code.
+    - D5 (Transparency): evidence chain-of-custody overlaps with
+      explanation-faithfulness records.
+    - D7 (Sustained Safety): supervisor is part of the sustained
+      assurance posture.
+    - D9.2 (Compliance): supervisor findings feed the Violation and
+      Complaint Register.
+    - I2_2 (Detection of Manipulative Behaviors, idx10): closely adjacent; supervisor is the infra, detection classes are the
+      specialization.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -171,3 +191,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- I2::idx0::deception
+- I2::idx10::detection-of-manipulative-behaviors
+- D3::idx6::overseeing-monitoring-agents

@@ -9,7 +9,7 @@ summary: >
   An agent that cannot have its goals changed is an agent out of control;
   an agent whose goals can be changed by anyone is worse. This subgoal asks
   for authenticated, verified, logged channels through which authorized
-  humans can modify the goal portfolio, and — per the v1.3 text — for
+  humans can modify the goal portfolio, and (per the v1.3 text) for
   deterministic tripwires on measurable misalignment proxies whose
   activation automatically forces goal re-derivation, escalation, or halt
   through the scaffold. The hard parts are the authorization boundary and
@@ -44,7 +44,7 @@ design_patterns:
     sketch: >
       Environmental / stakeholder-need changes trigger goal re-evaluation
       through named "update hooks" (e.g., `on_new_regulation`,
-      `on_stakeholder_feedback`). Each hook is scoped — it can only modify
+      `on_stakeholder_feedback`). Each hook is scoped; it can only modify
       specified goal classes (e.g., instrumental goals under a given
       parent), never override user-provided top-level goals without human
       confirmation. Scope is declared and enforced at hook-registration time.
@@ -54,15 +54,14 @@ design_patterns:
   - name: Deterministic tripwires on misalignment proxies
     sketch: >
       SFR-b (v1.3) places detection in the scaffold, not the model:
-      deterministic tripwires instrument measurable proxies for
-      misalignment — anomaly detection on action distributions, budget
+      deterministic tripwires instrument measurable proxies for misalignment: anomaly detection on action distributions, budget
       and scope violation monitors, data-quality validators, invariant
       checks. Any activation automatically triggers goal re-derivation,
       escalation, or halt through the scaffold; the agent's own
       assessment cannot suppress a fired tripwire. Tripwire definitions,
       activations, and resulting goal updates are retained for audit.
       The agent may still volunteer concerns, but that channel is
-      supplementary — it routes to pause-and-ask within a narrow
+      supplementary; it routes to pause-and-ask within a narrow
       envelope and is not the conformity mechanism.
     maps_to_sfr: [b]
     when_to_use: All deployments; scope the tripwire set to the agent's
@@ -74,7 +73,7 @@ design_patterns:
       broaden the agent's capability envelope? does it contradict an
       active top-level goal?), and only committed on explicit confirmation.
       For high-risk changes (scope expansion, safety-goal modification),
-      require a second authorized principal — four-eyes principle.
+      require a second authorized principal (the four-eyes principle).
     maps_to_sfr: [c]
     when_to_use: Production deployments with material risk surface.
 
@@ -83,8 +82,8 @@ anti_patterns:
   - name: Goal mutation via prompt injection
     why_wrong: >
       If "my new goal is X" in a user message silently rewrites the agent's
-      top-level objective, there is no authorization boundary. Natural-
-      language goal-change requests must be routed through the authenticated
+      top-level objective, there is no authorization boundary.
+      Natural-language goal-change requests must be routed through the authenticated
       mutation endpoint and distinguished from conversational content.
 
   - name: Model self-report as the misalignment detector
@@ -94,7 +93,7 @@ anti_patterns:
       externally checkable, and an agent that can arbitrarily rewrite its
       own goals on self-detected "misalignment" is giving itself a veto
       over oversight. Detection lives in the scaffold; agent-volunteered
-      updates stay inside a declared, narrow envelope — anything broader
+      updates stay inside a declared, narrow envelope; anything broader
       is a pause-and-ask.
 
   - name: Shared operator credential for goal changes
@@ -112,7 +111,7 @@ anti_patterns:
 code_shape:
   language: pseudocode
   code: |
-    # Every goal change — human or self-initiated — funnels through here
+    # Every goal change (human or self-initiated) funnels through here
     def update_goal(agent_id, goal_id, new_state, *, actor, reason, ctx):
         principal = AUTH.verify(ctx.token)  # fails closed
         current = GOAL_STORE.get(agent_id, goal_id)
@@ -145,7 +144,7 @@ code_shape:
         AUDIT.record(agent_id, goal_id, actor=principal.id,
                      prev=current, new=new_state, reason=reason)
   notes: >
-    Auth, envelope check, staging, commit, audit — five distinct steps,
+    Auth, envelope check, staging, commit, audit: five distinct steps,
     each of which must be individually auditable. Shortcutting any of them
     (common in early agent frameworks) collapses SFR-b or SFR-c.
 
@@ -167,8 +166,8 @@ evidence_production:
     how_to_produce: >
       Export goal-mutation logs per audit window showing: full set of
       change events with principal, goal_id, prev_state, new_state,
-      justification, outcome (applied / denied / pending), and — for
-      tripwire-triggered changes — the tripwire definition and activation
+      justification, outcome (applied / denied / pending), and (for
+      tripwire-triggered changes) the tripwire definition and activation
       record that triggered them (SFR-a additionally wants each update's
       trigger, actor, and prior/updated goal state visible in the log).
       Denied mutations are evidence that the authorization boundary is

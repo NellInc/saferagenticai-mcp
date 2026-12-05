@@ -6,11 +6,9 @@ suite_title: Imbalance in AI Capabilities
 subgoal_title: Balanced Global AI Partnership Framework
 content_type: ecosystem
 summary: 'The subgoal names a specific failure mode: powerful AI entities use alliance structures to entrench
-  dominance rather than share capability. The pattern asks for governance shape that prevents this — meaningful
-  inclusion of developing nations and marginalized groups in alliance decisions (not just beneficiary
-  status), oversight with teeth against exploitative practice, and measurable global capability-equity
-  outputs. The organizational posture: act as one member of a balanced alliance, not as a patron. Evidence
-  is distributional — who decides, who benefits, who was present.
+  dominance rather than share capability. The pattern asks for governance shape that prevents this: meaningful inclusion of developing nations and marginalized groups
+  as decision-makers in the alliance (rather than passive beneficiaries), oversight with teeth against exploitative practice, and measurable global capability-equity
+  outputs. The organizational posture: act as one member of a balanced alliance, not as a patron. Evidence is distributional: who decides, who benefits, who was present.
 
   '
 normative_anchors:
@@ -32,7 +30,7 @@ cross_references:
 stakeholders:
 - name: Alliance governance bodies (where the org holds seats)
   engagement_channel: 'Advocate for governance structures in AI alliances that guarantee voting weight and chair
-    rotation to developing-nation and smaller- entity members — not advisory seats without decision authority.
+    rotation to developing-nation and smaller-entity members, not advisory seats without decision authority.
     In practice: support GPAI expert-selection reforms, UN AI Advisory Body follow-on structures, regional-body
     inclusion in global forums (African Union, ASEAN, Latin American caucuses). Document positions taken;
     abstain from or dissent to structures that concentrate decision authority.
@@ -52,7 +50,7 @@ stakeholders:
   - b
 - name: Anti-exploitation oversight mechanism
   engagement_channel: 'Independent review function (ombudsperson-style, or external panel) with authority to investigate
-    claims of exploitative practice in the org''s partnerships — data extraction dressed as collaboration,
+    claims of exploitative practice in the org''s partnerships: data extraction dressed as collaboration,
     IP capture, unequal contract terms, labor arbitrage for training data work. Complainants protected;
     findings published in aggregate; remedies enforceable. Cross-ref D9.2 dispute resolution shape.
 
@@ -113,29 +111,39 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Blind re-draft vs the I7.3 exemplar — comparison for Phase 2:\nConvergent between the exemplar\
-  \ and this re-draft:\n  - Ecosystem content_type (obvious fit).\n  - Published annual reporting with\
-  \ external dimension.\n  - Named partnerships with developing-region institutions.\n  - Standards /\
-  \ international-body participation list.\n  - Internal capability-equity / benefit-sharing function.\n\
-  \  - Anti-exploitation / transparency emphasis.\n\nDivergent (potentially worth merging in Phase 2):\n\
-  \  - Exemplar emphasized open-licensed foundational artifacts (benchmarks,\n    safety tooling, data)\
-  \ with uptake tracking and \"open-washing\"\n    anti-pattern. This re-draft did not emphasize open-sourcing\n\
-  \    posture. Both belong.\n  - Exemplar surfaced civil-society consultation for sensitive-domain\n\
-  \    deployments. This re-draft focused on alliance-governance voting\n    weight instead. Different\
-  \ aspect of \"meaningful inclusion\"; both\n    belong.\n  - This re-draft emphasized alliance-governance\
-  \ structure (chair\n    rotation, voting weight) and explicit anti-exploitation review\n    function.\
-  \ Exemplar was lighter on governance structure.\n  - This re-draft added a \"benefit-sharing accountability\"\
-  \ pattern\n    with third-party audit of the \"who benefited\" report.\n  - This re-draft did not enumerate\
-  \ compute-credit or fellowship\n    specifics as concretely as the exemplar did; exemplar is more\n\
-  \    actionable for immediate adoption.\n  - Exemplar named \"open-washing\" as an anti-pattern explicitly;\
-  \ this\n    re-draft did not have an anti_patterns section (ecosystem shape\n    doesn't carry the field;\
-  \ worth adding in Phase 2 harmonization).\n\nObservation: independent drafts agreed on structure (ecosystem\
-  \ type, external evidence, named partnerships) and diverged on specific emphasis (open-sourcing posture\
-  \ vs alliance-governance structure). Both emphases are defensible; Phase 2 could merge by adding the\
-  \ \"open-licensed foundational artifacts\" pattern and \"alliance voting- weight advocacy\" pattern\
-  \ to a consolidated entry.\nCross-suite: I1 (Race Dynamics) adversarial counterpart; I6 (Monopolistic\
-  \ Practices / Competition) closest sibling; D9.2 for dispute resolution shape that the ombudsperson\
-  \ pattern echoes.\n"
+review_notes: |
+  Blind re-draft vs the I7_3 exemplar. Comparison for Phase 2:
+  Convergent between the exemplar and this re-draft:
+    - Ecosystem content_type (obvious fit).
+    - Published annual reporting with external dimension.
+    - Named partnerships with developing-region institutions.
+    - Standards / international-body participation list.
+    - Internal capability-equity / benefit-sharing function.
+    - Anti-exploitation / transparency emphasis.
+
+  Divergent (potentially worth merging in Phase 2):
+    - Exemplar emphasized open-licensed foundational artifacts (benchmarks,
+      safety tooling, data) with uptake tracking and "open-washing"
+      anti-pattern. This re-draft did not emphasize open-sourcing
+      posture. Both belong.
+    - Exemplar surfaced civil-society consultation for sensitive-domain
+      deployments. This re-draft focused on alliance-governance voting
+      weight instead. Different aspect of "meaningful inclusion"; both
+      belong.
+    - This re-draft emphasized alliance-governance structure (chair
+      rotation, voting weight) and explicit anti-exploitation review
+      function. Exemplar was lighter on governance structure.
+    - This re-draft added a "benefit-sharing accountability" pattern
+      with third-party audit of the "who benefited" report.
+    - This re-draft did not enumerate compute-credit or fellowship
+      specifics as concretely as the exemplar did; exemplar is more
+      actionable for immediate adoption.
+    - Exemplar named "open-washing" as an anti-pattern explicitly; this
+      re-draft did not have an anti_patterns section (ecosystem shape
+      doesn't carry the field; worth adding in Phase 2 harmonization).
+
+  Observation: independent drafts agreed on structure (ecosystem type, external evidence, named partnerships) and diverged on specific emphasis (open-sourcing posture vs alliance-governance structure). Both emphases are defensible; Phase 2 could merge by adding the "open-licensed foundational artifacts" pattern and "alliance voting-weight advocacy" pattern to a consolidated entry.
+  Cross-suite: I1.3 (Race Dynamics and Competition) adversarial counterpart; I6_3 (Avoiding Monopolistic Practices) closest sibling; D9.2 for dispute resolution shape that the ombudsperson pattern echoes.
 drafted_by: claude-opus-4.7[1m]
 drafted_at: 2026-04-16
 anchor_exemplar: I7.3-balanced-global-partnership

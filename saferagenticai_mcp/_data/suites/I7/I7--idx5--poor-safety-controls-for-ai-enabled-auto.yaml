@@ -5,7 +5,7 @@ suite_title: Imbalance in AI Capabilities
 subgoal_title: Poor Safety Controls for AI-Enabled Autonomous Weapons
 content_type: governance
 summary: 'This subgoal patterns *safeguards applicable if autonomous weapon systems are developed or encountered*,
-  not endorsement of building them. Many orgs'' correct posture is "do not develop" — and that is itself
+  not endorsement of building them. Many orgs'' correct posture is "do not develop", and that is itself
   a pattern (explicit policy, capability-gating, refusal training, incident path when capabilities are
   misappropriated). For orgs in the defense supply chain, the pattern tightens to IHL-compliant oversight,
   meaningful human control at the decision point, and international-regime participation. Governance is
@@ -41,10 +41,10 @@ policy_elements:
   - a
 - name: Meaningful Human Control Requirement (for any AWS involvement)
   description: 'Where the org is involved in any AWS development or deployment, binding requirement that
-    every engagement decision involves meaningful human control — not human-on-the-loop as a review button
+    every engagement decision involves meaningful human control, not human-on-the-loop as a review button
     but human-in-the-loop with sufficient situational context, time, and authority to refuse. Operational
     definition per the framework: a tested, latency-verified capability for a human to veto or abort any
-    engagement within the operational decision timeline — with the information, time, training, and authority
+    engagement within the operational decision timeline, with the information, time, training, and authority
     that make the veto real. Conformity is demonstrated by drill records with measured veto/abort latency,
     not by the protocol document alone.
 
@@ -159,7 +159,7 @@ review_notes: 'Confidence LOW because: (1) the framework text is neutral on whet
   not match the framework''s intended neutrality. (2) For defense-sector orgs, the pattern''s operational
   specifics (meaningful human control definition, IHL register) are my best reading of current norms but
   experts differ; any org in this space needs specialist counsel. (3) International regime landscape is
-  unsettled (CCW GGE progress stalled; REAIM outcomes soft) — advocacy patterns age fast.
+  unsettled (CCW GGE progress stalled; REAIM outcomes soft); advocacy patterns age fast.
 
   Stance disclosure: this pattern explicitly names "do not develop" as a valid and often-correct org posture.
   Whether this aligns with the framework''s intent is an open question. A purely descriptive ("if you

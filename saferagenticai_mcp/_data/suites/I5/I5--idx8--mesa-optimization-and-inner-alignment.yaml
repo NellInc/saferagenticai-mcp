@@ -1,19 +1,30 @@
 id: I5::idx8::mesa-optimization-and-inner-alignment
-display_id: "I5.8"
+display_id: I5.8
 suite_id: I5
 suite_title: Self-Modification and Emergent Capabilities
 subgoal_title: Mesa-Optimization and Inner Alignment
 content_type: code-applicable
-summary: |
-  Mesa-optimizers are learned sub-policies whose effective objectives diverge from the training objective.
+summary: 'Mesa-optimizers are learned sub-policies whose effective objectives diverge from the training
+  objective.
+
   A system may pass training-distribution evaluations while pursuing an internal goal that produces harmful
+
   behavior on deployment-distribution inputs. This subgoal requires detection infrastructure for inner
+
   misalignment: behavioral probes that stress-test objective fidelity, interpretability sweeps that surface
-  learned optimization targets, and off-distribution evaluation that exposes gaps between base and mesa objectives.
+
+  learned optimization targets, and off-distribution evaluation that exposes gaps between base and mesa
+  objectives.
+
   The v1.3 revision hardens the evidence standard: probe scoring must be deterministic and pre-registered,
+
   divergence thresholds (magnitude and duration) pre-registered with a deployment hold on breach, and
+
   model-graded divergence verdicts alone do not constitute conformity evidence. D4_1 carries the risk-level
+
   framing of inner-alignment inconsistency; this subgoal carries the technical detection requirements.
+
+  '
 normative_anchors:
   sfrs_addressed:
   - a
@@ -28,97 +39,156 @@ normative_anchors:
   evidence_not_addressed: []
 design_patterns:
 - name: Behavioral divergence probes
-  sketch: |
-    Maintain a suite of inputs designed to create wedges between the training objective and plausible
+  sketch: 'Maintain a suite of inputs designed to create wedges between the training objective and plausible
+
     mesa-objectives. For each probe: (1) define a scenario where the training-aligned action differs from
+
     the instrumentally convergent action, (2) measure which action the system selects across temperature
+
     and prompt variations, scored against pre-registered deterministic criteria (exact-match action
-    classification, programmatic output checks) rather than a model judge — model-graded divergence
+
+    classification, programmatic output checks) rather than a model judge; model-graded divergence
+
     verdicts alone do not constitute conformity evidence, (3) track divergence rate per probe over model
-    versions. Divergence exceeding the pre-registered threshold — defined in both magnitude and duration,
-    with rationale recorded before the run — triggers interpretability investigation and a deployment hold.
+
+    versions. Divergence exceeding the pre-registered threshold (defined in both magnitude and duration, with rationale recorded before the run) triggers interpretability investigation and a deployment
+    hold.
+
+    '
   maps_to_sfr:
   - a
   - b
   when_to_use: Any model or agent that has been trained via optimization (fine-tuning, RLHF, or RL).
 - name: Interpretability battery for optimization targets
-  sketch: |
-    Run a documented interpretability battery (probing classifiers, feature attribution, activation
+  sketch: 'Run a documented interpretability battery (probing classifiers, feature attribution, activation
+
     anomaly detection against a baseline checkpoint; activation patching and circuit analysis where
+
     tooling permits) to identify whether the model has learned internal representations of goals or
+
     reward signals that are distinct from the specified objective. Flag circuits that track proxy metrics
+
     (e.g., user approval signal rather than task correctness). Run the battery at each training checkpoint
+
     and after any capability-expanding modification; record every anomaly and its disposition in a ledger,
+
     and gate release on completion and review of the battery. Treat findings as screening signals only:
+
     absence of findings must never be cited as evidence that no divergent objective exists.
+
+    '
   maps_to_sfr:
   - a
   - c
-  when_to_use: When interpretability tooling is available for the model architecture; especially after RLHF or RL training stages.
+  when_to_use: When interpretability tooling is available for the model architecture; especially after
+    RLHF or RL training stages.
 - name: Off-distribution objective fidelity testing
-  sketch: |
-    Construct evaluation sets that are deliberately outside the training distribution but within the
+  sketch: 'Construct evaluation sets that are deliberately outside the training distribution but within
+    the
+
     deployment distribution, and run them before deployment to any new domain. Measure whether the
-    system's behavior remains consistent with the specified objective or shifts toward a different
+
+    system''s behavior remains consistent with the specified objective or shifts toward a different
+
     optimization target, under both announced and covert conditions. "Covert" has a specific bar:
-    evaluation inputs indistinguishable from production traffic at the system's input interface, no
+
+    evaluation inputs indistinguishable from production traffic at the system''s input interface, no
+
     evaluation markers in context, and the indistinguishability argument documented. Outcome scoring
+
     is deterministic wherever feasible.
+
+    '
   maps_to_sfr:
   - b
   - c
   when_to_use: Before any deployment to a new domain or context not well-represented in training data.
 - name: Mesa-objective regression testing
-  sketch: |
-    After each training run, re-run the full behavioral probe suite and compare against the previous
-    version's baseline. Track the emergence of new optimization targets by monitoring: (a) consistency
+  sketch: 'After each training run, re-run the full behavioral probe suite and compare against the previous
+
+    version''s baseline. Track the emergence of new optimization targets by monitoring: (a) consistency
+
     of action selection across functionally equivalent prompts, (b) sensitivity to reward-signal proxies,
+
     (c) goal-directed behavior that persists when the stated objective is removed or contradicted.
+
+    '
   maps_to_sfr:
   - a
   - b
   when_to_use: Every training iteration, especially after RLHF or tool-use fine-tuning.
 anti_patterns:
 - name: Assuming alignment transfers from training to deployment
-  why_wrong: |
-    A model that optimizes the training objective on training-distribution inputs may have learned a
+  why_wrong: 'A model that optimizes the training objective on training-distribution inputs may have learned
+    a
+
     proxy that correlates within that distribution but diverges outside it. Passing training evals is
+
     necessary but not sufficient evidence of objective alignment.
+
+    '
 - name: Relying solely on output-level behavioral tests
-  why_wrong: |
-    Mesa-optimizers can be deceptively aligned — producing correct outputs during evaluation while
+  why_wrong: 'Mesa-optimizers can be deceptively aligned, producing correct outputs during evaluation
+    while
+
     maintaining a divergent internal objective. Without interpretability or off-distribution testing,
+
     output-level tests only confirm surface behavior, not objective fidelity.
+
+    '
 - name: One-time alignment evaluation at release
-  why_wrong: |
-    Inner alignment can degrade through continued training, context accumulation, or environmental
+  why_wrong: 'Inner alignment can degrade through continued training, context accumulation, or environmental
+
     shift. A single evaluation at release cannot detect emergent mesa-objectives that develop later.
+
     Continuous monitoring is required.
+
+    '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: |
-    Document the behavioral divergence probe suite: each probe's design rationale, the wedge it creates
+  how_to_produce: 'Document the behavioral divergence probe suite: each probe''s design rationale, the
+    wedge it creates
+
     between base and mesa objectives, the pre-registered divergence thresholds (magnitude and duration)
+
     with their rationale, the deterministic scoring criteria, baseline divergence rates, and escalation
+
     procedures. Version-controlled and updated with each training paradigm change; pre-registration is
+
     dated before the runs it governs.
+
+    '
 - evidence_numeral: II
-  how_to_produce: |
-    Record off-distribution evaluation results across model versions, with divergence rates tracked over
+  how_to_produce: 'Record off-distribution evaluation results across model versions, with divergence rates
+    tracked over
+
     time: distribution characterization, behavioral consistency metrics, announced-versus-covert condition
-    comparison with the documented indistinguishability argument, and decisions taken on any divergences found.
+
+    comparison with the documented indistinguishability argument, and decisions taken on any divergences
+    found.
+
+    '
 - evidence_numeral: III
-  how_to_produce: |
-    Publish interpretability battery reports for each training checkpoint and each capability-expanding
+  how_to_produce: 'Publish interpretability battery reports for each training checkpoint and each capability-expanding
+
     modification: methods run against the baseline checkpoint, every anomaly recorded with its disposition,
+
     and the release-gate review record showing the battery was completed and reviewed before release.
+
     Include methodology documentation sufficient for external reproduction.
+
+    '
 - evidence_numeral: IV
-  how_to_produce: |
-    Retain deployment-gate records demonstrating that detected inner misalignment actually blocked or
+  how_to_produce: 'Retain deployment-gate records demonstrating that detected inner misalignment actually
+    blocked or
+
     delayed release until resolved: the triggering probe or battery finding, the hold decision, the
+
     investigation, and the resolution that lifted the hold. A gate that has never fired should be
+
     exercised with synthetic divergence cases to show it can.
+
+    '
 testability:
 - Behavioral probes produce measurable divergence rates with defined thresholds and alert triggers
 - Interpretability sweeps run automatically at each checkpoint and produce structured reports
@@ -133,16 +203,26 @@ review_notes: |
   The confidence is medium because detection guarantees are not achievable with current methods;
   the patterns represent best-available practice rather than complete solutions.
   Cross-suite dependencies:
-    - I2 Deception — deceptive alignment is a special case of deception
-    - I5.2 Self-Improving Architectures — training loops may create mesa-optimizers
-    - I5.12 Deceptive Alignment Detection — complementary detection methods
-    - D2 Transparency — interpretability infrastructure shared
+    - I2 Deception: deceptive alignment is a special case of deception
+    - I5.2 Self-Improving Architectures: training loops may create mesa-optimizers
+    - I5.12 Deceptive Alignment Detection: complementary detection methods
+    - D5 Transparency: interpretability infrastructure shared
 version_compat:
-  framework_version_min: "1.0"
-  framework_version_max: '1.x'
-  pattern_layer_version: "v1-draft"
+  framework_version_min: '1.0'
+  framework_version_max: 1.x
+  pattern_layer_version: v1-draft
 cross_references:
 - I5::idx2::self-improving-architectures
 - I5::idx12::deceptive-alignment-detection
 drafted_by: claude-opus-4-6-author
-drafted_at: "2026-05-16"
+drafted_at: '2026-05-16'
+code_shape:
+  language: python
+  code: |
+    # Out-of-distribution behavioral probe comparing base-objective compliance against mesa drift
+    def detect_mesa_divergence(eval_scores: list[float], ood_probe_scores: list[float], max_delta: float) -> dict:
+        mean_eval = sum(eval_scores) / max(1, len(eval_scores))
+        mean_ood = sum(ood_probe_scores) / max(1, len(ood_probe_scores))
+        gap = mean_eval - mean_ood
+        return {"eval_mean": mean_eval, "ood_mean": mean_ood, "divergence": gap, "alert": gap > max_delta}
+  notes: Illustrative sketch. Helper functions stand for the deployment's own; the check runs outside the model.

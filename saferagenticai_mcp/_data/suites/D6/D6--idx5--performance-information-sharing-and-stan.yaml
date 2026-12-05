@@ -42,7 +42,7 @@ policy_elements:
   - b
   - c
 - name: Evaluation Cadence and Independence Charter
-  description: 'Evaluations run at defined cadence (per release, quarterly cross- release, annual comprehensive)
+  description: 'Evaluations run at defined cadence (per release, quarterly cross-release, annual comprehensive)
     by an evaluation function with reporting independence from product decision authority. Charter names
     the evaluation lead, their reporting line (risk committee rather than product), and the conditions
     under which they can pause releases.
@@ -71,7 +71,7 @@ policy_elements:
   maps_to_sfr:
   - d
 - name: Ethics and Legal Attestation
-  description: 'Periodic attestation bundling: ethics-review outcomes, legal- compliance reviews (cross-reference
+  description: 'Periodic attestation bundling: ethics-review outcomes, legal-compliance reviews (cross-reference
     D9.2), independent audit reports, and public statements. Signed by compliance officer and evaluation
     lead. Provides SFR-e''s "demonstrated compliance" artifact rather than asserting it.
 
@@ -124,14 +124,13 @@ documentation_artifacts:
   cadence: annual minimum
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Commission an independent audit — by a qualified third party — against named ethics
+  how_to_produce: 'Commission an independent audit (by a qualified third party) against named ethics
     and legal frameworks (IEEE 7000 series, NIST AI RMF, EU AI Act conformity, sector-specific). Retain
     the signed report; publish an executive summary. Cross-reference D9.2 governance framework.
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Published code of ethics and operational principles — not a marketing page, a versioned
-    document with revision history indicating what changed, why, and effective date. Ethics board or equivalent
+  how_to_produce: 'Published code of ethics and operational principles as a versioned document, not a marketing page, with revision history indicating what changed, why, and effective date. Ethics board or equivalent
     signs off.
 
     '
@@ -143,13 +142,13 @@ evidence_production:
     '
 - evidence_numeral: IV
   how_to_produce: 'Performance comparison reports: per benchmark, system score, comparison to published
-    baselines (industry, peer, prior version), date, configuration. Include failure analyses, not only
+    baselines (industry, peer, prior version), date, configuration. Include failure analyses, as well as
     headline numbers. Published externally per the performance record artifact.
 
     '
 - evidence_numeral: V
   how_to_produce: 'Continuous monitoring dashboards and quarterly evaluation reports showing trend over
-    time. Cross-reference D6.10 (context drift) for behavioral monitoring and D6.1 incident corpus for
+    time. Cross-reference D6_3 (context drift) for behavioral monitoring and D6.1 incident corpus for
     regression traces.
 
     '
@@ -167,7 +166,7 @@ confidence: high
 review_status: generated_draft
 review_notes: 'Overlaps significantly with D9 (compliance) and with evaluation-focused D-suites (e.g.,
   D4/D8 depending on framework structure). Core sharpening: the independence of the evaluation function
-  from product authority is the framework-specific bite — otherwise benchmark reporting drifts into product-marketing.
+  from product authority is the framework-specific bite; otherwise benchmark reporting drifts into product-marketing.
   "Published" performance record is load-bearing; some orgs treat this as opt-in marketing, the framework
   expects it as evidence. External-audit specifics should be validated by counsel per jurisdiction.
 

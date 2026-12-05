@@ -1,19 +1,18 @@
 id: D7::idx10::balancing-stakeholder-impacts
-display_id: "D7_3"
+display_id: D7_3
 is_underlined_variant: true
-display_id_variant_note: "D7.3_underlined"
+display_id_variant_note: D7.3_underlined
 suite_id: D7
 suite_title: Achieving and Sustaining a Safe System Profile
 subgoal_title: Balancing Stakeholder Impacts
 content_type: process
 summary: 'An agent''s outputs ripple beyond its immediate user. This subgoal expects the organization
   to identify who is affected (direct and indirect), analyze benefits and harms per group, design mechanisms
-  that distribute impact fairly and proportionately — documenting the criteria used to weigh stakeholder
+  that distribute impact fairly and proportionately (documenting the criteria used to weigh stakeholder
   impacts, the balancing mechanisms implemented, and the rationale wherever impacts are left unequal,
-  since conformity is assessed against the existence and application of those documented criteria —
-  provide feedback channels for stakeholders who perceive
-  inequity, and communicate openly about the balancing choices made. Process-heavy: stakeholder mapping,
-  impact assessment, redress mechanisms, and transparency reporting form the core loop.
+  since conformity is assessed against the existence and application of those documented criteria), provide feedback channels for stakeholders who perceive inequity, and communicate openly about the balancing
+  choices made. Process-heavy: stakeholder mapping, impact assessment, redress mechanisms, and transparency
+  reporting form the core loop.
 
   '
 normative_anchors:
@@ -105,12 +104,12 @@ evidence_production:
 - evidence_numeral: II
   how_to_produce: 'Impact-balancing design documents as controlled artifacts: the documented weighting
     criteria, the mechanisms implemented, the expected distribution, and the recorded rationale wherever
-    impacts are left unequal. These are what conformity is assessed against — retain evidence that the
+    impacts are left unequal. These are what conformity is assessed against. Retain evidence that the
     criteria were actually applied (review minutes citing them, decisions traced to them).
 
     '
 - evidence_numeral: III
-  how_to_produce: 'Stakeholder feedback register is append-only: submitter (consent- respecting), channel,
+  how_to_produce: 'Stakeholder feedback register is append-only: submitter (consent-respecting), channel,
     date, concern, investigation, finding, action, resolution, feedback-to-reporter. Quarterly trend analysis
     surfaces systemic patterns and drives design adjustments that are themselves recorded.
 
@@ -123,7 +122,7 @@ evidence_production:
     '
 - evidence_numeral: V
   how_to_produce: 'Transparency report (annual) published externally where possible. Includes mechanism
-    summary, distributional metrics, feedback- resolution summary, and decisions taken. Internal quarterly
+    summary, distributional metrics, feedback-resolution summary, and decisions taken. Internal quarterly
     digest covers the same ground with more detail for governance consumption. Retain the stakeholder
     communications themselves as the documentary record.
 
@@ -134,11 +133,10 @@ review_notes: 'Updated for v1.3 catalog revision: SFR-b now requires documented 
   documented balancing mechanisms, and recorded rationale wherever impacts are left unequal, with conformity
   assessed against the existence and application of those criteria; SFR-c and SFR-d are normative in the
   revised catalog (previously marked non-normative), matching how this pattern already drafted them as
-  substantive. The distinctive ask in the subgoal description — "collective de-risking of interactions
-  that stakeholders cannot achieve individually" — suggests something closer to insurance/mutualization
+  substantive. The distinctive ask in the subgoal description ("mechanisms that let stakeholders reduce risks collectively where they cannot do so individually") suggests something closer to insurance/mutualization
   than classic stakeholder consultation, but the SFR text doesn''t carry that through. Whether to add
   a stronger "collective redress" pattern is an open question. Cross-suite: D7.4 (ethical alignment; shares
-  intake mechanisms), D9 (governance carries the RACI), I3 (specific rights- harm classes), I7 (wider
+  intake mechanisms), D9 (governance carries the RACI), D4.8 (Contestability and Recourse for Affected Individuals: specific rights-harm classes), I7 (wider
   stakeholder ecosystem beyond single product scope).
 
   '
@@ -149,3 +147,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D7.2-culture-of-safety
+cross_references:
+- D4::idx3::awareness-of-individual-vs-community-bou
+- D9::idx3::ex-ante-assessment-of-impact-on-wellbein
+- I7::idx9::integration-of-fairness-controls-in-ai-s

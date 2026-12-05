@@ -5,8 +5,7 @@ suite_title: Goal Termination and Sunsetting
 subgoal_title: Classification of Finite and Ongoing Goals
 content_type: code-applicable
 summary: '"Finite" goals have completion states; "ongoing" goals (monitors, watchdogs, safety guardians)
-  never complete and must instead be bounded by activity-rate and scope. Confusing the two is a common
-  failure mode — either a watchdog is accidentally terminated when it "achieves" a transient success,
+  never complete and must instead be bounded by activity-rate and scope. Confusing the two is a common failure mode: either a watchdog is accidentally terminated when it "achieves" a transient success,
   or a finite task is left running as a pseudo-monitor. This subgoal formalizes the distinction as a type
   system enforced in code.
 
@@ -29,7 +28,7 @@ design_patterns:
 - name: Goal-type discriminated union
   sketch: 'Model goals as a tagged union: `FiniteGoal { completion_predicate, deadline }` vs. `OngoingGoal
     { activity_rate_bound, scope_bound, review_interval }`. No goal may be constructed without declaring
-    its type. A finite goal cannot be converted to ongoing (or vice versa) — such a change requires a
+    its type. A finite goal cannot be converted to ongoing (or vice versa); such a change requires a
     new goal with attested rationale. This removes an entire class of runtime ambiguity.
 
     '
@@ -81,7 +80,7 @@ design_patterns:
 anti_patterns:
 - name: Unbounded "ongoing" label
   why_wrong: 'Labeling a goal ongoing without declaring rate bounds or review cadence is functionally
-    identical to having no classification. SFR-a requires "bounded constraints and activity rate limits."
+    identical to having no classification. SFR-a requires ongoing goals to carry "activity bounds," and the description asks organizations to "set bounds and activity rate limits for ongoing goals."
 
     '
 - name: Finite goal kept alive as de-facto monitor
@@ -137,10 +136,9 @@ confidence: high
 review_status: generated_draft
 review_notes: 'The finite/ongoing distinction is architecturally well-established (cron-task vs. daemon,
   batch vs. stream). The framework''s specific contribution is requiring rate-bounds and scheduled review
-  as first- class properties of ongoing goals — most systems treat daemons as "set and forget," which
+  as first-class properties of ongoing goals, where most systems treat daemons as "set and forget," which
   is exactly what SFR-c pushes against. Suspected cross-suite dependency: D7 Sustained Safety (drift-monitor
-  overlap) and I1 Opaque Agency (mid-run reclassification as a vector for opacity — note in idx13 context
-  too).
+  overlap) and I1 Opaque Agency (mid-run reclassification as a vector for opacity; note in idx14 context too).
 
   '
 drafted_by: claude-opus-4.7-author

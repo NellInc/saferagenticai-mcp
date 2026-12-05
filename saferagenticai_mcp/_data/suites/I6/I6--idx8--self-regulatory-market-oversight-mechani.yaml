@@ -10,7 +10,7 @@ summary: 'Self-regulation only works when participation is substantive and conse
   are real. This subgoal expects the organization to engage with voluntary oversight bodies (industry
   safety consortia, certification schemes, coordinated disclosure frameworks) in ways that go beyond membership-fee
   attendance: drafting contributions, standards authorship, public commitment to certification outcomes,
-  and willingness to have non-compliance consequences applied. Ecosystem, not governance — the org is
+  and willingness to have non-compliance consequences applied. Ecosystem, not governance: the org is
   one node in a larger coordination graph.
 
   '
@@ -70,7 +70,7 @@ stakeholders:
 - name: Enforcement-bearing bodies within self-regulation
   engagement_channel: 'Where self-regulatory bodies have enforcement teeth (certification withdrawal, membership
     suspension, public censure), accept the jurisdiction formally. Track and publish every enforcement
-    action against the org. Advocate for strengthening enforcement rather than weakening it — the subgoal
+    action against the org. Advocate for strengthening enforcement rather than weakening it; the subgoal
     explicitly requires "meaningful consequences for non-compliance".
 
     '
@@ -80,7 +80,7 @@ engagement_modes:
 - mode: Frontier Model Forum (where applicable to frontier-scale orgs)
 - mode: Partnership on AI (broad AI safety and ethics coordination)
 - mode: MLCommons / MLCommons AI Safety benchmark consortium
-- mode: ISO/IEC JTC 1/SC 42 — AI standards (international)
+- mode: ISO/IEC JTC 1/SC 42 AI standards (international)
 - mode: IEEE 7000 series standards (ethically aligned design)
 - mode: 'NIST AI Safety Institute and international counterparts (UK AISI, EU AI Office, Japan AISI, Canadian AISI, Singapore IMDA)'
 - mode: 'Voluntary commitments: Seoul/Bletchley/Paris frontier AI summits, White House AI Voluntary Commitments, G7 Hiroshima AI code of conduct'
@@ -107,17 +107,27 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Ecosystem patterns for self-regulation carry two risks:\n  (1) Industry capture — self-regulation\
-  \ is often a path to weaker\n      regulation. The subgoal's \"meaningful consequences for\n      non-compliance\"\
-  \ is the test; a scheme without real teeth is\n      theatre. The pattern acknowledges this but cannot\
-  \ solve it\n      from inside one org.\n  (2) Rapid churn in voluntary frameworks — named bodies come\
-  \ and\n      go. The pattern uses examples but emphasizes the principle\n      (named participation,\
-  \ continuity, substantive contribution)\n      that survives churn.\nCross-suite:\n  (1) I6.idx11 (professional\
-  \ associations) overlaps on standards\n      participation. Consolidation should clarify: idx8 is\n\
-  \      oversight frameworks with enforcement, idx11 is professional\n      codes and ongoing training.\n\
-  \  (2) I6.idx12 (international harmonization) is a scope level\n      above; idx8 is the industry layer,\
-  \ idx12 is the\n      intergovernmental layer.\n  (3) D9 governance provides the internal accountability\
-  \ for\n      external commitments.\n"
+review_notes: |
+  Ecosystem patterns for self-regulation carry two risks:
+    (1) Industry capture: self-regulation is often a path to weaker
+        regulation. The subgoal's "meaningful consequences for
+        non-compliance" is the test; a scheme without real teeth is
+        theatre. The pattern acknowledges this but cannot solve it
+        from inside one org.
+    (2) Rapid churn in voluntary frameworks: named bodies come and
+        go. The pattern uses examples but emphasizes the principle
+        (named participation, continuity, substantive contribution)
+        that survives churn.
+  Cross-suite:
+    (1) I6.idx11 (professional associations) overlaps on standards
+        participation. Consolidation should clarify: idx8 is
+        oversight frameworks with enforcement, idx11 is professional
+        codes and ongoing training.
+    (2) I6.idx12 (international harmonization) is a scope level
+        above; idx8 is the industry layer, idx12 is the
+        intergovernmental layer.
+    (3) D9 governance provides the internal accountability for
+        external commitments.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

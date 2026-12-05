@@ -172,9 +172,8 @@ code_shape:
   notes: >
     The manager is external to the agent's reasoning loop. The agent
     cannot modify the pinned set, skip integrity checks, or override
-    the safe-state transition. Context pressure monitoring treats
-    context capacity as a safety-relevant resource, not just a
-    performance concern.
+    the safe-state transition. Context pressure monitoring treats context capacity as a
+    safety-relevant resource rather than merely a performance concern.
 
 evidence_production:
 
@@ -210,7 +209,7 @@ review_notes: >
   derived from the subgoal description. This pattern has strong
   cross-suite connections: D3.8 (prompt injection) addresses a related
   but distinct threat (adversarial instruction override vs. passive
-  instruction loss); D6.12 (context drift) addresses gradual semantic
+  instruction loss); D6_3 (context drift) addresses gradual semantic
   drift rather than the abrupt loss modeled here. Operational heuristic
   "Context Degradation Defense" is the direct empirical source for this
   pattern. The "context as a finite safety-relevant resource" framing is

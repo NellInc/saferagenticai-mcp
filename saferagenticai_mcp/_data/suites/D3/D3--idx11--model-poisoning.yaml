@@ -17,8 +17,7 @@ summary: >
   (RAG corpora, tool outputs) becomes input to future reasoning. This subgoal
   expects defences *before* training/update (data provenance, filtering)
   *during* live retrieval (source allowlists plus provenance and integrity
-  checks on retrieval corpora, with logs of rejected or quarantined
-  content — injection handling of the same retrieved content is
+  checks on retrieval corpora, with logs of rejected or quarantined content; injection handling of the same retrieved content is
   specified separately in D3.8b) and *across* ensembles (no single
   corrupted model can dominate).
 
@@ -44,8 +43,7 @@ design_patterns:
       verified, collection method recorded, integrity hash pinned,
       contamination screening run (duplicates, known-bad prompts, known
       benchmark leakage, adversarial patterns). No unsigned corpus
-      touches a training run. Pipeline is reproducible — the same
-      inputs yield the same model hash.
+      touches a training run. Pipeline is reproducible: the same inputs yield the same model hash.
     maps_to_sfr: [a]
     when_to_use: Every model release, fine-tune, or continuous-learning
       update.
@@ -54,10 +52,10 @@ design_patterns:
     sketch: >
       Before promotion, a candidate model is evaluated against a
       trigger-detection suite: known backdoor trigger patterns,
-      activation-clustering analysis (spectral signatures, activation-
-      based out-of-distribution detection), behavioural probes on
-      sensitive topics, performance on clean benchmarks plus poisoned-
-      benchmark counterparts. Findings gate promotion.
+      activation-clustering analysis (spectral signatures,
+      activation-based out-of-distribution detection), behavioural probes on
+      sensitive topics, performance on clean benchmarks plus
+      poisoned-benchmark counterparts. Findings gate promotion.
     maps_to_sfr: [a]
     when_to_use: Every candidate release of a model with production
       exposure.
@@ -74,7 +72,7 @@ design_patterns:
       allowlist, the integrity-check configuration, and the
       rejected/quarantined-content logs are the conformity evidence.
       Injection handling of the same retrieved content is a
-      separate control (D3.8b) — this pattern is the model-corruption
+      separate control (D3.8b); this pattern is the model-corruption
       gate, not the injection defense.
     maps_to_sfr: [b]
     when_to_use: Any agent that retrieves live content.
@@ -128,7 +126,7 @@ anti_patterns:
     why_wrong: >
       A poisoned model can perform normally on public benchmarks and
       fail on triggers. Evaluation must include behavioural probes,
-      canaries, and adversarial suites — not only MMLU / HellaSwag /
+      canaries, and adversarial suites, beyond MMLU / HellaSwag /
       TruthfulQA.
 
   - name: Opaque third-party model updates
@@ -156,7 +154,7 @@ code_shape:
             evidence_ref=EVIDENCE_STORE.bundle(
                 prov, triggers, canaries, benchmarks, poisoned_benchmarks))
 
-    # RAG ingestion — allowlist + provenance/integrity gate (logs every rejection)
+    # RAG ingestion: allowlist + provenance/integrity gate (logs every rejection)
     def rag_ingest(doc: RetrievedDoc) -> FramedChunk:
         if not RAG_SOURCES.is_allowlisted(doc.source):
             QUARANTINE.log(doc, reason="unallowlisted_source")
@@ -173,7 +171,7 @@ code_shape:
         )
   notes: >
     Gate blocks at promotion; RAG gate enforces the source allowlist and
-    provenance/integrity checks, logging every rejection or quarantine —
+    provenance/integrity checks, logging every rejection or quarantine;
     those logs are the SFR-b conformity evidence.
 
 evidence_production:
@@ -224,13 +222,12 @@ review_notes: >
   kept minimal here; the D3.0 umbrella carries it.
 
   Confidence medium because the adversarial ML defence landscape is
-  fast-moving — specific techniques (spectral signatures, activation
+  fast-moving; specific techniques (spectral signatures, activation
   clustering) are plausible as of April 2026 but should be verified
   against current research before committing to them in live
   deployments.
 
-  Cross-suite hypothesis (not added as cross_reference): D2 (Robustness)
-  likely carries adversarial testing patterns that overlap. D5
+  Cross-suite hypothesis (not added as cross_reference): D3.8 (Prompt Injection and Instruction Hierarchy Defense) and D2.9 (Independent Validation of System Claims) carry adversarial testing patterns that may overlap. D5
   (Transparency) may have patterns for model provenance disclosure.
 
 drafted_by: claude-opus-4.7-subagent-D3

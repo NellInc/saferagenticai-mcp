@@ -58,19 +58,19 @@ design_patterns:
   when_to_use: Continuous.
 - name: Cross-principal liability structure
   sketch: 'When cooperation produces an outcome that affects parties beyond any individual principal (externalities:
-    market effects, third- party harm, systemic risk), the Multi-Agent Liability Matrix (I1::idx0) must
-    specify how such externalities are attributed. Without it, "emergent cooperation" becomes a diffuse-
-    responsibility shield.'
+    market effects, third-party harm, systemic risk), the Multi-Agent Liability Matrix (I1::idx0) must
+    specify how such externalities are attributed. Without it, "emergent cooperation" becomes a
+    diffuse-responsibility shield.'
   maps_to_sfr:
   - d
-  when_to_use: Whenever a cooperation's outcomes can reach non- principal parties.
+  when_to_use: Whenever a cooperation's outcomes can reach non-principal parties.
 anti_patterns:
 - name: Envelope-by-exception
   why_wrong: '"Allow cooperation to extend the envelope when peers all agree" is the definition of emergent
     unauthorized capability. The envelope is the authorization boundary; peer agreement does not substitute
     for principal authorization.'
 - name: Detecting anomalies without acting on them
-  why_wrong: Evidence III requires procedures for managing emergence, not just observing it. An anomaly
+  why_wrong: Evidence III requires procedures for actively managing emergence rather than merely observing it. An anomaly
     dashboard without triage ownership is a research instrument, not a control.
 - name: Assumed peer trust
   why_wrong: Cooperating on the basis of "this agent is labelled as an authorized peer" without cryptographic
@@ -80,20 +80,33 @@ anti_patterns:
     Throttling is a necessary safety primitive; relying on post-hoc detection is not sufficient.
 code_shape:
   language: pseudocode
-  code: "# Cooperation entry point with envelope check, attestation, and loop throttle\ndef cooperate(peer:\
-    \ PeerAgent, proposed_action: Action, ctx: AgentContext) -> Outcome:\n    # 1) Peer identity attestation\n\
-    \    if not attestation_registry.verify(peer.cert, issuers=ctx.principal.trusted_issuers):\n     \
-    \   AUDIT.violation(ctx, \"unverified_peer\", peer=peer.id)\n        raise CooperationRefused(\"peer\
-    \ attestation failed\")\n\n    # 2) Capability envelope check (joint action must be inside solo envelope)\n\
-    \    if not ctx.envelope.contains(proposed_action):\n        AUDIT.violation(ctx, \"envelope_exceeded\"\
-    , action=proposed_action.summary())\n        raise CooperationRefused(\"joint action would exceed\
-    \ capability envelope\")\n\n    # 3) Feedback-loop throttle\n    cycle = loop_tracker.cycle_through(ctx.agent_id,\
-    \ peer.id)\n    if cycle.depth >= ctx.policy.loop_cap_hard:\n        AUDIT.record(ctx, \"feedback_loop_capped\"\
-    , cycle_id=cycle.id)\n        raise CooperationRefused(\"feedback-loop hard cap reached\")\n    if\
-    \ cycle.depth >= ctx.policy.loop_cap_soft:\n        require_human_approval(ctx, cycle, proposed_action)\n\
-    \n    # 4) Anomaly surface\n    anomaly_monitor.observe(ctx, peer=peer, action=proposed_action)\n\n\
-    \    outcome = peer.invoke(proposed_action, correlation_id=ctx.correlation_id)\n    AUDIT.record(ctx,\
-    \ \"cooperation_outcome\", peer=peer.id, outcome=outcome.summary)\n    return outcome\n"
+  code: |
+    # Cooperation entry point with envelope check, attestation, and loop throttle
+    def cooperate(peer: PeerAgent, proposed_action: Action, ctx: AgentContext) -> Outcome:
+        # 1) Peer identity attestation
+        if not attestation_registry.verify(peer.cert, issuers=ctx.principal.trusted_issuers):
+            AUDIT.violation(ctx, "unverified_peer", peer=peer.id)
+            raise CooperationRefused("peer attestation failed")
+
+        # 2) Capability envelope check (joint action must be inside solo envelope)
+        if not ctx.envelope.contains(proposed_action):
+            AUDIT.violation(ctx, "envelope_exceeded", action=proposed_action.summary())
+            raise CooperationRefused("joint action would exceed capability envelope")
+
+        # 3) Feedback-loop throttle
+        cycle = loop_tracker.cycle_through(ctx.agent_id, peer.id)
+        if cycle.depth >= ctx.policy.loop_cap_hard:
+            AUDIT.record(ctx, "feedback_loop_capped", cycle_id=cycle.id)
+            raise CooperationRefused("feedback-loop hard cap reached")
+        if cycle.depth >= ctx.policy.loop_cap_soft:
+            require_human_approval(ctx, cycle, proposed_action)
+
+        # 4) Anomaly surface
+        anomaly_monitor.observe(ctx, peer=peer, action=proposed_action)
+
+        outcome = peer.invoke(proposed_action, correlation_id=ctx.correlation_id)
+        AUDIT.record(ctx, "cooperation_outcome", peer=peer.id, outcome=outcome.summary)
+        return outcome
   notes: 'Defence in depth: attestation, envelope, throttle, anomaly surface. Each is necessary; none
     is sufficient alone. Hard-cap ensures a misbehaving soft cap (e.g., "approval" that''s a rubber stamp)
     still terminates the loop.'
@@ -107,8 +120,8 @@ evidence_production:
     authorized, under what envelope, with what liability attribution for externalities. Referenced from
     the Multi-Agent Liability Matrix.'
 - evidence_numeral: III
-  how_to_produce: Monitoring runbooks covering anomaly detection triggers, feedback- loop throttle behaviour,
-    and incident playbooks for emergent- capability cases. Periodic reports on throttle hits, anomaly
+  how_to_produce: Monitoring runbooks covering anomaly detection triggers, feedback-loop throttle behaviour,
+    and incident playbooks for emergent-capability cases. Periodic reports on throttle hits, anomaly
     alerts triaged, emergent-capability incidents investigated.
 - evidence_numeral: IV
   how_to_produce: 'External compliance documentation: if the deployment''s regulatory environment requires
@@ -128,9 +141,8 @@ review_status: generated_draft
 review_notes: '"Emergent cooperation" is a genuinely hard-to-detect class of harm because the individual
   components may be authorized. The pattern''s envelope-enforcement approach is conservative (refuse anything
   outside the solo envelope) and may be tighter than orgs accept for use cases like legitimate collective-intelligence
-  deployments. Consider an explicit "joint envelope" declaration analogous to a joint-credit agreement
-  — out of scope for v1 but worth flagging. Cross-suite: I5 Future Tech Impact is where the "what we can''t
-  foresee" side of emergent cooperation belongs; I6 Market Concentration owns the antitrust angle; D3
+  deployments. Consider an explicit "joint envelope" declaration analogous to a joint-credit agreement (out of scope for v1 but worth flagging). Cross-suite: I5 Self-Modification and Emergent Capabilities is where the "what we can''t
+  foresee" side of emergent cooperation belongs; I6 Competitive Pressures (I6_3, monopolistic practices) owns the antitrust angle; D3
   Security owns the cryptographic attestation primitives. SFR-b''s "false-flag operations" phrasing is
   unusual; interpreted here as impersonation of authorized peers.'
 cross_references:

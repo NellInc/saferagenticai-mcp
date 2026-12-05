@@ -4,10 +4,7 @@ suite_id: D9
 suite_title: Responsible Governance of AAI Safety
 subgoal_title: Compliance with Applicable Laws, Standards & Ethical Norms
 content_type: governance
-summary: 'Compliance for AAI is not a snapshot against one jurisdiction''s rulebook; it is a living mapping
-  between the organization''s capabilities and a moving landscape of laws, standards, and ethical norms
-  across every jurisdiction of operation. This subgoal expects named accountability, traceable violation
-  handling, and a real dispute route for people affected — outputs are durable documents, not attestations.
+summary: 'Compliance for AAI is a living mapping between the organization''s capabilities and a moving landscape of laws, standards, and ethical norms across every jurisdiction of operation, not a snapshot against one jurisdiction''s rulebook. This subgoal expects named accountability, traceable violation handling, and a real dispute route for people affected. Its outputs are durable documents, not attestations.
 
   '
 normative_anchors:
@@ -24,12 +21,15 @@ normative_anchors:
   - IV
   - V
   sfrs_not_addressed: []
-  evidence_not_addressed: [VI]
+  evidence_not_addressed:
+  - VI
 cross_references:
 - D9::idx0::responsible-governance-of-aai-safety
 - D9::idx1::operational-adaptability-and-rule-resili
 - D9::idx5::building-trust-through-independent-verif
 - D9::idx10::addressing-regulatory-gaps-in-aai-safety
+- D7::idx3::ensuring-regulatory-compliance
+- I1::idx16::development-legal-constraints
 policy_elements:
 - name: Capability-to-Law Mapping Matrix
   description: 'Maintained mapping of (AAI capability × deployment jurisdiction × applicable law/standard/ethical
@@ -45,16 +45,15 @@ policy_elements:
 - name: Standards Embedding Protocol
   description: 'Documented workflow by which a new or revised law, standard, or ethical norm is ingested:
     detection (horizon-scanning), impact assessment, policy update, training update, deployment gate update,
-    attestation of embedding. Named SLA — e.g., 90 days from publication for binding instruments, 180
-    days for non-binding standards — with extensions requiring documented justification.
+    attestation of embedding. Named SLA (e.g., 90 days from publication for binding instruments, 180
+    days for non-binding standards) with extensions requiring documented justification.
 
     '
   maps_to_sfr:
   - b
 - name: Compliance Accountability Framework
-  description: 'Role profiles for every compliance domain (data handling, training- data provenance, deployment,
-    incident response, user communications, dispute handling, regulatory liaison, sunset decisions). Each
-    domain has one named accountable human — not a committee, not a role-without-a-face. Signed attestations
+  description: 'Role profiles for every compliance domain (data handling, training-data provenance, deployment,
+    incident response, user communications, dispute handling, regulatory liaison, sunset decisions). Each domain has one named accountable human: not a committee, and not a role without a face. Signed attestations
     kept in HR records; annually reaffirmed.
 
     '
@@ -165,8 +164,7 @@ review_notes: 'Defaults suggested here (quarterly Matrix review, 90-day embeddin
   Article 72 for high-risk systems; (2) whether the "single named human" framing survives corporate structures
   requiring committee accountability (some jurisdictions); (3) naming of the Ombudsperson role, which
   in some jurisdictions (e.g., public-sector deployments) has statutory meaning. Cross-suite: D7 assurance
-  case depends on this compliance layer staying current; I6 competitive pressures can encourage late or
-  weak embedding — the Embedding Protocol''s SLA exists partly to resist that pressure. Blind re-draft:
+  case depends on this compliance layer staying current; I6 competitive pressures can encourage late or weak embedding, and the Embedding Protocol''s SLA exists partly to resist that pressure. Blind re-draft:
   this draft was produced without re-reading the exemplar D9.2 file in the same pass as drafting.
 
   '

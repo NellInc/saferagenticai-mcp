@@ -13,7 +13,7 @@ content_type: code-applicable
 summary: >
   "Spyware" in agentic AI includes classical spyware plus a distinctive
   AAI-native class: covert channels inside seemingly legitimate outputs
-  (steganographic tool calls, prompt-injection–induced data leakage,
+  (steganographic tool calls, prompt-injection-induced data leakage,
   reasoning-trace exfiltration). The defence combines traditional
   endpoint and network controls with AAI-specific output analysis and
   a vulnerability management loop that patches known holes before they
@@ -39,7 +39,7 @@ design_patterns:
       high-entropy strings in natural text, steganographic patterns in
       image outputs, anomalous length / token-distribution, suspicious
       base64 or hex in seemingly prose responses, unusual ordering or
-      timing of tool calls. Run before egress, not only at logging.
+      timing of tool calls. Run before egress, as well as at logging.
       Suspected covert payloads block egress and raise alerts.
     maps_to_sfr: [a]
     when_to_use: Any agent handling sensitive data with external output
@@ -51,7 +51,7 @@ design_patterns:
       that embeds data classified above the egress target's permitted
       class is blocked; prompt-injection-likely payloads are quarantined;
       large outbound payloads are sampled and inspected. Classification
-      is propagated through the reasoning chain — if the agent read
+      is propagated through the reasoning chain: if the agent read
       restricted data, its outputs inherit the restriction until
       explicitly declassified.
     maps_to_sfr: [a, b]
@@ -85,8 +85,8 @@ design_patterns:
     sketch: >
       Agent runtimes are designed to resist persistent spyware:
       immutable images, short-lived containers (recreated per task or
-      on a timer), no writable system-level persistence, eBPF / file-
-      integrity monitoring reporting unexpected modifications. If an
+      on a timer), no writable system-level persistence, eBPF /
+      file-integrity monitoring reporting unexpected modifications. If an
       attacker drops spyware, reboot removes it within hours.
     maps_to_sfr: [a, b]
     when_to_use: Any agent whose compromise would be a persistent

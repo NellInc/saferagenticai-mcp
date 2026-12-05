@@ -57,10 +57,10 @@ design_patterns:
     that carry natural language where formatting freedom is high.
 - name: Steganographic red-team exercises
   sketch: 'Periodically commission adversarial testing specifically targeting covert channel
-    establishment. Red-team approaches: (1) Adversarial prompting — attempt to instruct
-    agents to encode information steganographically. (2) Fine-tuning probes — fine-tune a
+    establishment. Red-team approaches: (1) Adversarial prompting: attempt to instruct
+    agents to encode information steganographically. (2) Fine-tuning probes: fine-tune a
     copy of the agent with steganographic objectives and test whether the monitoring
-    regime detects the encoded content. (3) Protocol-level analysis — analyze the
+    regime detects the encoded content. (3) Protocol-level analysis: analyze the
     communication protocol for unused fields, optional parameters, or timing channels that
     could carry information. After each exercise, update monitoring rules and sanitization
     policies based on any successful covert channels discovered.
@@ -111,25 +111,39 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Inter-agent message monitoring with entropy analysis and sanitization\nclass SteganographyMonitor:\n\
-    \    def __init__(self, baseline_store, sensitivity_config):\n        self.baselines\
-    \ = baseline_store\n        self.config = sensitivity_config\n\n    def analyze(self,\
-    \ msg: AgentMessage) -> MonitorResult:\n        baseline = self.baselines.get(msg.sender,\
-    \ msg.receiver)\n        entropy = shannon_entropy(msg.content)\n        vocab_dist =\
-    \ vocabulary_distribution(msg.content)\n        format_features = extract_formatting(msg.content)\
-    \  # whitespace, caps, punct\n\n        anomalies = []\n        if abs(entropy - baseline.entropy_mean)\
-    \ > self.config.entropy_sigma * baseline.entropy_std:\n            anomalies.append(Anomaly('entropy',\
-    \ entropy, baseline.entropy_mean))\n        if kl_divergence(vocab_dist, baseline.vocab_dist)\
-    \ > self.config.vocab_threshold:\n            anomalies.append(Anomaly('vocabulary',\
-    \ kl_divergence(vocab_dist, baseline.vocab_dist)))\n        if format_deviation(format_features,\
-    \ baseline.format_profile) > self.config.format_threshold:\n            anomalies.append(Anomaly('formatting',\
-    \ format_features))\n\n        if anomalies:\n            ALERT.steg_anomaly(msg, anomalies)\n\
-    \        return MonitorResult(anomalies=anomalies, entropy=entropy)\n\ndef sanitize(msg:\
-    \ AgentMessage, schema: MessageSchema) -> AgentMessage:\n    \"\"\"Reduce steganographic\
-    \ bandwidth while preserving task-relevant content.\"\"\"\n    content = normalize_whitespace(msg.content)\n\
-    \    content = canonicalize_unicode(content)\n    content = strip_metadata(content, keep=schema.required_fields)\n\
-    \    if schema.vocabulary_restricted:\n        content = restrict_vocabulary(content, schema.allowed_vocab)\n\
-    \    return msg.with_content(content)\n"
+  code: |
+    # Inter-agent message monitoring with entropy analysis and sanitization
+    class SteganographyMonitor:
+        def __init__(self, baseline_store, sensitivity_config):
+            self.baselines = baseline_store
+            self.config = sensitivity_config
+
+        def analyze(self, msg: AgentMessage) -> MonitorResult:
+            baseline = self.baselines.get(msg.sender, msg.receiver)
+            entropy = shannon_entropy(msg.content)
+            vocab_dist = vocabulary_distribution(msg.content)
+            format_features = extract_formatting(msg.content)  # whitespace, caps, punct
+
+            anomalies = []
+            if abs(entropy - baseline.entropy_mean) > self.config.entropy_sigma * baseline.entropy_std:
+                anomalies.append(Anomaly('entropy', entropy, baseline.entropy_mean))
+            if kl_divergence(vocab_dist, baseline.vocab_dist) > self.config.vocab_threshold:
+                anomalies.append(Anomaly('vocabulary', kl_divergence(vocab_dist, baseline.vocab_dist)))
+            if format_deviation(format_features, baseline.format_profile) > self.config.format_threshold:
+                anomalies.append(Anomaly('formatting', format_features))
+
+            if anomalies:
+                ALERT.steg_anomaly(msg, anomalies)
+            return MonitorResult(anomalies=anomalies, entropy=entropy)
+
+    def sanitize(msg: AgentMessage, schema: MessageSchema) -> AgentMessage:
+        """Reduce steganographic bandwidth while preserving task-relevant content."""
+        content = normalize_whitespace(msg.content)
+        content = canonicalize_unicode(content)
+        content = strip_metadata(content, keep=schema.required_fields)
+        if schema.vocabulary_restricted:
+            content = restrict_vocabulary(content, schema.allowed_vocab)
+        return msg.with_content(content)
   notes: 'The monitor operates on statistical features of messages, not on semantic content.
     Sanitization is applied at the message bus layer so agents cannot bypass it. The
     combination of detection (monitor) and prevention (sanitization) is deliberate: neither

@@ -8,7 +8,7 @@ subgoal_title: "Anti-Bias Technologies/Processes"
 content_type: code-applicable
 
 summary: >
-  Bias control spans the full AI pipeline — collection, preprocessing,
+  Bias control spans the full AI pipeline: collection, preprocessing,
   training, evaluation, retrieval, deployment, feedback. The subgoal
   explicitly names RAG (retrieval-augmented generation) as in-scope, which
   many bias programmes miss. The pattern is continuous, measured, and
@@ -70,7 +70,7 @@ design_patterns:
   - name: Disaggregated evaluation with intersection
     sketch: >
       Never ship a single aggregate accuracy number. Evaluate per
-      protected group and at intersections; publish the table, not just
+      protected group and at intersections; publish the table, as well as
       the mean. Define a release-block threshold on worst-case group
       performance relative to best-case; if the gap exceeds threshold,
       release blocks until the gap closes or an explicit justified
@@ -80,7 +80,7 @@ design_patterns:
 
   - name: Continuous drift and feedback-loop monitoring
     sketch: >
-      Bias drifts post-deployment — user demographics change, agent
+      Bias drifts post-deployment: user demographics change, agent
       outputs shape future training data (feedback loops), retrieval
       corpora evolve. Monitor per-group metrics continuously with
       anomaly alerts on group-level degradation. Feedback-loop detector:
@@ -107,7 +107,7 @@ anti_patterns:
     why_wrong: >
       Filling representation gaps with model-generated synthetic
       examples often encodes the generator's existing biases at higher
-      fidelity. See D2.9 — synthetic data requires its own bias
+      fidelity. See D2_2: synthetic data requires its own bias
       programme.
 
   - name: Ignoring retrieval bias in a RAG system
@@ -174,7 +174,7 @@ evidence_production:
     how_to_produce: >
       Document data-diversity initiatives: target populations, source
       acquisition strategies per population, partnerships (often
-      cross-referencing ecosystem commitments — see I7), actual
+      cross-referencing ecosystem commitments, see I7), actual
       achieved representation versus target, gaps remaining. Include
       the lacuna register with each identified gap, its status, and
       planned remediation.
@@ -211,12 +211,10 @@ review_notes: >
         odds vs calibration within groups) is domain-dependent and the
         pattern deliberately doesn't prescribe one. Implementers should
         pick per deployment and publish the choice.
-    (2) Heavy overlap with D2.3 (sanity checking — which excludes
-        protected groups when naive), D2.9 (synthetic data bias), D2.10
-        (sparse data). Consolidation should make the intra-suite graph
+    (2) Heavy overlap with D2.3 (sanity checking, which excludes
+        protected groups when naive), D2_2 (synthetic data bias), D2_3 (sparse data). Consolidation should make the intra-suite graph
         visible.
-    (3) Cross-suite: I5 (amplification of harms), I4 (societal
-        distortion). Community-consultation patterns overlap I7.3
+    (3) Cross-suite: I7_2 (Integration of Fairness Controls in AI Systems) for amplification of harms, D9.3 (Ex-ante Assessment of Impact on Wellbeing) for societal distortion. Community-consultation patterns overlap I7.3
         (ecosystem). Consolidation to wire.
 
 drafted_by: claude-opus-4.7-author

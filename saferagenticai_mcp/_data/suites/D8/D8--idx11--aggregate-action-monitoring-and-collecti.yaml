@@ -140,7 +140,7 @@ cross_references:
 confidence: medium
 review_status: generated_draft
 review_notes: 'This subgoal addresses a gap that single-action safety gates miss: the
-  cumulative effect. The "salami attack" framing is deliberate — an adversary (or an
+  cumulative effect. The "salami attack" framing is deliberate: an adversary (or an
   optimization loop) can achieve a large effect through many small steps that each pass
   individual authorization. The swarm behavior monitoring element extends the SFR text to
   multi-agent deployments where collective emergence is the primary risk vector. Cross-suite:

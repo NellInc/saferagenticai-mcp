@@ -118,17 +118,17 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "This pattern is process-heavy and deliberately boring. The risk is that it reads as \"\
-  standard SRE/SDLC hygiene\" — which it mostly is, sharpened for AI-specific concerns (prompt provenance,\
-  \ model-change RA, data- change RA, faithfulness monitoring tied back to design decisions).\nFramework-specific\
-  \ sharpenings worth preserving in Phase 2:\n  (1) Data and prompt provenance review as peer of code\
-  \ review — the\n      \"design boundary extends beyond traditional\" clause in the\n      subgoal description\
-  \ lives here.\n  (2) Quarterly design-error retrospective as a named ceremony (not just\n      a generic\
-  \ retro) with pattern analysis across incidents.\n\nLiability SFRs (a, b) route to I2::idx0 (governance).\
-  \ If Phase 2 wants a dedicated liability-pooling governance pattern, consolidate there.\nCross-suite:\
-  \ overlaps with D7 (Sustained Safety — pre-deployment review ceremony), D9.2 (RACI), D5 (Transparency\
-  \ — ADR discipline supports explanation faithfulness). Consolidation should avoid duplicating the pre-deployment\
-  \ review pattern across D7.2 and I2.3; treat this one as design-error-specific augmentation.\n"
+review_notes: |
+  This pattern is process-heavy and deliberately boring. The risk is that it reads as "standard SRE/SDLC hygiene", which it mostly is, sharpened for AI-specific concerns (prompt provenance, model-change RA, data-change RA, faithfulness monitoring tied back to design decisions).
+  Framework-specific sharpenings worth preserving in Phase 2:
+    (1) Data and prompt provenance review as peer of code review; the
+        "design boundary extends beyond traditional" clause in the
+        subgoal description lives here.
+    (2) Quarterly design-error retrospective as a named ceremony (beyond
+        a generic retro) with pattern analysis across incidents.
+
+  Liability SFRs (a, b) route to I2::idx0 (governance). If Phase 2 wants a dedicated liability-pooling governance pattern, consolidate there.
+  Cross-suite: overlaps with D7 (Sustained Safety: pre-deployment review ceremony), D9.2 (RACI), D5 (Transparency: ADR discipline supports explanation faithfulness). Consolidation should avoid duplicating the pre-deployment review pattern across D7.2 and I2.3; treat this one as design-error-specific augmentation.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D7.2-culture-of-safety
@@ -136,3 +136,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D2::idx9::independent-validation-of-system-claims
+- D3::idx2::sandboxing
+- D7::idx7::risk-based-decision-validation

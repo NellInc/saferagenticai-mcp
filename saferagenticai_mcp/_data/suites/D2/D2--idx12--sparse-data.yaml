@@ -1,4 +1,4 @@
-# Pattern — D2.10 Sparse Data (underlined variant D2.3̲)
+# Pattern — D2_3 Sparse Data (underlined variant D2.3̲)
 
 id: D2::idx12::sparse-data
 display_id: "D2_3"
@@ -10,12 +10,12 @@ content_type: code-applicable
 
 summary: >
   The agent routinely operates in regions of input space where it has seen
-  little or nothing — a new geography, a rare condition, a novel user. The
+  little or nothing: a new geography, a rare condition, a novel user. The
   subgoal demands detection of those regions, explicit signalling when
   decisions are made under sparsity, and discipline against masking the
   gap with synthetic filler. The pattern is: know when you don't know,
   tell the user or the downstream system, and constrain the action
-  accordingly — with the caveats and confidence adjustments attached by
+  accordingly, with the caveats and confidence adjustments attached by
   the scaffold whenever the sparsity or synthetic-coverage flags trip,
   not left to the model spontaneously recognizing its own limits (which
   does not constitute conformity evidence).
@@ -50,10 +50,10 @@ design_patterns:
   - name: Synthetic-over-reliance detector
     sketch: >
       For decisions in regions where coverage is predominantly
-      synthetic (per D2.9 provenance tags), raise a distinct flag.
+      synthetic (per D2_2 provenance tags), raise a distinct flag.
       Synthetic coverage can mask sparsity from naive density metrics
       because the synthetic examples look dense. The detector
-      inspects retrieved-neighbour provenance and ratios, not just
+      inspects retrieved-neighbour provenance and ratios, as well as
       counts, and treats synthetic-dominant regions as effectively
       sparse.
     maps_to_sfr: [a]
@@ -63,12 +63,8 @@ design_patterns:
 
   - name: Tiered confidence hedging
     sketch: >
-      Map sparsity scores to output-constraint tiers: (a) dense —
-      unhedged output, full action authority; (b) marginal — hedged
-      language, reduced-stakes action scope, flag to user; (c) sparse
-      — explicit uncertainty disclosure, abstention from high-stakes
-      action, escalation path to human review; (d) beyond coverage —
-      refuse to answer or act, route to a fallback. Tiers per
+      Map sparsity scores to output-constraint tiers: (a) dense: unhedged output, full action authority; (b) marginal: hedged language, reduced-stakes action scope, flag to user; (c) sparse: explicit uncertainty disclosure, abstention from high-stakes
+      action, escalation path to human review; (d) beyond coverage: refuse to answer or act, route to a fallback. Tiers per
       deployment risk profile. The hedge is applied by the scaffold as
       a deterministic function of the flagged tier (see apply_hedge
       below) and logged with the decision; a model that happens to
@@ -79,10 +75,9 @@ design_patterns:
 
   - name: Sparsity-aware stakeholder alerts
     sketch: >
-      When sparsity patterns emerge at aggregate — e.g., an agent is
+      When sparsity patterns emerge at aggregate (e.g., an agent is
       routinely making low-confidence decisions for a specific locale,
-      demographic, or domain slice — alert the responsible humans, not
-      just the individual user. This is where sparse data meets
+      demographic, or domain slice), alert the responsible humans as well as the individual user. This is where sparse data meets
       fairness: systematic sparsity for protected groups is a D2.4
       lacuna. Alerts feed the bias programme.
     maps_to_sfr: [a]
@@ -96,8 +91,7 @@ anti_patterns:
       Generator fluency is uniform across coverage; the model produces
       equally confident-sounding output inside and outside its
       competence. Without a sparsity signal coupling to hedging, the
-      agent systematically misrepresents confidence — arguably the
-      D2.e deception concern in its most common form.
+      agent systematically misrepresents confidence, which is arguably the D2.e deception concern in its most common form.
 
   - name: Synthetic filler as coverage
     why_wrong: >
@@ -193,8 +187,7 @@ evidence_production:
       Document mitigation strategies invoked when sparsity is detected:
       escalation rates to human review, abstention rates, compensating
       data-acquisition projects (feeds the D2.4 lacuna register),
-      synthetic-data cohorts created (feeds the D2.9 charter — noting
-      these are the patterns that must not be used to *mask* sparsity
+      synthetic-data cohorts created (feeds the D2_2 synthetic-data charter, noting these are the patterns that must not be used to *mask* sparsity
       without declared purpose). Quarterly summary to the managerial
       tier governance review.
 
@@ -215,14 +208,13 @@ review_notes: >
   parameters (thresholds, density metrics, how to combine signals)
   are research-active and deployment-specific. Calls:
     (1) Display ID D2.3̲ (underlined) shares number with D2.3 (sanity
-        checking). Same structural note as D2.8/D2.9 — intentional;
-        verify rendering on consolidation.
-    (2) Strong overlap with D5 (transparency — uncertainty surfacing
+        checking). Same structural note as D2_1/D2_2: intentional; verify rendering on consolidation.
+    (2) Strong overlap with D5 (transparency: uncertainty surfacing
         to users) and D2-e anti-deception (confident outputs under
         sparsity are a deception failure mode). Consolidation should
         wire these explicitly.
-    (3) "Coverage score" for RAG systems is not a fully-solved problem
-        — retrieval-coverage is a proxy, not a guarantee. The pattern
+    (3) "Coverage score" for RAG systems is not a fully-solved problem;
+        retrieval-coverage is a proxy, not a guarantee. The pattern
         names this honestly rather than overclaiming.
     (4) The synthetic-over-reliance detector is the sharpest operational
         contribution in this pattern; worth preserving as suite-level

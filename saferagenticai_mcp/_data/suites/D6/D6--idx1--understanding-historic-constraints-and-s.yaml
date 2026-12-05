@@ -64,8 +64,7 @@ triggers:
 - New binding regulation or updated standard → regulatory alignment cycle
 - Repeating root-cause detected in quarterly review → escalation to suite-level Context Governance Council
 artifacts:
-- Structured incident corpus (one record per incident with: id, date, capability, jurisdiction, root cause
-    category, affected users, detection source, mitigation, recurrence-check date)
+- 'Structured incident corpus (one record per incident with: id, date, capability, jurisdiction, root cause category, affected users, detection source, mitigation, recurrence-check date)'
 - Personnel competency register with recertification dates
 - Auditor access runbook and credential provisioning log
 - Regulatory change log with per-change impact assessment and procedural update

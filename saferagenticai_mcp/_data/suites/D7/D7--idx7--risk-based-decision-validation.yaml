@@ -4,14 +4,13 @@ suite_id: D7
 suite_title: Achieving and Sustaining a Safe System Profile
 subgoal_title: Risk-Based Decision Validation
 content_type: code-applicable
-summary: 'Not every agent decision warrants a human in the loop, but high-impact decisions — those
-  meeting the organization''s documented decision-impact classification criteria — must. This
-  subgoal expects a code-level gating mechanism: a risk-tier classifier attached to each candidate decision,
-  human-validation queues for the top tiers, a system-maintained decision ledger, and deterministic
-  fail-safe behaviour when validation is unavailable or the decision looks anomalous. The ledger links
-  each high-impact decision to its inputs, tool calls, and executed outcome; the model''s stated
-  rationale is recorded as one auditable field, checkable for consistency with logged actions, but does
-  not by itself constitute evidence of the actual decision basis.
+summary: 'Not every agent decision needs a human in the loop, but high-impact decisions (those meeting the organization''s documented decision-impact classification criteria) must have one. This subgoal expects
+  a code-level gating mechanism: a risk-tier classifier attached to each candidate decision, human-validation
+  queues for the top tiers, a system-maintained decision ledger, and deterministic fail-safe behaviour
+  when validation is unavailable or the decision looks anomalous. The ledger links each high-impact decision
+  to its inputs, tool calls, and executed outcome; the model''s stated rationale is recorded as one auditable
+  field, checkable for consistency with logged actions, but does not by itself constitute evidence of
+  the actual decision basis.
 
   '
 normative_anchors:
@@ -42,13 +41,13 @@ design_patterns:
   - b
   when_to_use: Any agent capable of irreversible or high-magnitude action.
 - name: Scaffold-maintained decision ledger
-  sketch: 'The scaffold — not the model — maintains a ledger entry per high-impact decision, linking the
-    decision to its inputs, tool calls, retrieved evidence, and executed outcome as logged by the
-    runtime. The model''s stated rationale is captured as one field in that entry, auditable for
-    consistency against the logged actions, but the ledger''s deterministic linkage is the PRIMARY
-    conformity evidence; the narrative alone is not evidence of the actual decision basis. The
-    validator sees the full ledger entry, not just the conclusion. Retention window matches the
-    incident-response window for that domain (often 90+ days; longer for regulated domains).
+  sketch: 'The scaffold (not the model) maintains a ledger entry per high-impact decision, linking the
+    decision to its inputs, tool calls, retrieved evidence, and executed outcome as logged by the runtime.
+    The model''s stated rationale is captured as one field in that entry, auditable for consistency against
+    the logged actions, but the ledger''s deterministic linkage is the PRIMARY conformity evidence; the
+    narrative alone is not evidence of the actual decision basis. The validator sees the full
+    ledger entry alongside the conclusion. Retention window matches the incident-response window for that domain (often
+    90+ days; longer for regulated domains).
 
     '
   maps_to_sfr:
@@ -56,8 +55,8 @@ design_patterns:
   when_to_use: Every validate-tier or block-tier decision.
 - name: Human validation queue with SLA and fail-safe default
   sketch: 'Validate-tier decisions enter a queue with a named owner role and a hard SLA. If SLA expires
-    without decision, the system defaults to the fail-safe action (usually "do nothing" or "ask user")
-    — never to the risky action by default. Fail-safe defaults are pre-declared per decision category
+    without decision, the system defaults to the fail-safe action (usually "do nothing" or "ask user"),
+    never to the risky action by default. Fail-safe defaults are pre-declared per decision category
     and code-enforced.
 
     '
@@ -130,12 +129,12 @@ code_shape:
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Export from the scaffold-maintained decision ledger, per high-impact decision: decision ID, category,
-    inputs, tools invoked (as logged by the runtime), executed outcome, model-stated rationale and
-    reasoning chain (one field), and context hash, with each entry linked to its tool-call records. Attach
-    the results of the scaffold-run consistency check comparing each stated rationale against the logged
-    actions, listing mismatches and their follow-up. Retention per data policy; access audited. The
-    model-stated rationale may accompany but cannot by itself evidence the decision basis; the ledger
+  how_to_produce: 'Export from the scaffold-maintained decision ledger, per high-impact decision: decision
+    ID, category, inputs, tools invoked (as logged by the runtime), executed outcome, model-stated rationale
+    and reasoning chain (one field), and context hash, with each entry linked to its tool-call records.
+    Attach the results of the scaffold-run consistency check comparing each stated rationale against the
+    logged actions, listing mismatches and their follow-up. Retention per data policy; access audited.
+    The model-stated rationale may accompany but cannot by itself evidence the decision basis; the ledger
     linkage and check results are what an assessor verifies.'
 - evidence_numeral: II
   how_to_produce: 'Validation protocol document + validator training records. Protocol covers: ticket
@@ -144,35 +143,33 @@ evidence_production:
 
     '
 - evidence_numeral: III
-  how_to_produce: 'Fail-safe registry document listing each decision category and its fail-safe default action. The
-    DecisionGate CI test suite injects validate-tier decisions with no recorded human verdict (SLA timeout,
-    no validator available) and auto-tier decisions the anomaly detector flags, and asserts that each is
-    held or reverts to the registered fail-safe action, that no risky action executes, and that a
-    decision_failsafe audit record is written. Export signed results per release together with the test
-    definitions so an assessor can re-run them.'
+  how_to_produce: Fail-safe registry document listing each decision category and its fail-safe default
+    action. The DecisionGate CI test suite injects validate-tier decisions with no recorded human verdict
+    (SLA timeout, no validator available) and auto-tier decisions the anomaly detector flags, and asserts
+    that each is held or reverts to the registered fail-safe action, that no risky action executes, and
+    that a decision_failsafe audit record is written. Export signed results per release together with
+    the test definitions so an assessor can re-run them.
 - evidence_numeral: IV
   how_to_produce: 'Validator training curriculum, assessment records, recertification schedule. Cross-reference
     to D7.2 training evidence pipeline.
 
     '
 - evidence_numeral: V
-  how_to_produce: 'Quarterly review record: risk-tier threshold calibration, anomaly- detector ROC, validator-level
+  how_to_produce: 'Quarterly review record: risk-tier threshold calibration, anomaly-detector ROC, validator-level
     statistics, trend analysis. Updates to classifier / fail-safe registry documented with rationale.
 
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'Updated for v1.3 catalog revision: SFR-a now requires a system-maintained decision
-  ledger linking decisions to inputs, tool calls, and executed outcomes, with the model''s stated
-  rationale demoted to one auditable field rather than evidence of decision basis; SFR-b anchors
-  "high-impact" to the organization''s documented decision-impact classification. The persistence
-  pattern was reframed from "reasoning-chain retention" to a scaffold-maintained ledger accordingly.
-  SFR-b in the input conflates two asks ("human validation for high-risk decisions" AND "fail-safe
-  default states for scenarios lacking human validation"); treated them as complementary halves of the
-  same pattern. The anomaly-triggered up-tier is not explicit in any SFR but is load-bearing: static classifiers
-  miss the novel. Cross-suite: D2 (safe-by-design — fail-safe defaults overlap), D7.1 (monitoring of validation-pipeline
-  health), D7.8 (probabilistic-outcome oversight ≈ D7::idx8 — both are about handling uncertainty), I4
-  (novel-capability gating as a specific up-tier trigger).
+review_notes: 'Updated for v1.3 catalog revision: SFR-a now requires a system-maintained decision ledger
+  linking decisions to inputs, tool calls, and executed outcomes, with the model''s stated rationale demoted
+  to one auditable field rather than evidence of decision basis; SFR-b anchors "high-impact" to the organization''s
+  documented decision-impact classification. The persistence pattern was reframed from "reasoning-chain
+  retention" to a scaffold-maintained ledger accordingly. SFR-b in the input conflates two asks ("human
+  validation for high-risk decisions" AND "fail-safe default states for scenarios lacking human validation");
+  treated them as complementary halves of the same pattern. The anomaly-triggered up-tier is not explicit
+  in any SFR but is load-bearing: static classifiers miss the novel. Cross-suite: D7.2 (caution-by-default under SFR-d: fail-safe defaults overlap), D7.1 (monitoring of validation-pipeline health), D7_1 (D7::idx8, probabilistic-outcome oversight: both are about handling uncertainty), I4 (novel-capability gating as a specific
+  up-tier trigger).
 
   '
 version_compat:
@@ -182,3 +179,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
+cross_references:
+- D6::idx11::pre-action-reversibility-and-blast-radiu
+- D3::idx9::tool-use-authorization-and-egress-contro
+- D7::idx0::achieving-and-sustaining-a-safe-system-p

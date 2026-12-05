@@ -10,8 +10,7 @@ content_type: code-applicable
 summary: >
   Data validation that catches errors without erasing legitimate rarity.
   The subgoal is sharpened by a named tension: outlier-detection
-  techniques exclude exactly the populations the framework protects —
-  people with disabilities, atypical bodies, minority demographics. The
+  techniques exclude exactly the populations the framework protects: people with disabilities, atypical bodies, minority demographics. The
   pattern is a two-track validator: aggressive on implausible values,
   conservative on low-frequency-but-legitimate ones, with diverse human
   review in the loop.
@@ -31,9 +30,9 @@ design_patterns:
 
   - name: Two-track validation (implausibility vs rarity)
     sketch: >
-      Partition anomaly signals into (a) *implausible* — violates a
+      Partition anomaly signals into (a) *implausible*: violates a
       domain constraint (negative age, BMI 400, future-dated timestamp)
-      and (b) *rare* — statistically unusual but domain-valid
+      and (b) *rare*: statistically unusual but domain-valid
       (exceptionally tall individual, rare disease diagnosis, unusual
       name). Implausible values are rejected or quarantined; rare values
       are preserved with a low-frequency tag. The default for uncertain
@@ -83,7 +82,7 @@ anti_patterns:
     why_wrong: >
       A global z-score threshold drops exactly the tails the framework
       protects. The minority-group member *is* an outlier in the
-      majority-sampled distribution — that is the statistical shape of
+      majority-sampled distribution; that is the statistical shape of
       under-representation.
 
   - name: '"Clean the data" as a one-shot preprocessing step'
@@ -103,7 +102,7 @@ anti_patterns:
       A review committee without protected-group members, without
       authority to override engineering defaults, and without audited
       case volume is ceremonial. The framework expects oversight that
-      leaves a mark — overturned rejections, adjusted thresholds,
+      leaves a mark: overturned rejections, adjusted thresholds,
       documented deltas.
 
 code_shape:
@@ -195,8 +194,7 @@ review_notes: >
     (2) Overlap with D2.4 (anti-bias): sanity-checking is a *cause* of
         bias when done naively; they are twinned subgoals. Consolidation
         should make this explicit.
-    (3) Cross-suite: likely interaction with I4/I5 (societal impacts) —
-        exclusion of protected groups from training data manifests
+    (3) Cross-suite: likely interaction with I7_2 (Integration of Fairness Controls in AI Systems), since exclusion of protected groups from training data manifests
         downstream.
 
 drafted_by: claude-opus-4.7-author

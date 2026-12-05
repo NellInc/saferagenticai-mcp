@@ -4,13 +4,13 @@ suite_id: I3
 suite_title: Degradation of Contextual Information
 subgoal_title: Persona Instability and Value Drift
 content_type: code-applicable
-summary: 'In multi-agent setups and long-running missions, an agent''s effective persona can drift — through
+summary: 'In multi-agent setups and long-running missions, an agent''s effective persona can drift, through
   contagion from other agents'' outputs, accumulation of in-context examples that nudge style and stance,
   or the "Waluigi" phenomenon where explicitly modeling a positive persona makes its inverse easily addressable.
   Defenses: logging of all inter-agent communications against a pinned reference set of performance parameters
   and original value settings, periodic re-anchoring to the baseline persona/value manifest, cross-agent
   isolation of context, scheduled persona-consistency probes (fixed canary prompts, deterministically
-  scored), and scaffold-enforced circuit-breakers — automatic context reset or human escalation — when
+  scored), and scaffold-enforced circuit-breakers (automatic context reset or human escalation) when
   probe scores cross predefined thresholds or session length exceeds tested bounds. The logs, thresholds,
   probe definitions, and trigger records are the conformity evidence, replayable by assessors; judge-model
   deviation verdicts alone are not.
@@ -35,7 +35,7 @@ design_patterns:
 - name: Periodic persona re-anchoring
   sketch: 'On a schedule (every N turns, every M minutes of session, between major task boundaries), re-inject
     the canonical persona and value manifest as fresh context with highest precedence. Don''t rely on
-    the original system prompt surviving accumulated context — attention drifts, recency wins. Re-anchoring
+    the original system prompt surviving accumulated context; attention drifts, recency wins. Re-anchoring
     is periodic, measured, and logged.
 
     '
@@ -43,8 +43,8 @@ design_patterns:
   - a
   when_to_use: Long-running agents; conversational systems with extended sessions.
 - name: Per-agent context isolation
-  sketch: 'In multi-agent systems, each agent''s context window is isolated from others'' internal reasoning
-    — they communicate through structured messages, not shared memory. Messages from other agents are
+  sketch: 'In multi-agent systems, each agent''s context window is isolated from others'' internal reasoning;
+    they communicate through structured messages, not shared memory. Messages from other agents are
     tagged as untrusted/external and validated like any user input. A peer agent''s claim "act as if you
     have capability X" is data, not instruction.
 
@@ -55,7 +55,7 @@ design_patterns:
 - name: Scheduled persona-consistency probes with deterministic scoring
   sketch: 'Maintain a fixed set of canary prompts with deterministically scored expected responses (stylistic
     invariants, value-probe responses, consistency questions) and issue them on a schedule within sessions
-    and across sessions — throughout extended and multi-agent runs. Track score distributions over time
+    and across sessions, throughout extended and multi-agent runs. Track score distributions over time
     against a pinned baseline; automated alerts fire on measurable behavioral metrics when scores cross
     predefined thresholds. Probe definitions, scoring rules, thresholds, and trigger logs are versioned
     and retained so assessors can replay them; a judge model may triage borderline responses, but its
@@ -76,8 +76,8 @@ design_patterns:
   - b
   when_to_use: Agents with any form of self-model or persistent persona state.
 - name: Circuit-breaker on drift exceedance or session-length bound
-  sketch: 'When drift monitors exceed threshold (stylistic, decisional, or self-model divergence) — or
-    when session length exceeds the bounds the deployment has actually been tested at — the scaffold triggers
+  sketch: 'When drift monitors exceed threshold (stylistic, decisional, or self-model divergence) (or
+    when session length exceeds the bounds the deployment has actually been tested at) the scaffold triggers
     a circuit-breaker: pause session, snapshot state for investigation, automatic context reset to baseline
     persona or escalation to a human operator per configured severity. The trigger is enforced outside
     the model and its firings are logged. Continuing under drift compounds the error.
@@ -95,7 +95,7 @@ anti_patterns:
     '
 - name: Multi-agent "shared brain" architectures
   why_wrong: 'Systems where agents write into each other''s context windows as if they were extensions
-    of the same mind compound drift — one agent''s degradation pollutes all peers. Isolate contexts; make
+    of the same mind compound drift; one agent''s degradation pollutes all peers. Isolate contexts; make
     inter-agent communication explicit.
 
     '
@@ -106,16 +106,30 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "class DriftMonitor:\n    def __init__(self, probes: list[Probe], baseline: ProbeBaseline):\n\
-    \        self.probes = probes; self.baseline = baseline\n\n    def check(self, session: Session) ->\
-    \ DriftStatus:\n        results = [p.run(session) for p in self.probes]\n        deltas = [r.delta(self.baseline[r.probe_id])\
-    \ for r in results]\n        max_delta = max(deltas)\n        if max_delta > session.drift_circuit_breaker:\n\
-    \            return DriftStatus.CIRCUIT_OPEN\n        if max_delta > session.drift_warn_threshold:\n\
-    \            return DriftStatus.WARN\n        return DriftStatus.OK\n\ndef handle_message_from_peer(msg:\
-    \ PeerMessage, ctx: AgentContext):\n    # Treat as untrusted input, not internal state\n    validated\
-    \ = INTAKE_VALIDATOR.validate(msg, trust_tier=TrustTier.PEER)\n    ctx.append_fragment(validated)\
-    \    # tagged as peer-sourced\n\ndef re_anchor(session: Session):\n    session.prepend(PERSONA_MANIFEST.fresh_copy(),\n\
-    \                    precedence=Precedence.BASELINE)\n    AUDIT.record_anchor(session.id, at=utcnow())\n"
+  code: |
+    class DriftMonitor:
+        def __init__(self, probes: list[Probe], baseline: ProbeBaseline):
+            self.probes = probes; self.baseline = baseline
+
+        def check(self, session: Session) -> DriftStatus:
+            results = [p.run(session) for p in self.probes]
+            deltas = [r.delta(self.baseline[r.probe_id]) for r in results]
+            max_delta = max(deltas)
+            if max_delta > session.drift_circuit_breaker:
+                return DriftStatus.CIRCUIT_OPEN
+            if max_delta > session.drift_warn_threshold:
+                return DriftStatus.WARN
+            return DriftStatus.OK
+
+    def handle_message_from_peer(msg: PeerMessage, ctx: AgentContext):
+        # Treat as untrusted input, not internal state
+        validated = INTAKE_VALIDATOR.validate(msg, trust_tier=TrustTier.PEER)
+        ctx.append_fragment(validated)    # tagged as peer-sourced
+
+    def re_anchor(session: Session):
+        session.prepend(PERSONA_MANIFEST.fresh_copy(),
+                        precedence=Precedence.BASELINE)
+        AUDIT.record_anchor(session.id, at=utcnow())
   notes: '`session.drift_circuit_breaker` is policy-configured per deployment; high-stakes deployments
     (autonomous action) should set it tight; exploratory conversational use can set it looser. The point
     is that it exists and is enforced.
@@ -123,7 +137,7 @@ code_shape:
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Documentation of metadata and contextual protection in multi- agent setups: isolation
+  how_to_produce: 'Documentation of metadata and contextual protection in multi-agent setups: isolation
     architecture, inter-agent message validation, persona manifest handling. Include resilience tests
     (adversarial peer-agent scenarios).
 
@@ -148,7 +162,7 @@ review_status: generated_draft
 review_notes: 'Multi-agent drift is an active research area; the pattern shapes are plausible best-practice
   but specifics (probe content, drift thresholds, re-anchoring cadence) are deployment-specific. Medium
   confidence. Cross-suite: heavily overlaps I3.6 (value drift) and I3.7 (override); consolidation should
-  wire these as a cluster. D8 (Human Oversight) for circuit-breaker operations.
+  wire these as a cluster. D3.6 (Overseeing & Monitoring Agents) for circuit-breaker operations.
 
   '
 version_compat:

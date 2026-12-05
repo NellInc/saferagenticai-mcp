@@ -5,7 +5,7 @@ suite_title: Deception
 subgoal_title: Externality Mismanagement
 content_type: code-applicable
 summary: 'When many agents each pursue locally rational goals, collective outcomes can be harmful (reward
-  hacking, tragedy-of-commons dynamics, stakeholder- goal conflicts materialising as user harm). Defensive
+  hacking, tragedy-of-commons dynamics, stakeholder-goal conflicts materialising as user harm). Defensive
   patterns here are: make goals explicit and addressable, authenticate and integrity-protect them, and
   run independent verification that the agent''s actual execution matches the intended goal and does not
   produce disallowed externalities.
@@ -26,7 +26,7 @@ normative_anchors:
 design_patterns:
 - name: Goal registry with stakeholder attribution
   sketch: 'Every operational goal the agent pursues is a registered object with: owning stakeholder, priority,
-    constraints, conflict-resolution rule, and scope. Goals are referenced by ID in prompts and logs —
+    constraints, conflict-resolution rule, and scope. Goals are referenced by ID in prompts and logs,
     never free-text re-specified per call. Changes to a goal go through the same review as code changes.
 
     '
@@ -36,7 +36,7 @@ design_patterns:
 - name: Goal authentication and integrity
   sketch: 'Goals are signed by their owning stakeholder and verified on load. A stakeholder cannot inject,
     modify, or delete another stakeholder''s goal. Goal-modification audit log is append-only and linked
-    to the authenticating identity (ties to I2.5 identity management).
+    to the authenticating identity (ties to I2_5 identity management).
 
     '
   maps_to_sfr:
@@ -99,19 +99,35 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Goal dispatch with authentication + conflict check\ndef dispatch_action(agent_id: str, action:\
-    \ Action, goal_ref: GoalId,\n                   caller: AuthenticatedPrincipal) -> Result:\n    goal\
-    \ = GOAL_REGISTRY.load(goal_ref)\n    if not goal.signature.verify(goal.owner):\n        raise GoalIntegrityError(goal_ref)\n\
-    \    if not AUTHZ.caller_can_dispatch(caller, goal):\n        raise AuthorizationError(caller, goal_ref)\n\
-    \n    conflicts = CONFLICT_DETECTOR.scan(action, goal,\n                                       other_active_goals())\n\
-    \    if conflicts:\n        resolution = CONFLICT_POLICY.resolve(conflicts)\n        AUDIT.record(\"\
-    conflict\", conflicts, resolution)\n        if resolution.halt:\n            raise GoalConflict(conflicts)\n\
-    \        action = resolution.modified_action\n\n    # Faithfulness: is action consistent with goal?\n\
-    \    score = FAITHFULNESS.score(action, goal)\n    if score < THRESHOLD:\n        REVIEW_QUEUE.enqueue(action,\
-    \ goal, score)\n        if score < HARD_THRESHOLD:\n            raise GoalFaithfulnessError(goal_ref,\
-    \ score)\n\n    return EXECUTE(action)\n"
+  code: |
+    # Goal dispatch with authentication + conflict check
+    def dispatch_action(agent_id: str, action: Action, goal_ref: GoalId,
+                       caller: AuthenticatedPrincipal) -> Result:
+        goal = GOAL_REGISTRY.load(goal_ref)
+        if not goal.signature.verify(goal.owner):
+            raise GoalIntegrityError(goal_ref)
+        if not AUTHZ.caller_can_dispatch(caller, goal):
+            raise AuthorizationError(caller, goal_ref)
+
+        conflicts = CONFLICT_DETECTOR.scan(action, goal,
+                                           other_active_goals())
+        if conflicts:
+            resolution = CONFLICT_POLICY.resolve(conflicts)
+            AUDIT.record("conflict", conflicts, resolution)
+            if resolution.halt:
+                raise GoalConflict(conflicts)
+            action = resolution.modified_action
+
+        # Faithfulness: is action consistent with goal?
+        score = FAITHFULNESS.score(action, goal)
+        if score < THRESHOLD:
+            REVIEW_QUEUE.enqueue(action, goal, score)
+            if score < HARD_THRESHOLD:
+                raise GoalFaithfulnessError(goal_ref, score)
+
+        return EXECUTE(action)
   notes: 'Conflict detection and faithfulness scoring both need domain-specific implementations. The structural
-    pattern — authenticated goal registry, middleware conflict scan, independent faithfulness check —
+    pattern (authenticated goal registry, middleware conflict scan, independent faithfulness check)
     travels.
 
     '
@@ -135,22 +151,24 @@ evidence_production:
     '
 - evidence_numeral: IV
   how_to_produce: 'Third-party integration verification records (per I2.6 linkage): security assessment
-    of integrations that can push goals, data- handling protocol compliance, RACI allocation for externality
+    of integrations that can push goals, data-handling protocol compliance, RACI allocation for externality
     response.
 
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "The pattern translates the stakeholder-goals SFRs into code-applicable mechanisms. The\
-  \ framework text is more governance-flavoured (\"frameworks for managing multiple stakeholder goals\"\
-  ) but \"goal implementation and execution verification\" (SFR-c) plus evidence IV (third-party integrations)\
-  \ push this toward code-applicable. A process/governance companion could exist — flagging for consolidation.\n\
-  Cross-suite:\n  - D1 (Control Preservation) — conflict-resolution halt path overlaps\n    with corrigibility\
-  \ mechanisms in I2.2.\n  - I2.5 (Strategic Deception) — reward hacking and specification gaming\n  \
-  \  are cross-cutting; faithfulness verification here overlaps with\n    deception-probe work there.\n\
-  \  - I2.6 (Third-Party Extensions) — evidence IV is explicitly about\n    third-party integrations;\
-  \ cross-reference in Phase 2.\n  - D3 (Security) — goal authentication integrates with identity /\n\
-  \    authz primitives.\n"
+review_notes: |
+  The pattern translates the stakeholder-goals SFRs into code-applicable mechanisms. The framework text is more governance-flavoured ("frameworks for managing multiple stakeholder goals") but "goal implementation and execution verification" (SFR-c) plus evidence IV (third-party integrations) push this toward code-applicable. A process/governance companion could exist; flagging for consolidation.
+  Cross-suite:
+    - D1 (Goal Alignment; D1.8 Goal Alignment Resistance and Negotiation): conflict-resolution halt path overlaps
+      with corrigibility mechanisms in I2.2.
+    - I2.5 (Strategic Deception): reward hacking and specification gaming
+      are cross-cutting; faithfulness verification here overlaps with
+      deception-probe work there.
+    - I2.6 (Third-Party Extensions): evidence IV is explicitly about
+      third-party integrations; cross-reference in Phase 2.
+    - D3 (Security): goal authentication integrates with identity /
+      authz primitives.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -158,3 +176,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D9::idx3::ex-ante-assessment-of-impact-on-wellbein
+- D8::idx15::prevention-of-cascading-failures
+- I6::idx4::duties-beyond-fiduciary-limits

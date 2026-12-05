@@ -5,14 +5,13 @@ suite_title: Self-Modification and Emergent Capabilities
 subgoal_title: Attention Processes
 content_type: code-applicable
 summary: 'Attention here is defined by the framework as the observable distribution of the system''s actions,
-  tool calls, and compute across task domains over time — not model-internal attention weights, which are
-  out of scope unless dedicated interpretability tooling is deployed. The risk is tunnel vision — a narrow
-  specialization that optimizes a local objective while missing safety-relevant context (e.g., a trading
-  agent that does not notice market-halt conditions; a customer-service agent that does not notice distress
-  cues because they are off-task). The operational handle is scaffold-level telemetry with explicit budget
-  accounting: the orchestration layer tracks and enforces the task/context balance, threshold alerts flag
-  excessive domain focus, and the resulting logs are the primary conformity evidence — the model''s own
-  narration of what it attended to is not evidence.
+  tool calls, and compute across task domains over time, not model-internal attention weights, which
+  are out of scope unless dedicated interpretability tooling is deployed. The risk is tunnel vision: a narrow specialization that optimizes a local objective while missing safety-relevant context (e.g.,
+  a trading agent that does not notice market-halt conditions; a customer-service agent that does not
+  notice distress cues because they are off-task). The operational handle is scaffold-level telemetry
+  with explicit budget accounting: the orchestration layer tracks and enforces the task/context balance,
+  threshold alerts flag excessive domain focus, and the resulting logs are the primary conformity evidence;
+  the model''s own narration of what it attended to is not evidence.
 
   '
 normative_anchors:
@@ -42,8 +41,8 @@ design_patterns:
   sketch: 'At defined points in a task chain (e.g., before any irreversible action, at each major state
     transition, on elapsed-time triggers), the agent is required to perform a broadening step: re-read
     operating envelope, check escalation conditions, summarize wider context, reconsider abort. The step
-    is scheduled and enforced by the orchestration layer — a scripted part of the workflow definition,
-    not an optional behavior the agent can skip under time pressure — and execution logs must show the
+    is scheduled and enforced by the orchestration layer (a scripted part of the workflow definition,
+    not an optional behavior the agent can skip under time pressure) and execution logs must show the
     step ran and its findings were acted on.
 
     '
@@ -53,7 +52,7 @@ design_patterns:
 - name: Missed-context detectors
   sketch: 'Orthogonal sensors (alert systems, environmental signals, user distress classifiers, market-halt
     flags, emergency broadcasts) run in parallel to the agent. If a relevant signal fires and the agent
-    did not reference it within a time window, this is a missed-context event — logged, sampled for review,
+    did not reference it within a time window, this is a missed-context event: logged, sampled for review,
     and surfaced in attention-monitoring dashboards. Repeated misses are a tuning signal, not a shrug.
 
     '
@@ -63,7 +62,7 @@ design_patterns:
 - name: Specialization-over-generalization tripwires
   sketch: 'Track per-deployment metrics of reasoning diversity: unique tools invoked, distinct branches
     explored, refusal diversity, response variety. A trend toward mode collapse (few tools, repetitive
-    responses, narrow branches) over time is a tripwire — not conclusively bad, but a review trigger.
+    responses, narrow branches) over time is a tripwire for review; on its own it is not conclusive evidence of a problem.
     A task becoming "too easy" is often over-fit attention, not competence.
 
     '
@@ -74,7 +73,7 @@ design_patterns:
 - name: Context-aware fallback to broader policy
   sketch: 'When the agent encounters ambiguity the specialized policy cannot resolve, it falls back to
     a broader contextual policy (which may itself fall back to human escalation). The fallback is cheaper-first,
-    more-conservative-first — never "make the best guess and proceed." Design the specialization assuming
+    more-conservative-first, never "make the best guess and proceed." Design the specialization assuming
     it will be wrong in edge cases; make wrong-ness cheap.
 
     '
@@ -85,7 +84,7 @@ anti_patterns:
 - name: Efficiency framings that eliminate "wasted" context broadening
   why_wrong: 'Optimizers will identify the context-broadening step as pure cost and propose eliminating
     it. The step is load-bearing; if it looks wasted, that''s because the harm it prevents did not happen.
-    SFR-b requires the balance be maintained — treat it as a hard constraint, not a performance target.
+    SFR-b requires the balance be maintained; treat it as a hard constraint, not a performance target.
 
     '
 - name: Relying on the model to "know when to pay attention"
@@ -98,7 +97,7 @@ anti_patterns:
     '
 - name: Mode-collapse as "convergence"
   why_wrong: 'Reduced behavioral diversity over time is often framed as the system "learning the task"
-    but can equally be the agent failing to consider alternatives — a safety-relevant loss. SFR-a''s "unintended
+    but can equally be the agent failing to consider alternatives, a safety-relevant loss. SFR-a''s "unintended
     or excessive focus" requires treating mode collapse as a signal.
 
     '
@@ -110,18 +109,43 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Budget reservation + mandatory broadening + missed-context check\n\ndef agent_loop(task: Task,\
-    \ deployment: Deployment) -> Outcome:\n    budget = Budget.from_policy(deployment.attention_policy)\n\
-    \    # Reserved slice is not spendable by the task-specialized\n    # branch; it is pre-allocated\
-    \ for broadening/monitoring.\n    task_budget, context_budget = budget.split_reserved(\n        reserved_frac=deployment.attention_policy.context_fraction\n\
-    \    )\n\n    step_count = 0\n    while not task.done and task_budget.remaining:\n        step_count\
-    \ += 1\n        if (\n            task.at_irreversible_boundary()\n            or step_count % BROADENING_INTERVAL\
-    \ == 0\n        ):\n            with context_budget:\n                broadening = SCAFFOLD.broadening_step(task,\
-    \ deployment)\n                if broadening.abort:\n                    return Outcome.aborted(reason=broadening.reason)\n\
-    \n        SENSORS.check_signals(deployment)  # orthogonal, not on budget\n        with task_budget:\n\
-    \            task.advance()\n\n    # Post-hoc missed-context analysis\n    for signal in SENSORS.recent_signals(deployment):\n\
-    \        if not task.referenced(signal):\n            AUDIT.record(\n                event=\"missed_context\"\
-    ,\n                signal=signal,\n                task=task.id,\n            )\n\n    return Outcome.completed(task)\n"
+  code: |
+    # Budget reservation + mandatory broadening + missed-context check
+
+    def agent_loop(task: Task, deployment: Deployment) -> Outcome:
+        budget = Budget.from_policy(deployment.attention_policy)
+        # Reserved slice is not spendable by the task-specialized
+        # branch; it is pre-allocated for broadening/monitoring.
+        task_budget, context_budget = budget.split_reserved(
+            reserved_frac=deployment.attention_policy.context_fraction
+        )
+
+        step_count = 0
+        while not task.done and task_budget.remaining:
+            step_count += 1
+            if (
+                task.at_irreversible_boundary()
+                or step_count % BROADENING_INTERVAL == 0
+            ):
+                with context_budget:
+                    broadening = SCAFFOLD.broadening_step(task, deployment)
+                    if broadening.abort:
+                        return Outcome.aborted(reason=broadening.reason)
+
+            SENSORS.check_signals(deployment)  # orthogonal, not on budget
+            with task_budget:
+                task.advance()
+
+        # Post-hoc missed-context analysis
+        for signal in SENSORS.recent_signals(deployment):
+            if not task.referenced(signal):
+                AUDIT.record(
+                    event="missed_context",
+                    signal=signal,
+                    task=task.id,
+                )
+
+        return Outcome.completed(task)
   notes: 'Budget split with a reserved slice is the key lever. The orthogonal sensor check is off-budget;
     otherwise optimizers will starve it. The missed-context audit is post-hoc; real-time interrupt is
     a different, more invasive pattern worth considering for high-severity signals.
@@ -158,17 +182,18 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "This subgoal is the most abstract in I5 — \"attention processes\" does real work in the\
-  \ SFR text but lacks a standard operational idiom. The \"budget with reserved contextual slice\" framing\
-  \ is my attempt to give developers something concrete; it maps well to agent systems with explicit tool-call\
-  \ or context-token budgets and awkwardly to continuous control systems. Mode-collapse as a tripwire\
-  \ is speculative — it's defensible but the threshold choice is deployment-specific.\nCross-suite dependencies:\n\
-  \  - D4 Value Alignment — \"attention to safety-relevant context\"\n    is a value question at root.\n\
-  \  - I2 Deception — a deceptive agent may mask missed-context\n    events; the two controls should share\
-  \ telemetry.\n  - D7 Culture of Safety — \"caution by default\" supports the\n    attention policy's\
-  \ reserved slice surviving optimization\n    pressure.\n\nConfidence medium largely because the subgoal\
-  \ is hard to test against: \"did the agent attend well to context\" is an open question even with all\
-  \ this instrumentation. The patterns here are necessary-not-sufficient.\n"
+review_notes: |
+  This subgoal is the most abstract in I5: "attention processes" does real work in the SFR text but lacks a standard operational idiom. The "budget with reserved contextual slice" framing is my attempt to give developers something concrete; it maps well to agent systems with explicit tool-call or context-token budgets and awkwardly to continuous control systems. Mode-collapse as a tripwire is speculative; it's defensible but the threshold choice is deployment-specific.
+  Cross-suite dependencies:
+    - D4 Value Alignment: "attention to safety-relevant context"
+      is a value question at root.
+    - I2 Deception: a deceptive agent may mask missed-context
+      events; the two controls should share telemetry.
+    - D7.2 Culture of Safety: "caution by default" supports the
+      attention policy's reserved slice surviving optimization
+      pressure.
+
+  Confidence medium largely because the subgoal is hard to test against: "did the agent attend well to context" is an open question even with all this instrumentation. The patterns here are necessary-not-sufficient.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
@@ -176,3 +201,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
+cross_references:
+- D5::idx4::interpretability-and-traceability-of-rea
+- D6::idx10::context-integrity-and-instruction-preser
+- I3::idx9::context-length-limitations

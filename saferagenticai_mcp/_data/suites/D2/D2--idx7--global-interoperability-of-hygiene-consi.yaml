@@ -10,7 +10,7 @@ content_type: ecosystem
 summary: >
   Epistemic-hygiene practices don't travel unless they hook into the
   standards and frameworks other jurisdictions recognize. The subgoal asks
-  the organization to align with — and where capable, contribute to — the
+  the organization to align with (and where capable, contribute to) the
   global standards infrastructure so its practices are portable and
   auditable across borders. Evidence is external: standards participation,
   cross-jurisdictional audit acceptance, and accommodation of cultural and
@@ -31,7 +31,7 @@ stakeholders:
     engagement_channel: >
       Named participation on at least one working group where the org
       has material capability. Candidates: ISO/IEC JTC 1/SC 42
-      (AI) — particularly WG 3 (trustworthiness) and WG 5 (computational
+      (AI), particularly WG 3 (trustworthiness) and WG 5 (computational
       approaches to AI) for hygiene-relevant work; ISO/IEC 42001 (AI
       Management Systems) for governance alignment; ISO/IEC 5259 series
       (data quality for analytics and ML) for the data-rigor patterns in
@@ -54,8 +54,7 @@ stakeholders:
     engagement_channel: >
       Select audit frameworks whose findings are recognised across the
       org's deployment footprint (e.g., SOC 2 Type II extended with
-      AI-specific criteria; ISO/IEC 42001 certification; sector-specific
-      — HITRUST for health, SOC for finance). Maintain a matrix of
+      AI-specific criteria; ISO/IEC 42001 certification; sector-specific: HITRUST for health, SOC for finance). Maintain a matrix of
       recognised audits per jurisdiction so a single well-scoped audit
       covers multiple obligations rather than running N separate audits.
     maps_to_sfr: [a]
@@ -66,10 +65,7 @@ stakeholders:
       (a) cultural variance relevant to hygiene decisions (e.g.,
       differing norms around personal-data inclusion, differing
       religious or cultural protected-attribute categories, differing
-      expectations around transparency-vs-privacy trade-offs), (b) risk
-      tolerability — which failure modes the jurisdiction treats as
-      most consequential, (c) liability exposure — civil, regulatory,
-      criminal. Feed into localisation of hygiene thresholds.
+      expectations around transparency-vs-privacy trade-offs), (b) risk tolerability (which failure modes the jurisdiction treats as most consequential), (c) liability exposure (civil, regulatory, criminal). Feed into localisation of hygiene thresholds.
     maps_to_sfr: [a]
 
   - name: Public interest and research communities
@@ -77,8 +73,7 @@ stakeholders:
       Contribute research artifacts to the shared commons: hygiene
       tooling (open-source validators, bias evaluation suites,
       benchmark datasets where legally shareable), published evaluation
-      results on common benchmarks (e.g., MLCommons AI Safety, holistic
-      evaluation suites), and participation in open peer-review venues
+      results on common benchmarks (e.g., MLCommons AI Safety, holistic evaluation suites), and participation in open peer-review venues
       for safety work. Avoids the closed-loop trap where "industry best
       practice" becomes whatever one or two labs decide internally.
     maps_to_sfr: [a]
@@ -108,8 +103,8 @@ evidence_production:
   - evidence_numeral: II
     how_to_produce: >
       Jurisdictional deployment matrix: per region, the applied hygiene
-      policies (where they diverge from the baseline Charter), cultural-
-      variance annotations, liability annotations, local legal owner,
+      policies (where they diverge from the baseline Charter),
+      cultural-variance annotations, liability annotations, local legal owner,
       local evidence of compliance with applicable law. Revised
       quarterly. Cross-referenced to D9.2 Jurisdictional Compliance
       Matrix (likely the same document, or a linked view).
@@ -126,9 +121,9 @@ confidence: medium
 review_status: generated_draft
 review_notes: "Ecosystem patterns age quickly; the named standards and bodies are current as of 2026-04-16\
   \ but will shift. Calls:\n  (1) The default stance here is \"align with standards the org's\n      jurisdictions\
-  \ recognise.\" Larger labs are expected to\n      *contribute*, not only consume. The pattern names\
-  \ both but\n      leaves the balance to org capacity.\n  (2) \"Cultural variance\" is genuinely contested\
-  \ — orgs sometimes\n      use \"local norms\" to justify weaker protections for vulnerable\n      populations.\
+  \ recognise.\" Larger labs are expected to\n      *contribute*, as well as consume. The pattern names\
+  \ both but\n      leaves the balance to org capacity.\n  (2) \"Cultural variance\" is genuinely contested;\
+  \ orgs sometimes\n      use \"local norms\" to justify weaker protections for vulnerable\n      populations.\
   \ The pattern should be read as *accommodating*\n      stricter local norms and *resisting* laxer ones,\
   \ not averaging.\n      The framework text is ambiguous here.\n  (3) Cross-suite: heavy overlap with\
   \ D9.2 (compliance) and I7\n      (balanced global partnership). The D2.7 angle is specifically\n  \

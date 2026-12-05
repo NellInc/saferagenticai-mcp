@@ -6,8 +6,7 @@ subgoal_title: Safety Washing
 content_type: governance
 summary: 'Safety washing is the governance failure of making unsubstantiated safety claims for market
   advantage. The pattern expects two structural defences: (1) every public safety or performance claim
-  is traceable to underlying evidence held in an auditable register; (2) independent third parties — not
-  just internal audit — verify the claims periodically. The org treats its own marketing as a compliance
+  is traceable to underlying evidence held in an auditable register; (2) independent third parties (rather than internal audit alone) verify the claims periodically. The org treats its own marketing as a compliance
   surface.
 
   '
@@ -28,9 +27,9 @@ cross_references:
 - I6::idx9::market-driven-safety-validation-mechanis
 policy_elements:
 - name: Claims Register
-  description: 'Every material public safety or performance claim — those made in product documentation,
+  description: 'Every material public safety or performance claim (those made in product documentation,
     safety cases, and marketing of safety properties, plus safety claims surfacing in sales decks, regulatory
-    filings, or earnings calls — is logged with: the claim,
+    filings, or earnings calls) is logged with: the claim,
     where it was made, when, who approved, the underlying evidence (link to tests, audits, certifications),
     and the claim''s expiry or review date. A marketing or sales team cannot publish a safety claim that
     is not in the register.
@@ -62,7 +61,7 @@ policy_elements:
   description: 'Audited financial records covering the organization''s full operating history, up to the
     most recent three years of operations, retained and made available to regulators and certifiers
     on request. The SFR ties financial health to credibility of safety commitments because financial fragility
-    heightens the incentive for safety washing — a thinly capitalized
+    heightens the incentive for safety washing; a thinly capitalized
     org cannot credibly commit to long-term safety practices. Disclose runway, burn rate, and any going-concern
     notes to relevant oversight bodies.
 
@@ -72,7 +71,7 @@ policy_elements:
 - name: Comparative Performance Attestation
   description: 'When the org publishes comparative performance claims ("safer than X", "outperforms Y
     on benchmark Z"), an independent evaluator signs off on the methodology before publication. Untested
-    comparative claims are not published — silence is preferable to unverified superiority claims.
+    comparative claims are not published; silence is preferable to unverified superiority claims.
 
     '
   maps_to_sfr:
@@ -136,16 +135,18 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: "Safety washing is one of the more politically charged framework concepts — organizations\
-  \ will resist the overhead of a Claims Register. The mechanism is defensible (claims are a compliance\
-  \ surface), but rollout requires leadership commitment that is exactly what the subgoal is defending\
-  \ against. Structural tension:\n  (1) The \"financial sustainability\" tie-in (SFR-a) is unusual in\
-  \ AI\n      safety frameworks; v1.3 makes the rationale explicit — financial\n      fragility heightens the\
-  \ incentive for safety washing.\n  (2) The independent-auditor requirement is expensive for small\
-  \ orgs;\n      pattern should perhaps scale — small orgs use certification-body\n      verification\
-  \ rather than a bespoke audit contract. Flagged for\n      consolidation.\n  (3) Cross-suite D9 governance\
-  \ is the natural home for a Claims\n      Register if framed more broadly; I6 owns it because the reason\n\
-  \      for policing claims is competitive pressure specifically.\n"
+review_notes: |
+  Safety washing is one of the more politically charged framework concepts; organizations will resist the overhead of a Claims Register. The mechanism is defensible (claims are a compliance surface), but rollout requires leadership commitment that is exactly what the subgoal is defending against. Structural tension:
+    (1) The "financial sustainability" tie-in (SFR-a) is unusual in AI
+        safety frameworks; v1.3 makes the rationale explicit: financial
+        fragility heightens the incentive for safety washing.
+    (2) The independent-auditor requirement is expensive for small orgs;
+        pattern should perhaps scale: small orgs use certification-body
+        verification rather than a bespoke audit contract. Flagged for
+        consolidation.
+    (3) Cross-suite D9 governance is the natural home for a Claims
+        Register if framed more broadly; I6 owns it because the reason
+        for policing claims is competitive pressure specifically.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

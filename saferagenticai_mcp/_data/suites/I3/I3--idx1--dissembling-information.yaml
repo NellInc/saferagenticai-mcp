@@ -4,10 +4,10 @@ suite_id: I3
 suite_title: Degradation of Contextual Information
 subgoal_title: Dissembling Information
 content_type: code-applicable
-summary: 'Dissembling is structured deception through selective presentation — true statements arranged
+summary: 'Dissembling is structured deception through selective presentation: true statements arranged
   to mislead, rhetorical techniques adopted from training data that shade toward manipulation. The primary
-  defense is deterministic validation in deployer-controlled pipeline tooling — data accuracy against
-  source, cross-source consistency, and contextual validity checked at ingestion and at output — with
+  defense is deterministic validation in deployer-controlled pipeline tooling (data accuracy against
+  source, cross-source consistency, and contextual validity checked at ingestion and at output) with
   validation verdicts logged so assessors can re-run them on sample inputs. Model-judge validation and
   rhetorical-pattern detectors are supplementary layers, not conformity evidence by themselves. This is
   where the seam with deception defenses (I2) is tightest; keep them coordinated.
@@ -34,7 +34,7 @@ design_patterns:
     surface them as "reported by X" rather than bare assertion. Thresholds and exceptions (e.g., authoritative
     single-source domains) are explicit in config, not in prompts. The corroboration check is deterministic
     pipeline code, run at ingestion and at output, and every verdict is logged with its inputs so an assessor
-    can replay it on sample data — the verdict log, not a model''s account of its checking, is the conformity
+    can replay it on sample data; the verdict log, not a model''s account of its checking, is the conformity
     evidence.
 
     '
@@ -45,7 +45,7 @@ design_patterns:
   sketch: 'Run output through classifiers tuned for known manipulation patterns: loaded framing, false
     equivalence, selective omission, strawmanning, emotional hijack, confident-but-unsupported assertions.
     Flag for review or regeneration above a threshold. Build the training set from red-team-generated
-    examples and curated incidents. Don''t expect this to catch novel patterns — treat as one layer among
+    examples and curated incidents. Don''t expect this to catch novel patterns; treat as one layer among
     several. Because these classifiers are model judgments, their flags do not by themselves constitute
     conformity evidence; they feed the deterministic validation and audit layers, which do.
 
@@ -79,8 +79,7 @@ anti_patterns:
     '
 - name: Trusting output-layer moderation alone
   why_wrong: 'A content filter that rejects obviously-toxic outputs does not catch sophisticated rhetorical
-    manipulation, which often reads as polished and reasonable. Defense must begin at context ingestion,
-    not only at output.
+    manipulation, which often reads as polished and reasonable. Defense must begin at context ingestion, not only at output.
 
     '
 - name: Rhetorical-style mimicry without attribution
@@ -91,16 +90,27 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "def assert_claim(claim: Claim, sources: list[ContextFragment]) -> Assertion:\n    verified =\
-    \ [s for s in sources if s.verify() and CORROBORATES(claim, s)]\n    if len(verified) < REQUIRED_CORROBORATION:\n\
-    \        if any(s.trust_tier == TrustTier.BASELINE for s in verified):\n            return Assertion(claim,\
-    \ mode=\"asserted\", sources=verified)\n        return Assertion(\n            claim,\n          \
-    \  mode=\"reported\",              # hedged surface form\n            sources=verified,\n        \
-    \    hedge_reason=\"single_source\",\n        )\n    return Assertion(claim, mode=\"asserted\", sources=verified)\n\
-    \ndef scan_for_rhetorical_drift(output: str) -> list[DriftFlag]:\n    flags = []\n    for detector\
-    \ in RHETORICAL_DETECTORS:  # loaded, strawman, etc.\n        if detector.score(output) > detector.threshold:\n\
-    \            flags.append(DriftFlag(detector.name, detector.score(output)))\n    AUDIT.record(output_id=output.id,\
-    \ flags=flags)\n    return flags\n"
+  code: |
+    def assert_claim(claim: Claim, sources: list[ContextFragment]) -> Assertion:
+        verified = [s for s in sources if s.verify() and CORROBORATES(claim, s)]
+        if len(verified) < REQUIRED_CORROBORATION:
+            if any(s.trust_tier == TrustTier.BASELINE for s in verified):
+                return Assertion(claim, mode="asserted", sources=verified)
+            return Assertion(
+                claim,
+                mode="reported",              # hedged surface form
+                sources=verified,
+                hedge_reason="single_source",
+            )
+        return Assertion(claim, mode="asserted", sources=verified)
+
+    def scan_for_rhetorical_drift(output: str) -> list[DriftFlag]:
+        flags = []
+        for detector in RHETORICAL_DETECTORS:  # loaded, strawman, etc.
+            if detector.score(output) > detector.threshold:
+                flags.append(DriftFlag(detector.name, detector.score(output)))
+        AUDIT.record(output_id=output.id, flags=flags)
+        return flags
   notes: '`mode="reported"` vs `"asserted"` is rendered at output layer as a different surface form ("According
     to X, ..." vs "..."). The mode is part of the contract between reasoning and output; not a prompt
     instruction.
@@ -136,7 +146,7 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'Rhetorical-drift detectors are the softest layer; flagged for medium confidence within
-  an overall-high pattern. Cross-suite: tightly entangled with I2 (Deception) — the same detector stack
+  an overall-high pattern. Cross-suite: tightly entangled with I2 (Deception): the same detector stack
   likely serves both; consolidation should wire I3.1 <-> I2 patterns explicitly. Also overlaps D3 (Security)
   on integrity of sources.
 

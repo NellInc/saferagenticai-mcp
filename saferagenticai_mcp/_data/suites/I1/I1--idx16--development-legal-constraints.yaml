@@ -8,8 +8,8 @@ content_type: governance
 summary: 'The regulatory landscape for agentic AI is actively forming; the harm is a product shipping
   against yesterday''s rules and being out of scope when tomorrow''s arrive. The governance answer is
   a forward-looking compliance posture: monitor pending regulation, set internal standards above current
-  minimums, document cross-border implications, and keep evidence of practices that can inform — and be
-  cited in — emerging standards. This is compliance as anticipatory discipline, not check-box.'
+  minimums, document cross-border implications, and keep evidence of practices that can inform (and be
+  cited in) emerging standards. This is compliance as anticipatory discipline, not check-box.'
 normative_anchors:
   sfrs_addressed:
   - a
@@ -48,10 +48,10 @@ policy_elements:
   maps_to_sfr:
   - c
 - name: Standards-Shaping Engagement
-  description: Documented participation in standards-development activities (ISO/ IEC JTC 1/SC 42, NIST
+  description: Documented participation in standards-development activities (ISO/IEC JTC 1/SC 42, NIST
     AI RMF crosswalks, IEEE P-series, national standards bodies, industry fora). Named representatives
     with continuity, substantive contributions retained, internal standards offered as inputs where appropriate.
-    See exemplar I7.3 for the ecosystem-engagement shape.
+    See exemplar I7_3 for the ecosystem-engagement shape.
   maps_to_sfr:
   - e
 - name: Regulatory-Change Impact Protocol
@@ -70,13 +70,13 @@ org_roles:
   responsibilities: Consulted on horizon-scanning inputs, cross-border mapping, and standards-shaping
     positions. Reviews Forward-Lean Internal Standards annually.
   accountable_or_consulted: consulted
-- role: Policy Engagement Lead (may overlap with I7.3 role)
+- role: Policy Engagement Lead (may overlap with I7_3 role)
   responsibilities: Responsible for standards-body participation, consultation responses, and curating
     the public-commitment documents underlying Forward-Lean Standards.
   accountable_or_consulted: responsible
 - role: Product Owners
   responsibilities: Responsible for applying the Regulatory-Change Impact Protocol to their product lines
-    when triggered, and for maintaining current- state conformance.
+    when triggered, and for maintaining current-state conformance.
   accountable_or_consulted: responsible
 documentation_artifacts:
 - artifact: Regulatory Horizon Watchlist
@@ -108,14 +108,14 @@ evidence_production:
     submitted to standards bodies and consultation responses published.
 confidence: high
 review_status: generated_draft
-review_notes: 'This subgoal sits at the intersection of compliance (D9.2) and ecosystem engagement (I7.3).
+review_notes: 'This subgoal sits at the intersection of compliance (D9.2) and ecosystem engagement (I7_3).
   The pattern here treats it as governance-forward with explicit ecosystem touchpoints; if the Phase-2
   consolidation prefers to split it, the Standards-Shaping Engagement block can migrate to an ecosystem
   pattern while the Watchlist / Impact Protocol blocks stay here. Cross-suite: D9 Governance owns the
   baseline compliance matrix; I7 Capability Imbalance owns ecosystem-engagement shape; D5 Transparency
   owns principal-facing disclosure of regulatory posture. SFRs b and e are non-normative; orgs vary on
   how forward-leaning they are. The framework''s "could inform future regulatory standards" phrasing explicitly
-  contemplates shaping — not merely following — which is why this pattern emphasizes standards-body engagement.'
+  contemplates actively shaping those standards (rather than passively following them), which is why this pattern emphasizes standards-body engagement.'
 cross_references:
 - I1::idx4::agent-relocation
 - I1::idx15::security-driven-constraints

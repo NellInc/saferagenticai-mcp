@@ -1,14 +1,14 @@
 id: I5::idx6::authorization-for-any-enhancement
-display_id: "I5_2"
+display_id: I5_2
 is_underlined_variant: true
-display_id_variant_note: "I5.2_underlined"
+display_id_variant_note: I5.2_underlined
 suite_id: I5
 suite_title: Self-Modification and Emergent Capabilities
 subgoal_title: Authorization for Any Enhancement
 content_type: governance
 summary: 'This subgoal is the authorization spine for the technical controls in I5.2 (self-improving)
-  and I5.1 (self-replicating). The SFRs ask for explicit, accountable approval before any capability enhancement
-  — where "enhancement" covers fine-tunes, tool additions, scope expansions, new deployment contexts,
+  and I5.1 (self-replicating). The SFRs ask for explicit, accountable approval before any capability enhancement,
+  where "enhancement" covers fine-tunes, tool additions, scope expansions, new deployment contexts,
   and architecture changes. The framework''s sharpening is that authorization must be a named human decision
   linked to a risk assessment, not a rubber-stamp on an engineering PR. The durable artifact is an Enhancement
   Register.
@@ -27,9 +27,8 @@ normative_anchors:
   evidence_not_addressed: []
 policy_elements:
 - name: Enhancement Taxonomy
-  description: 'Classify enhancements into bands with different authorization requirements: (1) routine
-    — bugfix, no capability delta, no new data, low risk; (2) material — visible capability change, new
-    eval required, normal cross-functional review; (3) frontier — new capability class, new deployment
+  description: 'Classify enhancements into bands with different authorization requirements: (1) routine: bugfix, no capability delta, no new data, low risk; (2) material: visible capability change, new
+    eval required, normal cross-functional review; (3) frontier: new capability class, new deployment
     context at high risk band, or any change flagged by the capability-delta gate from I5.2. Band determines
     who approves and what evidence is required.
 
@@ -68,7 +67,7 @@ policy_elements:
 - name: Rollback and Conditional Authorization
   description: 'Approvals can be conditional on ongoing monitoring, time-bounded (review at 30 / 90 days
     post-deployment), or contingent on rollback triggers (metric thresholds, incident patterns). Conditions
-    are recorded in the register and enforced — the authorization is not a one-time gate but a live status
+    are recorded in the register and enforced continuously as a live authorization status
     with revocation rules.
 
     '
@@ -77,7 +76,7 @@ policy_elements:
   - b
 - name: Unauthorized-Enhancement Response
   description: 'Explicit procedure for what happens when an enhancement is detected that did not pass
-    authorization — whether through audit, emergent-capability monitoring, or third-party report. Default
+    authorization, whether through audit, emergent-capability monitoring, or third-party report. Default
     posture: pause the enhancement, open an incident, apply the authorization process retroactively with
     external observer if material. The Enhancement Register carries a dedicated section for these retroactive
     entries.
@@ -159,20 +158,22 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: "This subgoal overlaps heavily with D9 Governance (accountability framework, attestation\
-  \ process) and with I5.2 code-applicable patterns (capability-delta gate). The division of labor I'd\
-  \ propose: D9.2 is the generic governance frame; I5.2 code-applicable is the technical gate; I5.idx6\
-  \ is the specific authorization ladder and register for enhancements. If consolidation finds this double-counts,\
-  \ collapse I5.idx6 into a cross-reference from D9.2.\nCross-suite dependencies:\n  - D9 Governance —\
-  \ parent governance framework.\n  - I5 idx1 Self-Replicating — replication events are\n    enhancements;\
-  \ the authorization ladder covers both.\n  - I5 idx2 Self-Improving — capability-delta gate feeds the\
-  \ risk\n    assessment here.\n  - I5 idx5 Disclosure on Intent — frontier-band authorizations\n    often\
-  \ require external disclosure; roles coordinated.\n  - I4 Frontier Uncertainty — frontier-band criteria\
-  \ align.\n  - I6 Competitive Pressures — external competitive pressure is a\n    known distorter of\
-  \ authorization rigor; ladder design should\n    resist fast-tracking.\n\n\"Unauthorized-Enhancement\
-  \ Response\" is critical and easy to omit; without it, the register only records compliant changes and\
-  \ becomes theatre. Whether framework-external audit rights (external observer on retroactive authorization)\
-  \ are expected here or belong elsewhere is an open question.\n"
+review_notes: |
+  This subgoal overlaps heavily with D9 Governance (accountability framework, attestation process) and with I5.2 code-applicable patterns (capability-delta gate). The division of labor I'd propose: D9.2 is the generic governance frame; I5.2 code-applicable is the technical gate; I5.idx6 is the specific authorization ladder and register for enhancements. If consolidation finds this double-counts, collapse I5.idx6 into a cross-reference from D9.2.
+  Cross-suite dependencies:
+    - D9 Governance: parent governance framework.
+    - I5 idx1 Self-Replicating: replication events are
+      enhancements; the authorization ladder covers both.
+    - I5 idx2 Self-Improving: capability-delta gate feeds the risk
+      assessment here.
+    - I5 idx5 Disclosure on Intent: frontier-band authorizations
+      often require external disclosure; roles coordinated.
+    - I4 Frontier Uncertainty: frontier-band criteria align.
+    - I6 Competitive Pressures: external competitive pressure is a
+      known distorter of authorization rigor; ladder design should
+      resist fast-tracking.
+
+  "Unauthorized-Enhancement Response" is critical and easy to omit; without it, the register only records compliant changes and becomes theatre. Whether framework-external audit rights (external observer on retroactive authorization) are expected here or belong elsewhere is an open question.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
@@ -180,3 +181,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
+cross_references:
+- I5::idx2::self-improving-architectures
+- I1::idx1::opaque-self-improvement-capabilities
+- D3::idx10::default-deny-agent-capability-posture

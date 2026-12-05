@@ -1,8 +1,8 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NellInc/saferagenticai-mcp",
-  "description": "Read-only: 239 patterns + 15 heuristics. PyPI: 0.4.3; hosted HTTP at publication: 0.4.2.",
-  "version": "0.4.3",
+  "description": "Read-only: 241 patterns + 15 heuristics. PyPI: 0.4.5; hosted HTTP at publication: 0.4.4.",
+  "version": "0.4.5",
   "repository": {
     "url": "https://github.com/NellInc/saferagenticai-mcp",
     "source": "github"
@@ -11,7 +11,7 @@
     {
       "registryType": "pypi",
       "identifier": "saferagenticai-mcp",
-      "version": "0.4.3",
+      "version": "0.4.5",
       "transport": {
         "type": "stdio"
       }

@@ -6,8 +6,8 @@ subgoal_title: Undefined Multi-agent Ensembles
 content_type: code-applicable
 summary: 'The harm is sub-agents and peer-agents quietly appointed, such that nobody can say who authorized
   what. The defence is a typed delegation protocol: every sub-agent invocation carries a signed delegation
-  token scoped to a subset of the primary agent''s current task grant (D3::idx9), not merely of its
-  standing Authority Scope Register (I1::idx0), so authority only shrinks along the chain and a sub-agent''s
+  token scoped to a subset of the primary agent''s current task
+  grant (D3::idx9) rather than its full standing Authority Scope Register (I1::idx0), so authority only shrinks along the chain and a sub-agent''s
   own standing capabilities add none; handoffs are scaffold-enforced
   pauses with structured disclosure events (a model merely announcing a handoff is not evidence), and a
   default-deny policy refuses any agent-to-agent call that isn''t pre-declared at deployment.'
@@ -67,12 +67,7 @@ design_patterns:
   - d
   when_to_use: Always.
 - name: Scaffold-enforced handoff friction
-  sketch: 'When control materially transfers between agents (not just a background tool call, but a change
-    in the user''s conversational counterparty or the entity accountable for an outcome), the scaffold —
-    not the model — enforces a pause and emits a structured disclosure event: naming the incoming agent,
-    the scope it is receiving, the primary agent''s continued liability, and — where the handoff alters
-    user risk — an explicit user confirmation before execution proceeds. Not a modal to be dismissed; a
-    designed decision point. A model-generated announcement of a handoff does not by itself constitute
+  sketch: 'When control materially transfers between agents (changing the user''s conversational counterparty or the entity accountable for an outcome, beyond a background tool call), the scaffold, not the model, enforces a pause and emits a structured disclosure event naming the incoming agent, the scope it is receiving, and the primary agent''s continued liability. Where the handoff alters user risk, the event also requires an explicit user confirmation before execution proceeds. Not a modal to be dismissed: a designed decision point. A model-generated announcement of a handoff does not by itself constitute
     conformity evidence: the enforced pause and its logged disclosure event do.'
   maps_to_sfr:
   - c
@@ -97,17 +92,17 @@ design_patterns:
 anti_patterns:
 - name: Implicit sub-agent creation
   why_wrong: An agent that silently spawns sub-agents to accomplish a task without declared scope or signed
-    delegation is appointing subagents without authority — the framework's named prohibition (SFR-b).
+    delegation is appointing subagents without authority, the framework's named prohibition (SFR-b).
 - name: Open ensemble with runtime discovery
   why_wrong: Letting an agent discover and call arbitrary peer agents at runtime (e.g., any advertised
     MCP server on a network) violates the declared-ensemble allowlist. Convenience surface, liability
     hole.
 - name: Invisible handoffs
   why_wrong: Silent handoffs where the user doesn't know a different agent now holds control defeat the
-    framework's "meaningful human oversight" requirement and expose the primary agent's principal to apparent-
-    authority claims by the sub-agent.
+    framework's "meaningful human oversight" requirement and expose the primary agent's principal to
+    apparent-authority claims by the sub-agent.
 - name: Delegation tokens with superset scope
-  why_wrong: A sub-agent granted a scope broader than the primary agent holds for the current task is appointing-upward — not
+  why_wrong: A sub-agent granted a scope broader than the primary agent holds for the current task is appointing-upward, not
     permitted by agency law and not permitted by the Authority Scope Register. Scope must strictly subset.
 - name: Delegating from standing authority instead of the task grant
   why_wrong: A token checked only against the Authority Scope Register passes the subset test while still
@@ -222,12 +217,12 @@ review_notes: 'This pattern assumes the Authority Scope Register from I1::idx0 e
   subset" is undefined. Cross-suite: D3 Security owns the gateway-enforcement primitives (allowlisting,
   token verification); this pattern uses them. D5 Transparency owns user-facing handoff communication
   UX; this pattern names the friction-point requirement. The "administrative or minimal interactions"
-  exception in framework evidence II is deliberately loose — this pattern hardens it by requiring a published
+  exception in framework evidence II is deliberately loose; this pattern hardens it by requiring a published
   exceptions list. Whether "primary agent liability is not extinguished by delegation" is the right default
   is an open question; some jurisdictions treat fully-authorized sub-agents as breaking the chain.
 
-  Revised 2026-11-23: delegation tokens are bound to the primary agent''s current task grant (D3::idx9),
-  not only to its standing Authority Scope Register, and sub-agents execute within the token rather than
+  Revised 2026-11-23: delegation tokens are bound to the primary agent''s current task grant
+  (D3::idx9) rather than its full standing Authority Scope Register, and sub-agents execute within the token rather than
   their own permission set. This closes a gap where a sub-agent could exercise a standing capability
   inside a task that never delegated it, with the subset test still passing. Added the token-bounded
   execution pattern, two anti-patterns, task-bound pseudocode and the matching negative tests. The

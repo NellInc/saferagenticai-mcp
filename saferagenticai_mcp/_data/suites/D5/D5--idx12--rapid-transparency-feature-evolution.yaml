@@ -7,7 +7,7 @@ content_type: process
 summary: 'Inhibitor-variant: AAI capabilities often evolve faster than the transparency features that
   describe them. The failure mode is transparency surfaces (model cards, explanation tiers, audit APIs)
   describing a system that no longer exists. The pattern is a disciplined cadence of environment review,
-  transparency-feature refresh, and stakeholder communication — with a mechanism to detect emergent properties
+  transparency-feature refresh, and stakeholder communication, with a mechanism to detect emergent properties
   and pull them into the transparency surface before users discover them the hard way.
 
   '
@@ -30,7 +30,7 @@ process_elements:
 - name: Operational environment review (the SFR-b trigger condition)
   cadence: quarterly; event-driven on material deployment change, model update, or ecosystem shift (new
     regulation, major competitor release, emergent-behavior research findings). Each review's findings
-    feed directly into the refresh cycle — the review exists to trigger the updates SFR-b requires
+    feed directly into the refresh cycle; the review exists to trigger the updates SFR-b requires
   participants:
   - safety lead
   - transparency officer
@@ -92,14 +92,14 @@ artifacts:
 process_norms:
 - No silent capability changes. A system update that changes transparency-relevant behavior (what the
   agent can do, how it explains itself, what data it uses) is paired with a transparency-feature update
-  or an explicit "no transparency impact" attestation. Silence is not "no change" — it is a gap.
+  or an explicit "no transparency impact" attestation. Silence is not "no change"; it is a gap.
 - Emergent properties belong in the register within the week of detection. Aging detection is worse than
   late detection.
 - Emergency refresh is a real path, not a theoretical one. Exercised at least once per year (drill or
   real).
 - Stakeholder notifications are structured; what changed, why, as of when, and what users should know
   or do. A bare 'we have made updates' does not count.
-- Version-diff views of transparency artifacts are maintained — users and auditors can see what the model
+- Version-diff views of transparency artifacts are maintained so users and auditors can see what the model
   card said six months ago vs today.
 evidence_production:
 - evidence_numeral: I
@@ -123,18 +123,18 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'Medium — the cadence discipline is the point, and the risk is that it ossifies into a compliance
+review_notes: 'Medium: the cadence discipline is the point, and the risk is that it ossifies into a compliance
   ritual rather than keeping pace with the system. Per the v1.3 text, SFR-a''s environment review is
   explicitly the trigger condition for SFR-b''s updates (reflected in the element naming above), and
-  recurring transparency-effectiveness audits are canonically covered by D5c — the biannual evaluation
+  recurring transparency-effectiveness audits are canonically covered by D5c; the biannual evaluation
   here is retained as supporting practice for SFR-c''s stakeholder-communication duty, not as the audit
   of record. The "emergent property watch" is the harder part: current
   practice for detecting emergent capabilities in frontier models is underdeveloped, and this pattern
   assumes a detection capability that may not exist in mature form. Organizations should be honest about
   this limitation. Cross-suite for Phase 2: D7 Safe System Profile (emergent capabilities interact with
   caution-by-default); D2 Epistemic Hygiene (detecting emergence requires calibrated self-assessment);
-  I3 Insufficient Regulatory Frameworks (external environment includes regulatory evolution); D5::idx10
-  (documentation refresh) and D5::idx0 (umbrella charter versioning) overlap with this pattern — consolidation
+  D6.6 Dynamic Regulatory Framework Management (external environment includes regulatory evolution); D5::idx10
+  (documentation refresh) and D5::idx0 (umbrella charter versioning) overlap with this pattern; consolidation
   phase should ensure cadence alignment rather than divergence.
 
   '

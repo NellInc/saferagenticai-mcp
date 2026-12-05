@@ -57,8 +57,8 @@ design_patterns:
     sketch: >
       Before a dataset enters training, run automated screens: benchmark
       leakage (known evaluation inputs), exact- and near-duplicate
-      detection, PII leakage, known-backdoor trigger patterns, out-of-
-      distribution noise, synthetic-data label drift. Each screen has a
+      detection, PII leakage, known-backdoor trigger patterns,
+      out-of-distribution noise, synthetic-data label drift. Each screen has a
       threshold; exceedances block ingestion until reviewed. Screens
       are themselves versioned.
     maps_to_sfr: [a]
@@ -182,8 +182,7 @@ evidence_production:
     how_to_produce: >
       Export the poisoning incident log with cases (real or exercise):
       detection source, affected datasets/models, remediation,
-      verification, time-to-recovery. An absence of entries should be
-      explained — either nothing has happened (testable claim) or
+      verification, time-to-recovery. An absence of entries should be explained: either nothing has happened (testable claim) or
       nothing has been detected (less reassuring).
 
 confidence: high
@@ -193,13 +192,11 @@ review_notes: >
   (idx2); use full id to disambiguate.
 
   The data-poisoning research landscape is fast-moving; specific
-  techniques (near-duplicate detection via MinHash, activation-
-  clustering-based screens) are plausible defaults but should be
+  techniques (near-duplicate detection via MinHash,
+  activation-clustering-based screens) are plausible defaults but should be
   re-evaluated annually. Confidence medium for that reason.
 
-  This subgoal has heavy conceptual overlap with D3.8 (Model Poisoning).
-  Boundary drawn as: D3.16 (this one) = defences on the data layer
-  before training; D3.8 = defences on the model layer at promotion
+  This subgoal has heavy conceptual overlap with D3_1 (Model Poisoning). Boundary drawn as: D3_2 (this one) = defences on the data layer before training; D3_1 = defences on the model layer at promotion
   and post-deployment. The framework separates them; I have preserved
   the separation and cross-referenced.
 

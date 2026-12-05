@@ -5,9 +5,8 @@ suite_title: Responsible Governance of AAI Safety
 subgoal_title: Operational Adaptability and Rule Resilience
 content_type: governance
 summary: 'Safety specifications age. This subgoal expects the organization to treat operational safety
-  definitions as living artifacts — versioned, reviewed on a named cadence, and accompanied by a change
-  log that captures why each revision was made. The point is not "more rules" but resilient rules: flexible
-  enough to evolve with conditions while keeping a defensible audit trail of what was true, when, and
+  definitions as living artifacts: versioned, reviewed on a named cadence, and accompanied by a change
+  log that captures why each revision was made. The point is resilient rules, not "more rules": rules flexible enough to evolve with conditions while keeping a defensible audit trail of what was true, when, and
   why it changed.
 
   '
@@ -35,8 +34,8 @@ policy_elements:
   maps_to_sfr:
   - a
 - name: Specification Review Cadence
-  description: 'Named cadence — at minimum annual, plus event-driven on material capability change, incident,
-    regulatory shift, or horizon-scanning finding — at which each Safety Specification entry is re-examined
+  description: 'Named cadence (at minimum annual, plus event-driven on material capability change, incident,
+    regulatory shift, or horizon-scanning finding) at which each Safety Specification entry is re-examined
     and either reaffirmed, amended, or retired. Unreviewed specifications past their cadence are flagged
     as stale and block deployments that depend on them.
 
@@ -93,7 +92,7 @@ org_roles:
     '
   accountable_or_consulted: consulted
 - role: CAISO
-  responsibilities: 'Informed of rule-resilience review output and specification- staleness rates. Authority
+  responsibilities: 'Informed of rule-resilience review output and specification-staleness rates. Authority
     to escalate to Board committee when systemic drift is detected.
 
     '
@@ -135,7 +134,7 @@ review_notes: 'Tension worth naming: SFR-a wants "adaptable and agile" specifica
   this pattern prescribes (immutable archive, mandatory change justification, reviewer panel) adds ceremony
   that could retard agility. The mitigation is to keep the change standard lightweight for low-risk specifications
   and reserve the heavier review for material changes; reviewers should watch for agility collapse. The
-  "rule- resilience review" is the framework-specific sharpening — without it, this pattern is generic
+  "rule-resilience review" is the framework-specific sharpening. Without it, this pattern is generic
   change management. Cross-suite: D7 (Sustained Safety) depends on these specifications staying current;
   the assurance case is only as good as its latest specification version.
 

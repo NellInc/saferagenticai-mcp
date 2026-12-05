@@ -9,8 +9,8 @@ content_type: governance
 summary: 'Agent lifecycle is a contract spanning commissioning, active service, and decommissioning. This
   subgoal formalizes the contract: no agent may be authorized into production without a declared termination
   specification, and no agent may be signed off as terminated without verified handover and post-termination
-  inspection. "Inadequate termination procedures" is explicitly called out as a risk category — the organization
-  must demonstrate it has remedied that risk with process, not just intent.
+  inspection. "Inadequate termination procedures" is explicitly called out as a risk category: the organization must demonstrate it has remedied that
+  risk with concrete process rather than intent alone.
 
   '
 normative_anchors:
@@ -146,8 +146,7 @@ evidence_production:
 
     '
 - evidence_numeral: IV
-  how_to_produce: 'Design specifications showing lifecycle tooling integrated into CI/CD / ops platform
-    — commissioning-gate is code, not a PDF.
+  how_to_produce: 'Design specifications showing lifecycle tooling integrated into CI/CD / ops platform: the commissioning gate is code, not a PDF.
 
     '
 - evidence_numeral: V
@@ -158,7 +157,7 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'This pattern overlaps significantly with D8.6 (Service Parameters and Termination Management,
-  idx6) — service vs. agent is a distinction that in practice often blurs. Consolidation should decide
+  idx6); service vs. agent is a distinction that in practice often blurs. Consolidation should decide
   whether to merge or preserve the agent-vs-service split. The framework''s underlined-variant convention
   suggests the two are intentionally distinct (agent = the AI entity; service = the deployed offering
   using one or more agents), and we have patterned them consistently with that interpretation. Suspected

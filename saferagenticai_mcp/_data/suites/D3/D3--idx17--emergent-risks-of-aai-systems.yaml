@@ -15,8 +15,8 @@ summary: >
   Supply-chain security in AAI is a shared problem: any single organisation
   can close the holes inside its perimeter and still be compromised through
   an upstream model, a poisoned dataset, a shared tool registry, a standard
-  prompt library, or a peer agent it talks to. This subgoal is ecosystem-
-  shaped — the evidence lives in cross-org relationships, coordinated
+  prompt library, or a peer agent it talks to. This subgoal is
+  ecosystem-shaped: the evidence lives in cross-org relationships, coordinated
   response structures, and incentive alignment, not in internal code.
 
 normative_anchors:
@@ -48,7 +48,7 @@ stakeholders:
       what the customer must secure. Published vulnerability disclosure
       program (coordinated disclosure, bug bounty where appropriate),
       customer advisory channel for security events. Security advisories
-      written in customer-actionable form, not only CVE entries.
+      written in customer-actionable form, as well as CVE entries.
     maps_to_sfr: [a, b]
 
   - name: Peer AAI-producing organisations (FMF-style coalition)
@@ -67,7 +67,7 @@ stakeholders:
       projects (inference runtimes, agent frameworks, MCP servers,
       vector stores). Maintain security-relevant forks only where
       upstream cannot accept; prefer upstreaming. Fund critical
-      maintainers where the org is a material consumer — underfunded
+      maintainers where the org is a material consumer; underfunded
       maintainers are a systemic supply-chain risk.
     maps_to_sfr: [a, b]
 
@@ -76,7 +76,7 @@ stakeholders:
       Engage with ISO/IEC JTC 1/SC 42 security-WG activities, NIST AI
       Safety Institute workstreams, and regional AI safety institutes
       on supply-chain security standards. Substantive participation,
-      not nominal — shared incident taxonomies, disclosure norms,
+      not nominal: shared incident taxonomies, disclosure norms,
       SBOM formats for AI artifacts.
     maps_to_sfr: [a, b]
 
@@ -113,8 +113,8 @@ evidence_production:
 
   - evidence_numeral: II
     how_to_produce: >
-      Documentation of collective monitoring: participation in threat-
-      intelligence sharing (intel received, intel contributed, closure
+      Documentation of collective monitoring: participation in
+      threat-intelligence sharing (intel received, intel contributed, closure
       actions taken), coordinated vulnerability disclosure programs
       (inbound reports, outbound advisories, shared-fix campaigns),
       shared detection rules (contributed to / adopted from peer orgs
@@ -126,7 +126,7 @@ review_status: generated_draft
 review_notes: >
   Content-type: ecosystem. The subgoal's framing ("all supply chain
   parties are included and incentivized", "collective approaches to
-  security risk management that maintain ecosystem integrity") is
+  security risk management that maintain the ecosystem's integrity") is
   explicitly cross-organisational. An argument exists for governance
   (vendor management policy) but the shape of the evidence is
   engagement-based, which is ecosystem.
@@ -143,7 +143,7 @@ review_notes: >
   risk here.
 
   Cross-suite hypothesis (not added): D9 (Governance) for board-level
-  supply-chain attestations; I1 (Race Dynamics) for tension between
+  supply-chain attestations; I1.3 (Race Dynamics and Competition) for tension between
   competitive incentives and collective security; I7 (Capability
   Imbalance) for how supply-chain concentration concentrates risk.
 

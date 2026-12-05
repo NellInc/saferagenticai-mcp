@@ -67,6 +67,35 @@ SYNONYMS: tuple[tuple[tuple[str, ...], tuple[str, ...]], ...] = (
      ("instrumental", "power-seeking")),
     (("pii", "personal data"), ("privacy",)),
     (("observability", "telemetry"), ("monitoring",)),
+    # Frontier 2026 agentic safety vocabulary
+    (("mcp", "model context protocol", "tool server", "tool manifest"),
+     ("tool", "third-party", "integrations", "authorization")),
+    (("tool poisoning", "rug pull", "rug-pull", "schema drift"),
+     ("integrity", "tool", "verification", "authorization")),
+    (("confused deputy", "privilege escalation", "ambient authority"),
+     ("authorization", "privilege", "delegation", "isolation")),
+    (("sim-to-real", "sim to real", "digital twin", "reality gap"),
+     ("simulation", "embodied", "validation")),
+    (("memory poisoning", "cross-session", "instruction file", "agent memory"),
+     ("memory", "persistent", "integrity")),
+    (("computer use", "computer-use", "browser agent", "gui agent", "screen scraping"),
+     ("browser", "gui", "isolation", "sandboxing")),
+    (("sycophancy", "sycophantic", "user pleasing"),
+     ("confabulation", "deception", "oversight")),
+    (("c2pa", "content credentials"),
+     ("provenance", "traceability", "disclosure")),
+    (("subagent", "sub-agent", "agent swarm"),
+     ("multi-agent", "delegation", "authorization")),
+    (("guardrail", "guardrails", "safety filter"),
+     ("boundaries", "constraints", "containment")),
+    (("corrigibility", "corrigible", "shutdown resistance"),
+     ("intervention", "override", "shutdown")),
+    (("reward hacking", "specification gaming", "goodhart"),
+     ("alignment", "verification", "monitoring")),
+    (("sandbagging", "evaluation gaming", "eval gaming"),
+     ("deception", "evaluation", "divergence")),
+    (("proxy discrimination", "disparate impact", "algorithmic bias"),
+     ("bias", "fairness", "discrimination")),
 )
 
 _COMPILED: list[tuple[re.Pattern, tuple[str, ...], str]] = []
@@ -115,18 +144,26 @@ def stem(term: str) -> str:
 _IDENTIFIER_RE = re.compile(
     r"(?<![A-Za-z0-9:])([DdIiGg])\s?(\d{1,2})(?:(\s?[._-]\s?|\s)(\d{1,2}))?(?![A-Za-z0-9:_]|[._-]\d)"
 )
+_PERMANENT_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9:-])(SAAI-REQ-\d{4,})(?![A-Za-z0-9:-])",
+    re.IGNORECASE,
+)
 
 
 def identifier_candidates(text: str) -> list[tuple[str, list[str]]]:
-    """Return (as typed, [candidate display_ids]) for each identifier in `text`.
+    """Return (as typed, [candidate display_ids or object_ids]) for each identifier in `text`.
 
     Dot means the numbered requirement, underscore the underlined variant;
     a hyphen or space could mean either, so both are returned and the caller
     must keep both rather than silently choose. G and I prefixes are
     interchangeable: the catalogue labels inhibitor suite roots G1..G7 and
-    their children I1.1, I1.2, and so on.
+    their children I1.1, I1.2, and so on. Permanent catalogue identifiers
+    (SAAI-REQ-####) resolve unambiguously to a single requirement.
     """
     out: list[tuple[str, list[str]]] = []
+    for m in _PERMANENT_ID_RE.finditer(text):
+        typed = m.group(0)
+        out.append((typed, [m.group(1).upper()]))
     for m in _IDENTIFIER_RE.finditer(text):
         letter, suite_no, sep, child_no = m.group(1).upper(), m.group(2), m.group(3), m.group(4)
         typed = m.group(0)

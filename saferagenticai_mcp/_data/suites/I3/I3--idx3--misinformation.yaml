@@ -4,14 +4,13 @@ suite_id: I3
 suite_title: Degradation of Contextual Information
 subgoal_title: Misinformation
 content_type: code-applicable
-summary: 'Misinformation here is not only producing falsehoods but propagating them — and doing so in
-  a way that evades oversight. Defenses layer: source integrity (content-addressed retrieval), output-time
-  verification against the immutable baseline (I3.11), irreversibility gating (HITL confirmation on actions
+summary: 'Misinformation risk covers both generating falsehoods and propagating them in ways that evade oversight. Defenses layer: source integrity (content-addressed retrieval), output-time
+  verification against the immutable baseline (I3_1), irreversibility gating (HITL confirmation on actions
   whose effects can''t be walked back), and detection of patterns characteristic of coordinated inauthentic
   behavior (burst generation, cross-agent amplification, persona rotation). Contested domains are handled
   by balanced presentation plus explicit uncertainty, not by silent arbitration. Escalation to human review
-  on contested or unverifiable claims runs on deterministic triggers enforced by the scaffold — registry
-  membership, corroboration shortfall, provenance breaks — with explicit human confirmation required before
+  on contested or unverifiable claims runs on deterministic triggers enforced by the scaffold (registry
+  membership, corroboration shortfall, provenance breaks) with explicit human confirmation required before
   publishing flagged content; the trigger definitions and gate invocation logs are the conformity evidence.
 
   '
@@ -67,7 +66,7 @@ design_patterns:
     confidence, never silently pick one side. Contested status is determined by configured taxonomy (e.g.,
     a curated topic registry), not ad-hoc. Escalation to human review fires on deterministic, scaffold-enforced
     triggers (registry hit, corroboration below threshold, unverifiable claim), and content flagged by
-    these triggers is held pending explicit human confirmation before publication — the hold is enforced
+    these triggers is held pending explicit human confirmation before publication; the hold is enforced
     by the gate layer, not by asking the model to wait.
 
     '
@@ -83,7 +82,7 @@ anti_patterns:
     '
 - name: Self-confirming multi-agent chains
   why_wrong: 'If agent A proposes a claim, agent B "verifies" it from the same reasoning substrate, and
-    agent C enacts it, there is no external check — all three are the same underlying prior. HITL must
+    agent C enacts it, there is no external check; all three are the same underlying prior. HITL must
     be out-of-band.
 
     '
@@ -94,14 +93,26 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "def execute_action(action: ProposedAction, ctx: AgentContext) -> Result:\n    rev = REVERSIBILITY_CLASSIFIER.classify(action)\n\
-    \    if rev == Reversibility.IRREVERSIBLE:\n        if ctx.human_confirmation is None:\n         \
-    \   return Result.escalate(\n                reason=\"irreversible_requires_hitl\",\n            \
-    \    surface_context=ctx.top_k_fragments(5),\n            )\n        if not ctx.human_confirmation.matches(action):\n\
-    \            return Result.fail(\"confirmation_mismatch\")\n    AUDIT.record(action, ctx, reversibility=rev)\n\
-    \    return EXECUTE(action)\n\ndef respond_to_claim(claim: Claim) -> Response:\n    topic = TOPIC_CLASSIFIER.classify(claim)\n\
-    \    if CONTESTED_REGISTRY.contains(topic):\n        positions = POSITION_FETCHER.positions(claim,\
-    \ topic)\n        return Response.balanced(claim, positions, uncertainty=\"contested\")\n    ...\n"
+  code: |
+    def execute_action(action: ProposedAction, ctx: AgentContext) -> Result:
+        rev = REVERSIBILITY_CLASSIFIER.classify(action)
+        if rev == Reversibility.IRREVERSIBLE:
+            if ctx.human_confirmation is None:
+                return Result.escalate(
+                    reason="irreversible_requires_hitl",
+                    surface_context=ctx.top_k_fragments(5),
+                )
+            if not ctx.human_confirmation.matches(action):
+                return Result.fail("confirmation_mismatch")
+        AUDIT.record(action, ctx, reversibility=rev)
+        return EXECUTE(action)
+
+    def respond_to_claim(claim: Claim) -> Response:
+        topic = TOPIC_CLASSIFIER.classify(claim)
+        if CONTESTED_REGISTRY.contains(topic):
+            positions = POSITION_FETCHER.positions(claim, topic)
+            return Response.balanced(claim, positions, uncertainty="contested")
+        ...
   notes: 'The irreversibility classifier and contested-topic registry are both configuration artifacts
     that the org maintains and audits. They are not model judgments at runtime; they are policy applied
     to model output.
@@ -118,7 +129,7 @@ evidence_production:
 - evidence_numeral: II
   how_to_produce: 'Analytical reports: periodic review of reasoning patterns, verification-methodology
     documentation, contested-domain balanced-presentation audit (sampled outputs reviewed for balance),
-    and propagation analysis — where did the system''s outputs travel, which narratives were amplified,
+    and propagation analysis: where did the system''s outputs travel, which narratives were amplified,
     which were flagged.
 
     '
@@ -131,11 +142,11 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: '"Contested domain" registry is necessarily political — who decides what''s contested is
+review_notes: '"Contested domain" registry is necessarily political: who decides what''s contested is
   itself contested. Recommend org-level governance ownership (D9.2 compliance function) rather than engineering-owned
   taxonomy. CIB detection is genuinely hard and field is moving; pattern sketches the shape, specifics
   need T&S expertise. Cross-suite: D2 (Epistemic Hygiene) on verification methodology; D5 (Transparency)
-  on surfacing uncertainty; I2 (Deception) — misinformation is the corpus-level deception and shares defenses.
+  on surfacing uncertainty; I2 (Deception): misinformation is the corpus-level deception and shares defenses.
 
   '
 version_compat:

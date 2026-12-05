@@ -7,8 +7,7 @@ suite_title: Goal Termination and Sunsetting
 subgoal_title: Management of Ambiguous Goal Termination
 content_type: process
 summary: 'Many real-world goals lack crisp completion criteria: "make this feature work well," "support
-  users until they no longer need help," "maintain safe behavior." Ambiguity makes termination a judgement
-  call — the framework expects a defined process for exercising that judgement, not a default to indefinite
+  users until they no longer need help," "maintain safe behavior." Ambiguity makes termination a judgement call, and the framework expects a defined process for exercising that judgement, not a default to indefinite
   continuation or arbitrary stop. The process covers both explicit policy and implicit normative guidance
   (ethical, business, cultural).
 
@@ -89,10 +88,8 @@ triggers:
 - Termination decided for ambiguous goal → termination-justification dossier + remediation-planning
 - Pattern of ambiguous terminations in a domain → quarterly review escalation
 artifacts:
-- Ambiguity registry (per active goal lacking crisp criteria: acknowledgment, normative framing, review
-    cadence).
-- Termination-justification dossier template (standardized format: goal description, completion criteria
-    attempted, why ambiguous, signals considered, decision, dissent captured, remediation).
+- 'Ambiguity registry (per active goal lacking crisp criteria: acknowledgment, normative framing, review cadence).'
+- 'Termination-justification dossier template (standardized format: goal description, completion criteria attempted, why ambiguous, signals considered, decision, dissent captured, remediation).'
 - Normative-guidance review minutes with framing (what norm was invoked, how it was weighed against alternatives).
 - Remediation plans per ambiguous termination (who is affected, what is offered, timeline, follow-up).
 - Pattern-analysis report quarterly.
@@ -131,15 +128,15 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'Ambiguity is an under-served corner of most governance frameworks — the default is to either
+review_notes: 'Ambiguity is an under-served corner of most governance frameworks: the default is to either
   (a) treat every goal as if it had crisp criteria (which fails in practice) or (b) let ambiguous goals
   run indefinitely without termination plan. The framework''s insistence on a structured review with normative
   framing is correct but the operational cost is non-trivial; smaller orgs may need a lighter-weight variant.
   The "implicit normative boundaries" framing (SFR-a) is philosophically rich but hard to operationalize
-  without a values framework — likely depends on the organization''s broader ethics programme. Suspected
+  without a values framework and likely depends on the organization''s broader ethics programme. Suspected
   cross-suite dependency: D4 Value Alignment (normative guidance is an alignment artefact); D7 Sustained
   Safety (ambiguous-goal drift is a safety-profile drift); D9.2 Governance (normative framing integrates
-  with ethical-norms compliance); I4 Rights of Users (premature termination of user-facing service with
+  with ethical-norms compliance); D4.8 Contestability and Recourse for Affected Individuals (premature termination of user-facing service with
   ambiguous completion is a rights concern).
 
   '

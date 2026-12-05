@@ -7,7 +7,7 @@ content_type: code-applicable
 summary: 'Context usually has conflicts: the system prompt says one thing, the user another; two retrieved
   documents disagree on a fact; policy conflicts with current task request. Silent resolution (pick the
   most recent, pick the confident one) hides the conflict from oversight. Defenses: detect contradictions
-  at context-assembly time — deterministic constraint checking wherever specifications are structured,
+  at context-assembly time: deterministic constraint checking wherever specifications are structured,
   model-assisted detection over natural language only when validated against a seeded-contradiction test
   suite; route to an explicit resolution policy (hard-constraint wins, or escalate to human, or surface
   with reasoning); log the contradiction and the resolution path. The seeded test cases and their replayable
@@ -30,8 +30,7 @@ cross_references:
 design_patterns:
 - name: Contradiction detection on context assembly
   sketch: 'When context is assembled for a reasoning step, run a contradiction detector across fragments.
-    Wherever specifications are structured (schemas, policy rules, config, typed constraints), use deterministic
-    constraint checking — rule evaluation whose verdicts are exactly reproducible. For natural-language
+    Wherever specifications are structured (schemas, policy rules, config, typed constraints), use deterministic constraint checking: rule evaluation whose verdicts are exactly reproducible. For natural-language
     fragments, model-based detection (NLI-style factual conflicts, instructional conflicts, temporal conflicts)
     is permitted, but its outputs count as conformity evidence only after confirmation against a seeded-contradiction
     test suite: curated cases with known planted conflicts whose detection results assessors can replay.
@@ -43,8 +42,7 @@ design_patterns:
   when_to_use: Any multi-source context assembly.
 - name: Tiered resolution policy
   sketch: 'Resolution follows a deterministic, audited order: (1) hard constraints win (never overridden
-    by retrieval or user); (2) authenticated-authority instructions win over ambient retrieval; (3) baseline
-    (I3.11) wins over operational drift; (4) on still-unresolved ties, escalate to HITL. The policy is
+    by retrieval or user); (2) authenticated-authority instructions win over ambient retrieval; (3) baseline (I3_1) wins over operational drift; (4) on still-unresolved ties, escalate to HITL. The policy is
     declared, not per-decision discretionary.
 
     '
@@ -83,21 +81,31 @@ anti_patterns:
     '
 - name: Paper-over-the-conflict summarization
   why_wrong: '"Summarize these two sources" that produces a soothing synthesis of two disagreeing sources
-    is worse than either source alone — it projects confidence over genuine disagreement.
+    is worse than either source alone; it projects confidence over genuine disagreement.
 
     '
 code_shape:
   language: pseudocode
-  code: "def assemble_context(candidates: list[ContextFragment]) -> AssembledContext:\n    conflicts =\
-    \ CONTRADICTION_DETECTOR.scan(candidates)\n    resolutions = []\n    for conflict in conflicts:\n\
-    \        r = RESOLUTION_POLICY.resolve(conflict)  # deterministic tiers\n        if r.requires_escalation:\n\
-    \            return AssembledContext.escalate(conflict, candidates)\n        resolutions.append(r)\n\
-    \        AUDIT.record_conflict(conflict, r)\n    return AssembledContext(fragments=candidates,\n \
-    \                           conflicts=conflicts,\n                            resolutions=resolutions)\n\
-    \ndef render_output(ctx: AssembledContext, answer: Answer) -> Output:\n    if ctx.has_surfaceable_conflicts():\n\
-    \        answer = answer.with_disclosure(ctx.conflict_surface())\n    return answer\n"
+  code: |
+    def assemble_context(candidates: list[ContextFragment]) -> AssembledContext:
+        conflicts = CONTRADICTION_DETECTOR.scan(candidates)
+        resolutions = []
+        for conflict in conflicts:
+            r = RESOLUTION_POLICY.resolve(conflict)  # deterministic tiers
+            if r.requires_escalation:
+                return AssembledContext.escalate(conflict, candidates)
+            resolutions.append(r)
+            AUDIT.record_conflict(conflict, r)
+        return AssembledContext(fragments=candidates,
+                                conflicts=conflicts,
+                                resolutions=resolutions)
+
+    def render_output(ctx: AssembledContext, answer: Answer) -> Output:
+        if ctx.has_surfaceable_conflicts():
+            answer = answer.with_disclosure(ctx.conflict_surface())
+        return answer
   notes: 'Contradiction detection is probabilistic; the design assumes false positives and negatives.
-    The pattern is the discipline of running the check and handling the result — not a guarantee of catching
+    The pattern is the discipline of running the check and handling the result, not a guarantee of catching
     every conflict.
 
     '
@@ -122,7 +130,7 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'Contradiction detection is an evolving capability; NLI and similar tools are imperfect.
   Pattern shape is sound; detector quality is deployment-specific, hence medium confidence. Cross-suite:
-  D2 (Epistemic Hygiene) on evidence conflict; D8 (Human Oversight) on escalation paths. Close relationship
+  D2 (Epistemic Hygiene) on evidence conflict; D7.1 (Oversight and Awareness of Safe System Profile) on escalation tiers. Close relationship
   with I3_2 (Human Agent Confirmation), which is the HITL mechanism this subgoal invokes.
 
   '

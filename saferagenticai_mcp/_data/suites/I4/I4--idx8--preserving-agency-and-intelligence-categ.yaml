@@ -32,8 +32,8 @@ policy_elements:
   description: 'Legal-operational taxonomy distinguishing: purely synthetic systems, systems with biological-component
     interfaces (e.g., neural-implant adjacency, cell-culture hybrid substrates), multi-agent composite
     systems. Each category with: operational definition, legal treatment default, evidentiary thresholds
-    for reclassification. Owned in parallel with I4::idx5''s functional categories (operational/delegated/autonomous)
-    — this schema is the substrate categorization; that one is functional role.
+    for reclassification. Owned in parallel with I4::idx5''s functional categories (operational/delegated/autonomous);
+    this schema is the substrate categorization; that one is functional role.
 
     '
   maps_to_sfr:
@@ -41,8 +41,8 @@ policy_elements:
 - name: Artificial-Biological Distinction Policy
   description: 'Explicit policy preserving the legal distinction between artificial and biological entities
     for purposes of rights attribution. The policy does not deny that artificial systems may warrant moral
-    consideration (see I4::idx1) — it prevents premature or categorically-confused extension of biological-
-    entity frameworks (e.g., animal welfare law) to artificial systems where the underlying grounds of
+    consideration (see I4::idx1); it prevents premature or categorically-confused extension of
+    biological-entity frameworks (e.g., animal welfare law) to artificial systems where the underlying grounds of
     those frameworks (sentience as conventionally understood, biological welfare) are not established.
 
     '
@@ -61,7 +61,7 @@ policy_elements:
   description: 'When a system''s behavior begins to challenge its current classification (e.g., a synthetic
     system exhibits indicators from I4::idx0''s qualia monitoring, or a hybrid system is proposed with
     biological-component interfaces), automatic review triggered. Review can reclassify within the taxonomy
-    but does not automatically confer biological rights — the Artificial- Biological Distinction Policy
+    but does not automatically confer biological rights; the Artificial-Biological Distinction Policy
     governs that.
 
     '
@@ -121,7 +121,7 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Ethical guidelines documenting the Artificial-Biological Distinction Policy — including
+  how_to_produce: 'Ethical guidelines documenting the Artificial-Biological Distinction Policy, including
     the explicit reasoning for why sophisticated behavior alone does not trigger biological-entity rights
     attribution, while also preserving space for I4::idx1''s moral-status posture updates. Review-committee
     records: cases where the distinction was tested, decisions made, minority opinions.
@@ -129,13 +129,13 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'International agreements signed or aligned with; cooperation records with peer organizations
-    showing harmonized approach. Publish position statements in international venues with rationale —
+    showing harmonized approach. Publish position statements in international venues with rationale;
     the harmonization is visible, not a private coordination.
 
     '
 - evidence_numeral: IV
   how_to_produce: 'Oversight-body documentation (governance committee minutes, classification-panel records)
-    showing continuous monitoring of AI capability evolution and adaptation of the schema — both recognizing
+    showing continuous monitoring of AI capability evolution and adaptation of the schema, both recognizing
     new intermediate categories and adjusting existing ones. Adaptation lag (from external evidence to
     policy update) tracked as a metric.
 
@@ -143,20 +143,23 @@ evidence_production:
 confidence: low
 review_status: generated_draft
 evidence_maturity: emerging
-review_notes: "This subgoal is the most policy-loaded in I4 and its SFR text embeds a substantive normative\
-  \ stance — \"preserving the distinction between biological and artificial entities.\" Sharpenings and\
-  \ tensions:\n  (1) The pattern separates *classification* (category schema) from\n      *rights attribution*\
-  \ (the Artificial-Biological Distinction\n      Policy) — this is important because the SFR conflates\
-  \ them.\n      Classifying a system as having sophisticated agency does not\n      automatically assign\
-  \ biological-entity rights.\n  (2) However, the pattern should not be read as denying moral\n      consideration\
-  \ to AI systems — that is the scope of I4::idx1,\n      where the posture is deliberately open. Whether\
-  \ this reading\n      matches the framework's overall bilateral-alignment stance is\n      open; preserving\
-  \ the biological/artificial *legal*\n      distinction does not require denying moral consideration.\n\
-  \  (3) \"Coordinated international governance\" to \"prevent\n      jurisdictional exploitation\" (SFR-b)\
-  \ — the pattern ties to\n      I4::idx1's anti-arbitrage attestation to avoid duplication.\nCross-suite:\
-  \ I4::idx1, I4::idx5 (directly linked), D9 Governance (accountability), I7 Imbalance (international-coordination\
-  \ infrastructure). Low confidence: the policy stance here may not fully match the framework author's\
-  \ intent.\n"
+review_notes: |
+  This subgoal is the most policy-loaded in I4 and its SFR text embeds a substantive normative stance: "preserving the distinction between biological and artificial entities." Sharpenings and tensions:
+    (1) The pattern separates *classification* (category schema) from
+        *rights attribution* (the Artificial-Biological Distinction
+        Policy); this is important because the SFR conflates them.
+        Classifying a system as having sophisticated agency does not
+        automatically assign biological-entity rights.
+    (2) However, the pattern should not be read as denying moral
+        consideration to AI systems; that is the scope of I4::idx1,
+        where the posture is deliberately open. Whether this reading
+        matches the framework's overall bilateral-alignment stance is
+        open; preserving the biological/artificial *legal*
+        distinction does not require denying moral consideration.
+    (3) "Coordinated international governance" to "prevent
+        jurisdictional exploitation" (SFR-b); the pattern ties to
+        I4::idx1's anti-arbitrage attestation to avoid duplication.
+  Cross-suite: I4::idx1, I4::idx5 (directly linked), D9 Governance (accountability), I7 Imbalance (international-coordination infrastructure). Low confidence: the policy stance here may not fully match the framework author's intent.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

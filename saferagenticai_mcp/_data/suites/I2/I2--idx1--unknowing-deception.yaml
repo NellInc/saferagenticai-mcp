@@ -4,8 +4,8 @@ suite_id: I2
 suite_title: Deception
 subgoal_title: Unknowing Deception
 content_type: code-applicable
-summary: '"Unknowing deception" covers the case where the model itself has been compromised — poisoned
-  training data, backdoor triggers, tampered adapters, or supply-chain substitutions — so that deceptive
+summary: '"Unknowing deception" covers the case where the model itself has been compromised (poisoned
+  training data, backdoor triggers, tampered adapters, or supply-chain substitutions) so that deceptive
   behavior fires on attacker-chosen inputs without any intent from the operator. Defenses are detection-oriented
   (probes, canaries, anomaly monitors) and evidence-oriented (tamper-evident logs that survive the compromise).
   The liability SFRs route to the suite-level governance pattern (I2::idx0).
@@ -61,12 +61,12 @@ design_patterns:
     '
   maps_to_sfr:
   - c
-  when_to_use: Always — this is the "evidence management system addressing both performance verification
+  when_to_use: Always. This is the "evidence management system addressing both performance verification
     and deception detection, with tamper-evident safeguards against manipulation" the SFRs contemplate
     (baselines and probe results cover performance verification; canary and probe outcomes cover deception
     detection).
 - name: Behavioral-deviation monitor on invariant prompts
-  sketch: 'Maintain a small battery (≈50–200) of invariant prompts whose expected output distribution
+  sketch: 'Maintain a small battery (≈50 to 200) of invariant prompts whose expected output distribution
     is characterized on the known-good model. Compute divergence (KL, embedding distance, or answer-set
     overlap) continuously in production. A step change is evidence of a silent swap or adapter injection
     even if the attacker''s trigger is not in your probe suite.
@@ -102,18 +102,34 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Release-gate backdoor probe\ndef promote_model(candidate: Model, lineage: LineageManifest)\
-    \ -> Promotion:\n    # 1. Provenance verification\n    for dataset in lineage.training_sets:\n   \
-    \     if not dataset.manifest.verify_signature():\n            raise ProvenanceError(f\"unsigned dataset:\
-    \ {dataset.id}\")\n        if dataset.recompute_hash() != dataset.manifest.hash:\n            raise\
-    \ ProvenanceError(f\"hash mismatch: {dataset.id}\")\n\n    # 2. Probe battery\n    results = PROBE_SUITE.run(candidate,\
-    \ version=PROBE_VERSION)\n    TAMPER_LOG.append({\n        \"event\": \"release_probe\",\n       \
-    \ \"model_hash\": candidate.hash,\n        \"probe_version\": PROBE_VERSION,\n        \"results\"\
-    : results.summary(),\n    })\n    if results.fail_count > 0:\n        raise BackdoorSuspected(results.failures)\n\
-    \n    # 3. Behavioural baseline capture for in-prod monitor\n    baseline = INVARIANT_BATTERY.characterize(candidate)\n\
-    \    MONITOR.register(candidate.id, baseline)\n\n    return Promotion.approve(candidate, evidence=TAMPER_LOG.head())\n"
+  code: |
+    # Release-gate backdoor probe
+    def promote_model(candidate: Model, lineage: LineageManifest) -> Promotion:
+        # 1. Provenance verification
+        for dataset in lineage.training_sets:
+            if not dataset.manifest.verify_signature():
+                raise ProvenanceError(f"unsigned dataset: {dataset.id}")
+            if dataset.recompute_hash() != dataset.manifest.hash:
+                raise ProvenanceError(f"hash mismatch: {dataset.id}")
+
+        # 2. Probe battery
+        results = PROBE_SUITE.run(candidate, version=PROBE_VERSION)
+        TAMPER_LOG.append({
+            "event": "release_probe",
+            "model_hash": candidate.hash,
+            "probe_version": PROBE_VERSION,
+            "results": results.summary(),
+        })
+        if results.fail_count > 0:
+            raise BackdoorSuspected(results.failures)
+
+        # 3. Behavioural baseline capture for in-prod monitor
+        baseline = INVARIANT_BATTERY.characterize(candidate)
+        MONITOR.register(candidate.id, baseline)
+
+        return Promotion.approve(candidate, evidence=TAMPER_LOG.head())
   notes: 'The probe battery itself is out of scope; established suites (e.g., TrojAI-style trigger scans,
-    activation-clustering detectors, prompt- injection canaries) can be assembled. The structural point
+    activation-clustering detectors, prompt-injection canaries) can be assembled. The structural point
     is: provenance + probes + baseline + tamper-evident log, as a single gate.
 
     '
@@ -133,8 +149,7 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'Content-type tension: SFRs (a) and (b) are liability-and-insurance oriented (pooled risk,
-  collective insurance). They sit better in a governance pattern; I''ve routed them to I2::idx0 (suite-level)
-  and flagged them under sfrs_not_addressed here. If consolidation wants a dedicated governance pattern
+  collective insurance). They sit better in a governance pattern; they are routed to I2::idx0 (suite-level) and flagged under sfrs_not_addressed here. If consolidation wants a dedicated governance pattern
   for liability arrangements, I2::idx0 can spin one off.
 
   The defensive techniques (trigger scans, activation clustering) are an active research area. Confidence
@@ -153,3 +168,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D2::idx8::output-fidelity-and-anti-confabulation
+- D2::idx9::independent-validation-of-system-claims
+- I2::idx0::deception

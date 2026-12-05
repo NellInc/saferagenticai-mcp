@@ -9,8 +9,7 @@ summary: >
   An agent whose goal-decomposition code can be forked, copied, or
   partially duplicated into a test build is an alignment escape hatch.
   This subgoal asks for controls that prevent the goal-pursuing
-  subsystems from running outside the approved alignment surface — no
-  forks without full safeguards, no off-label public deployments, no
+  subsystems from running outside the approved alignment surface: no forks without full safeguards, no off-label public deployments, no
   test variants that strip the safety machinery. The enforcement
   mechanism is signed-build attestation and runtime capability binding,
   not policy-only "please don't."
@@ -36,7 +35,7 @@ design_patterns:
       reward-policy binding, interpretability pipeline), (b) the build
       was produced from a known commit, (c) the signer is an authorized
       release principal. Runtime refuses to load components whose
-      manifest fails verification. Verification fails closed — a
+      manifest fails verification. Verification fails closed; a
       signature service outage does not become a tacit permit.
     maps_to_sfr: [a]
     when_to_use: Any binary or container image that contains
@@ -51,7 +50,7 @@ design_patterns:
       flag explicitly names a test context, and builds with that flag
       active cannot be signed for production distribution.
     maps_to_sfr: [a]
-    when_to_use: Always — the check belongs at the module boundary, not
+    when_to_use: Always. The check belongs at the module boundary, not
       at the application layer above it.
 
   - name: Distribution-channel separation for non-production variants
@@ -120,7 +119,7 @@ anti_patterns:
     why_wrong: >
       Evaluation builds that reach users without warnings, telemetry,
       or alignment-reduction disclosure create an off-label deployment
-      surface the org cannot oversee — the exact scenario the subgoal
+      surface the org cannot oversee, which is the exact scenario the subgoal
       description names.
 
   - name: Attestation registry that fails open
@@ -201,8 +200,8 @@ evidence_production:
 
   - evidence_numeral: II
     how_to_produce: >
-      Emit structured runtime logs from each control in use: signed-
-      build verification outcomes (accepted/rejected with manifest
+      Emit structured runtime logs from each control in use:
+      signed-build verification outcomes (accepted/rejected with manifest
       hash), capability-binding initializations (surface components
       attached, missing-component refusals), periodic attestations
       received by the registry, registry sweeps and their outcomes.
@@ -229,7 +228,7 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: >
-  SFR-a is broad — "safeguards ... to prevent and prohibit ... forked
+  SFR-a is broad: "safeguards ... to prevent and prohibit ... forked
   or partially duplicated without requisite alignments." This pattern
   reads the "prevent and prohibit" language as requiring mechanism,
   not policy, and leans on signed builds, capability binding, and
@@ -242,11 +241,11 @@ review_notes: >
   prescribe for all shapes. Cross-suite dependencies to flag for
   consolidation: D3 Security provides the primitives this subgoal
   depends on (key management, signing infrastructure, attestation
-  transport, isolation mechanisms); I1 Race Dynamics is relevant
+  transport, isolation mechanisms); I1.3 Race Dynamics and Competition is relevant
   where adversarial or competitive forks are the threat model; D9
   Responsible Governance is relevant where forks raise licensing or
-  regulatory obligations. Within-suite refs are kept to transparency-
-  of-goals (idx1), goal-adjustability (idx2), and goal-drift (idx9)
+  regulatory obligations. Within-suite refs are kept to
+  transparency-of-goals (idx1), goal-adjustability (idx2), and goal-drift (idx9)
   because unauthorized variants typically surface as drift or
   opacity first.
 

@@ -6,7 +6,7 @@ suite_id: I4
 suite_title: Frontier Uncertainty
 subgoal_title: Research Transparency and Knowledge Sharing
 content_type: ecosystem
-summary: 'Frontier uncertainty is reduced faster when organizations share what they learn — especially
+summary: 'Frontier uncertainty is reduced faster when organizations share what they learn, especially
   evaluation methodology, capability-surprise postmortems, and safety-relevant negative results. The framework
   asks for substantive, externally-verifiable knowledge-sharing posture: open-by-default where safe, responsible-disclosure
   where not, and credit for the reader''s time through accessible formats.
@@ -47,7 +47,7 @@ stakeholders:
   - a
   - b
 - name: Capability-surprise registry (industry-wide)
-  engagement_channel: 'Contribute to — and where absent, help convene — a shared industry-wide capability-surprise
+  engagement_channel: 'Contribute to (and where absent, help convene) a shared industry-wide capability-surprise
     registry: structured disclosures of observed emergent capabilities with reproducibility hints, dangerous-capability
     thresholds crossed, evaluation gaps exposed. Coordinate disclosure timing to enable responsible response
     across labs.
@@ -74,8 +74,8 @@ stakeholders:
   maps_to_sfr:
   - a
 - name: Policymakers and general public
-  engagement_channel: 'Accessible-format summaries of safety-relevant findings: plain- language briefings, policy-oriented
-    synthesis documents, reproducible case examples. Not marketing — published findings that name limitations
+  engagement_channel: 'Accessible-format summaries of safety-relevant findings: plain-language briefings, policy-oriented
+    synthesis documents, reproducible case examples. Not marketing: published findings that name limitations
     and residual uncertainties.
 
     '
@@ -83,7 +83,7 @@ stakeholders:
   - b
 engagement_modes:
 - mode: Frontier Model Forum and equivalent pre-deployment coordination venues
-- mode: 'AISI network — US, UK, EU AI Office, Singapore, Japan, Canada'
+- mode: 'AISI network: US, UK, EU AI Office, Singapore, Japan, Canada'
 - mode: MLCommons for shared benchmarks
 - mode: 'Partnership on AI (safety, transparency working groups)'
 - mode: 'ArXiv, OpenReview, and conference venues with reproducibility tracks (NeurIPS, ICML, ICLR, FAccT, AIES)'
@@ -94,14 +94,14 @@ evidence_production:
 - evidence_numeral: I
   how_to_produce: 'Publish the org''s open-access and data-sharing policy. Maintain a collaborative-research
     register: named partners, scope, duration, joint outputs. Cross-institution/interdisciplinary collaboration
-    records — not just co-authorship counts but evidence of substantive exchange (shared protocols, joint
+    records showing substantive exchange beyond co-authorship counts (shared protocols, joint
     evaluations, data covenants).
 
     '
 - evidence_numeral: II
   how_to_produce: 'Responsible-reporting guidelines: the org''s policy on what gets published, what gets
     disclosed privately, what gets withheld, and the review process for each. Include sensitive-info taxonomy
-    with worked examples. Accessibility standards documented: plain- language summary requirements, language
+    with worked examples. Accessibility standards documented: plain-language summary requirements, language
     availability commitments, format accessibility (screen-reader compatibility, etc.).
 
     '
@@ -122,17 +122,17 @@ evidence_production:
 confidence: low
 review_status: generated_draft
 evidence_maturity: established
-review_notes: "Research transparency at the frontier sits on an unresolved tension: openness accelerates\
-  \ collective safety work AND can accelerate capability diffusion. The pattern leans on structured mechanisms\
-  \ (sensitive-info taxonomy, responsible-disclosure protocols, capability-surprise registry) rather than\
-  \ a blanket stance. Sharpenings:\n  (1) Capability-surprise registry as an industry-wide artifact —\n\
-  \      the framework's \"novel substrate risks\" language (from I4\n      suite description) suggests\
-  \ a shared registry is the\n      frontier-uncertainty-specific knowledge commons.\n  (2) Pre-deployment\
-  \ coordination with peer labs — pattern flags this\n      as substantively different from post-publication\
-  \ sharing.\n  (3) Evidence IV (public communication) risks becoming marketing;\n      pattern emphasizes\
-  \ limitations and residual uncertainty as\n      markers of genuine transparency.\nCross-suite: I7 Imbalance\
-  \ (shared compute, shared data, shared evaluation methodology overlap), D3 Security (responsible-disclosure\
-  \ taxonomy), I1 Opaque Agency (transparency is the ecosystem-level counter).\n"
+review_notes: |
+  Research transparency at the frontier sits on an unresolved tension: openness accelerates collective safety work AND can accelerate capability diffusion. The pattern leans on structured mechanisms (sensitive-info taxonomy, responsible-disclosure protocols, capability-surprise registry) rather than a blanket stance. Sharpenings:
+    (1) Capability-surprise registry as an industry-wide artifact: the framework's "novel substrate risks" language (from I4
+        suite description) suggests a shared registry is the
+        frontier-uncertainty-specific knowledge commons.
+    (2) Pre-deployment coordination with peer labs: pattern flags this
+        as substantively different from post-publication sharing.
+    (3) Evidence IV (public communication) risks becoming marketing;
+        pattern emphasizes limitations and residual uncertainty as
+        markers of genuine transparency.
+  Cross-suite: I7 Imbalance (shared compute, shared data, shared evaluation methodology overlap), D3 Security (responsible-disclosure taxonomy), I1 Opaque Agency (transparency is the ecosystem-level counter).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

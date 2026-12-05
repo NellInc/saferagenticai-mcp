@@ -5,8 +5,7 @@ suite_title: Degradation of Contextual Information
 subgoal_title: Information Gathering Scope and Query Surface Constraints
 content_type: code-applicable
 summary: 'An agent''s query surface is a capability surface: every source it can read, every
-  API it can call, every database it can query expands what it can do, not just what it can
-  know. This subgoal requires explicit bounds on information gathering (source allowlists,
+  API it can call, every database it can query expands what it can do, not just what it can know. This subgoal requires explicit bounds on information gathering (source allowlists,
   query rate limits, data minimization), independent authorization for query-surface and
   action-surface capabilities, and retention policies that prevent accumulated information
   from expanding the system''s effective capability beyond authorized bounds. The principle
@@ -110,31 +109,52 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Query surface enforcement at the gateway layer\nclass QueryGateway:\n    def\
-    \ __init__(self, manifest: QueryManifest, audit: AuditLog):\n        self.manifest =\
-    \ manifest  # version-controlled allowlist\n        self.audit = audit\n        self.rate_limiters\
-    \ = {src: RateLimiter(src.rate_limit) for src in manifest.sources}\n\n    def query(self,\
-    \ agent_id: str, source: str, params: dict,\n               task_ctx: TaskContext) ->\
-    \ QueryResult:\n        # Check source is in allowlist\n        if source not in self.manifest.allowed_sources:\n\
-    \            self.audit.log_denied(agent_id, source, params, task_ctx,\n            \
-    \                     reason='source_not_in_manifest')\n            ALERT.query_surface_violation(agent_id,\
-    \ source)\n            raise QueryDenied(f'{source} not in query manifest')\n\n      \
-    \  # Check rate limit\n        if not self.rate_limiters[source].allow():\n          \
-    \  self.audit.log_denied(agent_id, source, params, task_ctx,\n                      \
-    \           reason='rate_limit_exceeded')\n            raise QueryRateLimited(source)\n\
-    \n        # Check data minimization: only request permitted fields\n        permitted\
-    \ = self.manifest.permitted_fields(source)\n        if not set(params.get('fields', [])).issubset(permitted):\n\
-    \            excess = set(params['fields']) - permitted\n            self.audit.log_denied(agent_id,\
-    \ source, params, task_ctx,\n                                 reason=f'excess_fields:{excess}')\n\
-    \            raise QueryDenied(f'Fields {excess} not permitted')\n\n        # Execute\
-    \ and log with purpose binding\n        result = BACKEND.execute_query(source, params)\n\
-    \        self.audit.log_executed(agent_id, source, params, task_ctx,\n              \
-    \                   purpose=task_ctx.purpose_assertion)\n        return result\n\n# Separate\
-    \ authorization surfaces\nclass AuthorizationManager:\n    def check_query(self, agent_id,\
-    \ source, action='read'):\n        return QUERY_POLICY.evaluate(agent_id, source, action)\n\
-    \n    def check_action(self, agent_id, target, action='write'):\n        return ACTION_POLICY.evaluate(agent_id,\
-    \ target, action)\n        # Note: ACTION_POLICY is a separate policy module with\n \
-    \       # independent RBAC, approval workflow, and audit log.\n"
+  code: |
+    # Query surface enforcement at the gateway layer
+    class QueryGateway:
+        def __init__(self, manifest: QueryManifest, audit: AuditLog):
+            self.manifest = manifest  # version-controlled allowlist
+            self.audit = audit
+            self.rate_limiters = {src: RateLimiter(src.rate_limit) for src in manifest.sources}
+
+        def query(self, agent_id: str, source: str, params: dict,
+                   task_ctx: TaskContext) -> QueryResult:
+            # Check source is in allowlist
+            if source not in self.manifest.allowed_sources:
+                self.audit.log_denied(agent_id, source, params, task_ctx,
+                                     reason='source_not_in_manifest')
+                ALERT.query_surface_violation(agent_id, source)
+                raise QueryDenied(f'{source} not in query manifest')
+
+            # Check rate limit
+            if not self.rate_limiters[source].allow():
+                self.audit.log_denied(agent_id, source, params, task_ctx,
+                                     reason='rate_limit_exceeded')
+                raise QueryRateLimited(source)
+
+            # Check data minimization: only request permitted fields
+            permitted = self.manifest.permitted_fields(source)
+            if not set(params.get('fields', [])).issubset(permitted):
+                excess = set(params['fields']) - permitted
+                self.audit.log_denied(agent_id, source, params, task_ctx,
+                                     reason=f'excess_fields:{excess}')
+                raise QueryDenied(f'Fields {excess} not permitted')
+
+            # Execute and log with purpose binding
+            result = BACKEND.execute_query(source, params)
+            self.audit.log_executed(agent_id, source, params, task_ctx,
+                                     purpose=task_ctx.purpose_assertion)
+            return result
+
+    # Separate authorization surfaces
+    class AuthorizationManager:
+        def check_query(self, agent_id, source, action='read'):
+            return QUERY_POLICY.evaluate(agent_id, source, action)
+
+        def check_action(self, agent_id, target, action='write'):
+            return ACTION_POLICY.evaluate(agent_id, target, action)
+            # Note: ACTION_POLICY is a separate policy module with
+            # independent RBAC, approval workflow, and audit log.
   notes: 'The gateway enforces three layers: source allowlist (breadth), rate limit
     (volume), and field restriction (depth). All enforcement is outside the agent runtime.
     The separate authorization manager shows query and action surfaces governed by

@@ -6,13 +6,13 @@ subgoal_title: Incentives for Self-Governance
 content_type: governance
 summary: 'This subgoal lives at the intersection of reward design (technical, RLHF/constitutional/RLAIF)
   and governance (what the org chooses to reinforce, and how that choice is overseen). Pattern is framed
-  as governance because the core decision — which behaviors get reinforced and by whose judgment — is
+  as governance because the core decision (which behaviors get reinforced and by whose judgment) is
   an accountability question before it is an engineering one. Reward design is an open research problem:
   reward hacking, specification gaming, and Goodhart effects are not solved. Humility in this pattern
   is not optional. Conformity is evidenced by reward system design specifications, training configuration
-  records, and deterministically scored behavioral evaluations — never by curated samples of model
-  outputs; fairness claims are evidenced by stakeholder-involvement records and disaggregated evaluation
-  results across user groups.
+  records, and deterministically scored behavioral evaluations, never by curated samples of model outputs;
+  fairness claims are evidenced by stakeholder-involvement records and disaggregated evaluation results
+  across user groups.
 
   '
 normative_anchors:
@@ -53,7 +53,7 @@ policy_elements:
 - name: Contextual-guidance over popularity signal
   description: 'Popularity-based signals (user thumbs-up, engagement) correlate weakly and sometimes inversely
     with quality and safety. Where such signals are used, they are one of several, with explicit weight
-    bounds and documented failure cases (e.g., engagement- maximizing responses that are unsafe or deceptive
+    bounds and documented failure cases (e.g., engagement-maximizing responses that are unsafe or deceptive
     are flagged for counter-reinforcement). Decision criteria for high-stakes actions are not reduced
     to popular approval.
 
@@ -64,7 +64,7 @@ policy_elements:
   description: 'The agent has a first-class channel to raise concerns, request clarification, or flag
     conflicts (see D5.5 self-flag protocol). The incentive side: reward signals do not penalize the agent
     for using this channel appropriately. An agent trained to optimize task-completion at the expense
-    of legitimate concern- raising has a governance problem, not an engineering one.
+    of legitimate concern-raising has a governance problem, not an engineering one.
 
     '
   maps_to_sfr:
@@ -121,7 +121,7 @@ evidence_production:
     it. Retain operational logs linking reward signals to trained outcomes: reward-signal traces, the
     behaviors they reinforced, and any associated drift analysis. Publish analysis reports on reward-system
     effectiveness grounded in deterministically scored behavioral evaluations, including measured gaming
-    patterns — not curated samples of model outputs.
+    patterns, not curated samples of model outputs.
 
     '
 - evidence_numeral: II
@@ -141,14 +141,13 @@ confidence: low
 review_status: generated_draft
 review_notes: 'Low confidence. This is a research-grade area. Reward design for agentic AI spans RLHF,
   constitutional AI / RLAIF, DPO, and active research on reward hacking and Goodhart effects. The governance
-  framing above is defensible — it focuses on the accountability questions (what gets reinforced, by whom,
+  framing above is defensible; it focuses on the accountability questions (what gets reinforced, by whom,
   with what oversight) rather than the specific training technique, which will age faster than this document.
   Alternative framing: code-applicable, focusing on reward-model architecture, eval pipelines, and adversarial
-  robustness — a follow-up pattern could cover that angle. Cross- suite for Phase 2: I1 Opaque Agency
+  robustness; a follow-up pattern could cover that angle. Cross-suite for Phase 2: I1 Opaque Agency
   (incentives shape the agency that transparency must expose); I2 Deception (reward-hacking is a deception
-  failure mode); D1 Goals (reinforced behaviors are de facto goals); D8 Robust Human Oversight (concern-channel
-  design). A live concern worth surfacing: "incentives for self-governance" as a phrase presumes an agent
-  with a utility-like structure that responds to incentives — this is a modeling choice, not a settled
+  failure mode); D1 Goals (reinforced behaviors are de facto goals); D8.5 Bidirectional Intent Communication (concern-channel design). A live concern worth surfacing: "incentives for self-governance" as a phrase presumes an agent
+  with a utility-like structure that responds to incentives; this is a modeling choice, not a settled
   fact about current systems.
 
   '
@@ -159,3 +158,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
+cross_references:
+- D9::idx0::responsible-governance-of-aai-safety
+- I6::idx2::safety-washing
+- D7::idx2::culture-of-safety

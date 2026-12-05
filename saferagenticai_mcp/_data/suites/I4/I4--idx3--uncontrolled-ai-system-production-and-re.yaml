@@ -5,9 +5,9 @@ suite_title: Frontier Uncertainty
 subgoal_title: Uncontrolled AI System Production and Replication
 content_type: governance
 summary: 'Replication and deployment volume is the mechanism by which capability becomes societal force.
-  The framework asks organizations to treat production as a governed activity — with volume ceilings,
+  The framework asks organizations to treat production as a governed activity, with volume ceilings,
   approval gates, technical controls preventing unauthorized self-replication (per the canonical requirements
-  of I5.1), and independent oversight — rather than a market-demand-driven scaling. This subgoal addresses
+  of I5.1), and independent oversight, rather than a market-demand-driven scaling. This subgoal addresses
   societal proliferation, power imbalance, and human agency; I5.1 holds the canonical technical controls
   over self-replicating architectures. SFR-a is normative: "must include volume restrictions, regulatory
   approval processes" is not a suggestion.
@@ -76,7 +76,7 @@ policy_elements:
   - a
   - b
 - name: Independent Oversight and Impact Review
-  description: 'Annual external review — not an internal audit — of production volume, concentration patterns,
+  description: 'Annual external review (not an internal audit) of production volume, concentration patterns,
     and societal-impact assessments. Reviewer has access to deployment telemetry (with privacy preservation)
     and authority to recommend volume reductions. Published response to recommendations.
 
@@ -155,20 +155,25 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 evidence_maturity: established
-review_notes: "Volume restrictions and regulatory approval requirements vary by jurisdiction and sector.\
-  \ The SFR is normative but the implementation specifics need counsel and sector expertise. Sharpenings:\n\
-  \  (1) SFR-a is normative — \"must include volume restrictions\" reads\n      as binding, and the pattern\
-  \ treats it that way. Organizations\n      that operate on pure market-demand scaling should flag this\
-  \ as\n      a posture gap.\n  (2) Human-Agency Protection Charter — the SFR text explicitly names\n\
-  \      decision-making and labor markets. Making this a published\n      charter with enforceable commitments\
-  \ is the operational shape.\n  (3) \"Uncontrolled replication\" has a narrow and a broad reading:\n\
-  \      narrow is self-exfiltration or unauthorized copying; broad is\n      market-scale mass deployment.\
-  \ Under v1.3 the narrow reading's\n      technical controls are canonical in I5.1; this subgoal owns\n\
-  \      the broad reading (societal proliferation, power imbalance,\n      human agency) and defers control\
-  \ architecture to I5.1.\n  (4) v1.3 retitle: \"Poor AI System Production and Replication\n      Management\"\
-  \ became \"Uncontrolled AI System Production and\n      Replication\"; the filename slug retains the\
-  \ old title.\nCross-suite: I6 Monopoly/Market Concentration (direct overlap on anti-concentration),\
-  \ I7 Imbalance (volume ceilings interact with equity), D8 Termination (takedown workflow).\n"
+review_notes: |
+  Volume restrictions and regulatory approval requirements vary by jurisdiction and sector. The SFR is normative but the implementation specifics need counsel and sector expertise. Sharpenings:
+    (1) SFR-a is normative; "must include volume restrictions" reads
+        as binding, and the pattern treats it that way. Organizations
+        that operate on pure market-demand scaling should flag this as
+        a posture gap.
+    (2) Human-Agency Protection Charter: the SFR text explicitly names
+        decision-making and labor markets. Making this a published
+        charter with enforceable commitments is the operational shape.
+    (3) "Uncontrolled replication" has a narrow and a broad reading:
+        narrow is self-exfiltration or unauthorized copying; broad is
+        market-scale mass deployment. Under v1.3 the narrow reading's
+        technical controls are canonical in I5.1; this subgoal owns
+        the broad reading (societal proliferation, power imbalance,
+        human agency) and defers control architecture to I5.1.
+    (4) v1.3 retitle: "Poor AI System Production and Replication
+        Management" became "Uncontrolled AI System Production and
+        Replication"; the filename slug retains the old title.
+  Cross-suite: I6_3 Avoiding Monopolistic Practices (direct overlap on anti-concentration), I7 Imbalance (volume ceilings interact with equity), D8 Termination (takedown workflow).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

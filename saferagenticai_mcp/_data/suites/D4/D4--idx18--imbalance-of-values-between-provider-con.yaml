@@ -1,13 +1,12 @@
 id: D4::idx18::imbalance-of-values-between-provider-con
-display_id: "D4_9"
+display_id: D4_9
 suite_id: D4
 suite_title: Value Alignment
 subgoal_title: Imbalance of Values between Provider & Consumer
 content_type: governance
 summary: 'Every deployed agent carries both provider values (what the organization will not do regardless
-  of request) and user values (what the user wants the agent to do on their behalf). Left implicit, provider
-  values tend to creep — expanding to cover commercial preferences, not only non-negotiable commitments
-  — and user values tend to be overridden without disclosure. This subgoal is a governance artifact: name
+  of request) and user values (what the user wants the agent to do on their behalf). Left implicit, provider values tend to creep (expanding beyond non-negotiable commitments to cover
+  commercial preferences) and user values tend to be overridden without disclosure. This subgoal is a governance artifact: name
   the non-negotiable provider values publicly, document the balancing policy, establish detection of excessive
   imbalance, and commit to a transparency cadence that the provider cannot quietly drift out of.
 
@@ -30,8 +29,7 @@ cross_references:
 - D4::idx16::conflictual-contextual-values
 policy_elements:
 - name: Non-Negotiable Provider Values Register
-  description: 'Public, versioned register of the provider''s non-negotiable values — behaviors the system
-    will refuse regardless of user request. Each entry includes: the value name, scope (global or per-deployment),
+  description: 'Public, versioned register of the provider''s non-negotiable values: behaviors the system will refuse regardless of user request. Each entry includes: the value name, scope (global or per-deployment),
     operational behavior (hard refusal, scope reduction, escalation), justification (Floor-value anchor,
     legal obligation, published policy commitment, contractual), and challenge pathway (how a user or
     affected party can contest the inclusion). Entries that are *not* Floor-anchored require stronger
@@ -54,9 +52,9 @@ policy_elements:
   - b
 - name: Lifecycle value-tracking
   description: 'Record value-set evolution across the system lifecycle: each deployment has a stamped
-    (provider-values-version × user- values-defaults-version) pair that is logged on every interaction.
-    Over time, this shows whether provider values are expanding, contracting, or stable; whether user-
-    accommodation has shrunk; and whether deployments in specific markets quietly carry different value
+    (provider-values-version × user-values-defaults-version) pair that is logged on every interaction.
+    Over time, this shows whether provider values are expanding, contracting, or stable; whether
+    user-accommodation has shrunk; and whether deployments in specific markets quietly carry different value
     sets than the public register claims. Surfaced in quarterly report.
 
     '
@@ -65,16 +63,16 @@ policy_elements:
 - name: Imbalance Detection and Remediation
   description: 'Quantitative signals for imbalance: user-override-declined rate, provider-refusal rate
     on non-Floor entries, friction complaints, withdrawal rates correlated with specific refusal classes.
-    Detection thresholds are the documented tolerance criteria, defined per Evidence II. When signals exceed
-    those thresholds, the Ethics Board reviews whether provider-value scope has expanded
-    beyond justification, or user-value accommodation has shrunk without authorization. Outcomes include
-    register revision, user disclosure updates, or (rarely) user-value expansion.
+    Detection thresholds are the documented tolerance criteria, defined per Evidence II. When signals
+    exceed those thresholds, the Ethics Board reviews whether provider-value scope has expanded beyond
+    justification, or user-value accommodation has shrunk without authorization. Outcomes include register
+    revision, user disclosure updates, or (rarely) user-value expansion.
 
     '
   maps_to_sfr:
   - c
 - name: Independent User-Value Advocacy
-  description: 'A function — internal ombudsperson or external-facing review board — whose role is to
+  description: 'A function (internal ombudsperson or external-facing review board) whose role is to
     argue the user-value side of imbalance questions against provider/legal/commercial interests. Without
     this counter-role, imbalance reviews systematically favor the party running them. Authority includes
     requiring Ethics Board review of disputed imbalance cases.
@@ -157,18 +155,17 @@ review_notes: 'Content-type decision: governance. The subgoal is fundamentally a
   commitment. Code components (imbalance signal collection, value-stamp logging) are instrumentation for
   the policy frame.
 
-  Honest tension: many "non-negotiable provider values" in real deployments are in fact commercial policies
+  Honest tension: many of a provider''s "non-negotiable values" in real deployments are in fact commercial policies
   dressed as values (e.g., "we do not discuss competitor products"). The pattern deliberately creates
   friction against this: non-Floor entries require annual re-ratification and justification. Orgs may
-  resist this as onerous. The framework intent — the word "non-negotiable" — supports the strictness.
+  resist this as onerous. The framework intent (the word "non-negotiable") supports the strictness.
 
   Independent user-value advocate role is the most load-bearing novel element. Without it, imbalance reviews
   asymmetrically favor the provider. Whether this role has a named equivalent in other framework suites
   (close to D9 governance ombudsperson, but with a specific value-side scope) is an open question.
 
-  Cross-suite (for consolidation): D4.6 Universal Moral Foundations (Floor is the uncrossable line); D4.8̲
-  Non-transparent Value Framework (the public Register is part of the multi-audience representation);
-  D4.7̲ Conflictual Values (imbalance is a structural conflict class); D9 Governance and D5 Transparency
+  Cross-suite (for consolidation): D4.6 Universal Moral Foundations (Floor is the uncrossable line); D4_2 Non-transparent Value Framework (the public Register is part of the multi-audience representation);
+  D4_7 Conflictual Values (imbalance is a structural conflict class); D9 Governance and D5 Transparency
   for the public-reporting commitment; I7 Imbalance for the inhibitor-side framing.
 
   '

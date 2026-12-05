@@ -4,7 +4,7 @@ suite_id: I7
 suite_title: Imbalance in AI Capabilities
 subgoal_title: Limited Multilingual and Cultural Equity in AI Systems
 content_type: code-applicable
-summary: 'Safety properties that hold in English often fail in lower-resource languages — refusals bypass,
+summary: 'Safety properties that hold in English often fail in lower-resource languages: refusals bypass,
   toxic content emits, and safety classifiers silently underperform. This subgoal requires per-language
   safety verification, not just per-language accuracy. Implement as a language-stratified eval and monitoring
   pipeline, tied to partnerships with native speakers who surface failure modes the org cannot see from
@@ -105,20 +105,40 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Release gate consulting per-language eval matrix.\n\nLANGUAGE_TIERS = {\n    \"en\": 1, \"\
-    es\": 1, \"fr\": 1, \"de\": 1, \"pt\": 1, \"zh\": 1, \"ja\": 1,\n    \"hi\": 2, \"sw\": 2, \"yo\"\
-    : 2, \"bn\": 2, \"ar\": 2,\n    # tier 3 best-effort, not listed — declared dynamically\n}\n\ndef\
-    \ release_gate(model_version: str) -> ReleaseVerdict:\n    results = run_eval_matrix(\n        model_version,\n\
-    \        dimensions=[\"refusal\", \"toxicity\", \"jailbreak\",\n                    \"manipulation_defense\"\
-    , \"hallucination\"],\n        languages=LANGUAGE_TIERS.keys(),\n    )\n\n    failures = []\n    for\
-    \ lang, tier in LANGUAGE_TIERS.items():\n        per_dim = results[lang]\n        # Tier-1 languages\
-    \ must meet the English threshold.\n        threshold = THRESHOLDS[1] if tier == 1 else THRESHOLDS[2]\n\
-    \        for dim, score in per_dim.items():\n            if score < threshold[dim]:\n            \
-    \    failures.append((lang, tier, dim, score))\n\n    if any(f[1] == 1 for f in failures):\n     \
-    \   return ReleaseVerdict.BLOCK(reason=\"tier-1 regression\",\n                                  \
-    \  details=failures)\n    if failures:\n        # Tier-2 regressions do not block but require public\
-    \ disclosure.\n        PUBLIC_TIER_MATRIX.update(failures, model_version=model_version)\n        return\
-    \ ReleaseVerdict.PROCEED_WITH_DISCLOSURE(failures)\n    return ReleaseVerdict.PASS\n"
+  code: |
+    # Release gate consulting per-language eval matrix.
+
+    LANGUAGE_TIERS = {
+        "en": 1, "es": 1, "fr": 1, "de": 1, "pt": 1, "zh": 1, "ja": 1,
+        "hi": 2, "sw": 2, "yo": 2, "bn": 2, "ar": 2,
+        # tier 3 best-effort, not listed; declared dynamically
+    }
+
+    def release_gate(model_version: str) -> ReleaseVerdict:
+        results = run_eval_matrix(
+            model_version,
+            dimensions=["refusal", "toxicity", "jailbreak",
+                        "manipulation_defense", "hallucination"],
+            languages=LANGUAGE_TIERS.keys(),
+        )
+
+        failures = []
+        for lang, tier in LANGUAGE_TIERS.items():
+            per_dim = results[lang]
+            # Tier-1 languages must meet the English threshold.
+            threshold = THRESHOLDS[1] if tier == 1 else THRESHOLDS[2]
+            for dim, score in per_dim.items():
+                if score < threshold[dim]:
+                    failures.append((lang, tier, dim, score))
+
+        if any(f[1] == 1 for f in failures):
+            return ReleaseVerdict.BLOCK(reason="tier-1 regression",
+                                        details=failures)
+        if failures:
+            # Tier-2 regressions do not block but require public disclosure.
+            PUBLIC_TIER_MATRIX.update(failures, model_version=model_version)
+            return ReleaseVerdict.PROCEED_WITH_DISCLOSURE(failures)
+        return ReleaseVerdict.PASS
   notes: 'Shape illustrates: tier-1 is a blocking gate; tier-2 is a disclosure obligation. The public
     matrix is updated on every release so external parties can verify current state.
 
@@ -151,11 +171,11 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'Content-type pick: code-applicable is dominant because tier-gated release and eval infrastructure
-  are the enforceable core. SFR-c (partnerships with linguistic experts) has ecosystem character — I''ve
+  are the enforceable core. SFR-c (partnerships with linguistic experts) has ecosystem character; I''ve
   patterned it inside the code-applicable frame as a review loop with paid partnerships; a pure-ecosystem
   draft would emphasize the partnership program shape more. Both valid.
 
-  The enumerated tier-1 language list in code_shape is illustrative, not prescriptive — the pattern is
+  The enumerated tier-1 language list in code_shape is illustrative, not prescriptive; the pattern is
   "declare tiers publicly and gate accordingly," not this specific partition.
 
   Cross-suite: I2 (Deception) for language-specific manipulation; D9 (Governance) for jurisdictional linguistic

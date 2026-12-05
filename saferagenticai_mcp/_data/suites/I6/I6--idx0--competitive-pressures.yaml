@@ -1,5 +1,5 @@
 id: I6::idx0::competitive-pressures
-display_id: "G6"
+display_id: G6
 is_underlined_variant: true
 suite_id: I6
 suite_title: Competitive Pressures
@@ -8,7 +8,7 @@ content_type: governance
 summary: 'Competitive pressure is where every other safety commitment is tested. This overarching subgoal
   asks the organization to install structural defences against its own bad incentives: a competitive-pressure
   override register, investor and market-pressure attestations, technology-maturity gating, and a board-level
-  pause authority. The pattern expects durable artifacts — registers, attestations, RACI — not statements
+  pause authority. The pattern expects durable artifacts (registers, attestations, RACI), not statements
   of intent.
 
   '
@@ -31,8 +31,9 @@ normative_anchors:
   - VII
   - VIII
   - IX
+  - X
   sfrs_not_addressed: []
-  evidence_not_addressed: [X]
+  evidence_not_addressed: []
 cross_references:
 - I6::idx1::insufficient-transparency
 - I6::idx2::safety-washing
@@ -44,7 +45,7 @@ policy_elements:
     was relaxed, deferred, or overridden under competitive, market, or time-to-market pressure. Entry
     fields: decision, control affected, pressure cited, proposer, approver (must be board-risk-committee
     level or above), duration, compensating controls, review date, outcome. Reviewed at every board risk
-    committee meeting. Zero entries is a red flag, not a green one — either the register is unused (policy
+    committee meeting. Zero entries is a red flag, not a green one: either the register is unused (policy
     failure) or overrides are happening off-register (governance failure).
 
     '
@@ -53,8 +54,8 @@ policy_elements:
   - b
   - g
 - name: Stakeholder and Market Expectation Analysis
-  description: 'Documented methodology for surfacing and weighting stakeholder expectations — users, regulators,
-    investors, civil society, affected communities — against market pressure. Produces a written analysis
+  description: 'Documented methodology for surfacing and weighting stakeholder expectations (users, regulators,
+    investors, civil society, affected communities) against market pressure. Produces a written analysis
     reviewed annually and on material strategic change. Not a survey summary: an explicit framework for
     when stakeholder expectations override market pressure and when they do not, with named decision owners.
 
@@ -62,7 +63,7 @@ policy_elements:
   maps_to_sfr:
   - b
 - name: Competitive Landscape and Disruption Watch
-  description: 'Ongoing function — staff or retained analyst — producing a quarterly competitive-landscape
+  description: 'Ongoing function (staff or retained analyst) producing a quarterly competitive-landscape
     report covering peer capabilities, disruptive entrants, and known race-dynamic pressures (cf. I1).
     Distinct from business-development scanning; its purpose is to surface where competitive pressure
     is likely to create safety trade-offs the org should pre-empt rather than react to.
@@ -73,7 +74,7 @@ policy_elements:
 - name: Technology Maturity Gating
   description: 'Every capability shipped carries a recorded maturity designation (research / beta / GA)
     with explicit criteria. Beta/prototype technologies require additional approvals (safety lead + legal
-    counsel + product owner, signed) and an expiry date. No silent promotion to GA — a documented review
+    counsel + product owner, signed) and an expiry date. No silent promotion to GA; a documented review
     produces the transition.
 
     '
@@ -198,20 +199,23 @@ evidence_production:
     (if any override was invoked) the corresponding Override Register entry.
 
     '
+- evidence_numeral: X
+  how_to_produce: Commission independent adversarial testing or a red-team assessment of resistance to competitive pressure, using evidence of safety decisions that imposed business costs, with at least one test cycle run by evaluators independent of the development team. Retain the methodology, test cases, findings, and remediation records as the evidence package for item X.
 confidence: medium
 review_status: generated_draft
-review_notes: "This is the overarching I6 subgoal; much of what it asks for is elaborated in the sub-subgoals.\
-  \ The core framework-specific mechanism worth preserving is the **Competitive-Pressure Override Register**:\
-  \ a single place where every safety-for-speed trade is recorded, reviewed at board level. This is the\
-  \ direct hook for D3.0 competitive-pressure override (flagged in the suite brief). Cross-suite tensions:\n\
-  \  (1) D9 (Governance) owns the underlying RACI and compliance matrix;\n      I6 adds the competitive-pressure\
-  \ overlay. Consolidation should\n      decide whether the Override Register lives in D9 or I6 — I6 is\n\
-  \      the natural home because the *reason* for overriding is the\n      framework-specific driver.\n\
-  \  (2) I1 (Race Dynamics) overlaps with \"competitive landscape\" framing;\n      I6 should own organizational\
-  \ defences, I1 should own multi-org\n      race theory.\n  (3) D7 Sustained Safety Culture provides\
-  \ the behavioural substrate;\n      I6 provides the structural scaffolding.\nSFR-f (investor alignment)\
-  \ is operationally the hardest — investor VC reality may make attestations lightweight. Whether the\
-  \ pattern should be stronger (contractual safety covenants) or softer (disclosure-only) is an open question.\n"
+review_notes: |
+  This is the overarching I6 subgoal; much of what it asks for is elaborated in the sub-subgoals. The core framework-specific mechanism worth preserving is the **Competitive-Pressure Override Register**: a single place where every safety-for-speed trade is recorded, reviewed at board level. This is the direct hook for SFR-g's competitive-pressure override (maintaining integrity in the face of competitive pressures). Cross-suite tensions:
+    (1) D9 (Governance) owns the underlying RACI and compliance matrix;
+        I6 adds the competitive-pressure overlay. Consolidation should
+        decide whether the Override Register lives in D9 or I6; I6 is
+        the natural home because the *reason* for overriding is the
+        framework-specific driver.
+    (2) I1.3 (Race Dynamics and Competition) overlaps with "competitive landscape" framing;
+        I6 should own organizational defences, I1 should own multi-org
+        race theory.
+    (3) D7.2 Culture of Safety provides the behavioural substrate;
+        I6 provides the structural scaffolding.
+  SFR-f (investor alignment) is operationally the hardest; investor VC reality may make attestations lightweight. Whether the pattern should be stronger (contractual safety covenants) or softer (disclosure-only) is an open question.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

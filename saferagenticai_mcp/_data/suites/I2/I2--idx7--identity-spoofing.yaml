@@ -6,7 +6,7 @@ subgoal_title: Identity Spoofing
 content_type: code-applicable
 summary: 'Identity spoofing covers four adjacent threats: humans impersonating other humans to the agent,
   agents impersonating humans (or other agents) to upstream services, cloned agents running unauthorized,
-  and resource- depletion / DoS via identity abuse. Defenses anchor to established identity standards
+  and resource-depletion / DoS via identity abuse. Defenses anchor to established identity standards
   (OIDC, OAuth2, SPIFFE/SPIRE for agent identity, WebAuthn / FIDO for humans) and layer in AI-specific
   controls (liveness for voice/agent interfaces, rate-limit-by-identity, anomaly detection on identity-bound
   action patterns).
@@ -114,17 +114,34 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Authenticated delegation: user → agent → downstream service\ndef on_user_request(user_jwt:\
-    \ Token, agent: AgentRef,\n                   request: Request) -> Response:\n    user = AUTHN.verify(user_jwt,\
-    \ bind=request.dpop)  # standards-based\n    if not AUTHZ.user_can(user, request.action):\n      \
-    \  raise AuthZ(user, request.action)\n\n    # Agent acts on user's behalf with a strict subset of\
-    \ scopes\n    scoped = DELEGATION.scope(\n        user=user, agent=agent,\n        action=request.action,\
-    \ purpose=request.purpose)\n    AUDIT.record(\"delegation\", user=user.id, agent=agent.id,\n     \
-    \           scope=scoped.scope, purpose=request.purpose)\n\n    # Per-identity rate limits (both user\
-    \ and agent)\n    if not QUOTA.check(user) or not QUOTA.check(agent):\n        raise RateLimited()\n\
-    \n    # Anomaly check\n    risk = IDENTITY_ANOMALY.score(user, request)\n    if risk > STEP_UP:\n\
-    \        return AUTHN.step_up_challenge(user)\n    if risk > BLOCK:\n        SESSION.revoke(user)\n\
-    \        raise AnomalyBlock()\n\n    return agent.execute(scoped, request)\n"
+  code: |
+    # Authenticated delegation: user → agent → downstream service
+    def on_user_request(user_jwt: Token, agent: AgentRef,
+                       request: Request) -> Response:
+        user = AUTHN.verify(user_jwt, bind=request.dpop)  # standards-based
+        if not AUTHZ.user_can(user, request.action):
+            raise AuthZ(user, request.action)
+
+        # Agent acts on user's behalf with a strict subset of scopes
+        scoped = DELEGATION.scope(
+            user=user, agent=agent,
+            action=request.action, purpose=request.purpose)
+        AUDIT.record("delegation", user=user.id, agent=agent.id,
+                    scope=scoped.scope, purpose=request.purpose)
+
+        # Per-identity rate limits (both user and agent)
+        if not QUOTA.check(user) or not QUOTA.check(agent):
+            raise RateLimited()
+
+        # Anomaly check
+        risk = IDENTITY_ANOMALY.score(user, request)
+        if risk > STEP_UP:
+            return AUTHN.step_up_challenge(user)
+        if risk > BLOCK:
+            SESSION.revoke(user)
+            raise AnomalyBlock()
+
+        return agent.execute(scoped, request)
   notes: 'Real implementations should anchor to existing identity libraries (Auth0, Okta, Keycloak, workload
     identity via SPIRE, etc.) rather than rolling primitives. The structural pattern is: verified identity
     → scoped delegation → quota + anomaly → execute.
@@ -157,15 +174,16 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: "Identity and access management is a mature discipline; the patterns here are mostly well-known\
-  \ with AI-specific emphases (agent workload identity, voice liveness, delegation-not-impersonation).\
-  \ Confidence high for the standards-anchored core; medium for the newer AI-specific pieces (voice-clone\
-  \ detection is an arms race).\nTight cross-suite coupling with I2.5 (I2::idx13 — Identity Management\
-  \ and Authentication Standards). I2.7 is the tactical implementation pattern; idx13 is the standards-alignment\
-  \ / jurisdictional pattern. Phase 2 should wire them as a pair; content is deliberately non-overlapping.\n\
-  Cross-suite:\n  - D3 (Security) — identity is foundational to security patterns\n    there; assume shared\
-  \ primitives.\n  - I1 (Opaque Agency) — agent identity enables action attribution,\n    which is a transparency\
-  \ concern.\n  - I2.6 (Third-Party Extensions) — extension identities are a\n    subcase of agent identity.\n"
+review_notes: |
+  Identity and access management is a mature discipline; the patterns here are mostly well-known with AI-specific emphases (agent workload identity, voice liveness, delegation-not-impersonation). Confidence high for the standards-anchored core; medium for the newer AI-specific pieces (voice-clone detection is an arms race).
+  Tight cross-suite coupling with I2_5 (I2::idx13: Identity Management and Authentication Standards). I2.7 is the tactical implementation pattern; idx13 is the standards-alignment / jurisdictional pattern. Phase 2 should wire them as a pair; content is deliberately non-overlapping.
+  Cross-suite:
+    - D3 (Security): identity is foundational to security patterns
+      there; assume shared primitives.
+    - I1 (Opaque Agency): agent identity enables action attribution,
+      which is a transparency concern.
+    - I2.6 (Third-Party Extensions): extension identities are a
+      subcase of agent identity.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -173,3 +191,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D3::idx7::secure-profile-for-agentic-ai
+- D9::idx6::cryptographic-governance-of-data-models-
+- I2::idx13::identity-management-and-authentication-s

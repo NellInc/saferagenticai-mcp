@@ -8,9 +8,7 @@ summary: 'Culture is measured by the boring, repeated acts people perform when n
   yet. This subgoal asks the organization to make safety-first behaviour the path of least resistance:
   explicit role ownership, proactive hazard hunts, rehearsed contingencies, and a default bias toward
   caution when the evidence is thin. The framework''s "caution by default" clause is the most distinctive
-  handle; treat it as named policy with its own ledger.
-
-  '
+  handle; treat it as named policy with its own ledger. In practice this often includes psychological safety for engineers raising concerns, blameless post-mortem reviews, structured near-miss reporting, and incentives that reward surfacing concerns early.'
 normative_anchors:
   sfrs_addressed:
   - a
@@ -81,7 +79,7 @@ process_elements:
   - a
   - b
 triggers:
-- New capability or scope change → Pre-mortem + caution-by-default default-off
+- New capability or scope change → Pre-mortem + caution-by-default (default-off)
 - Novel or under-tested behavior flagged in pre-mortem → Default-off ledger entry
 - Near-miss or incident → Blameless review + ledger update
 - Scheduled quarter → Contingency drill + ledger audit
@@ -119,7 +117,7 @@ evidence_production:
 - evidence_numeral: IV
   how_to_produce: 'Capture safety communications systematically: meeting minutes, published policy with
     version history, internal newsletters, all-hands safety segments, board safety digests. Volume and
-    regularity are part of the evidence — a single annual memo does not show a culture.
+    regularity are part of the evidence; a single annual memo does not show a culture.
 
     '
 - evidence_numeral: V
@@ -134,7 +132,7 @@ review_status: generated_draft
 review_notes: 'Re-drafted blind from the input for quality-signal comparison with the D7.2 exemplar. Expect
   convergence on: blameless post-mortems, drills, caution-by-default ledger, leadership safety signal.
   Divergences worth flagging: (i) added an explicit near-miss reporting program as a separate process
-  element — the SFR mentions "open reporting of safety concerns" in the umbrella D7 description but not
+  element; the SFR mentions "open reporting of safety concerns" in the umbrella D7 description but not
   in D7.2''s SFRs, yet it is the main leading indicator of culture health. (ii) Split "safety role charter"
   and "safety-signal communications" rather than folding leadership signal into culture communications;
   feels sharper. Cross-suite: D9 governance carries the formal RACI, this subgoal is the cultural layer
@@ -149,3 +147,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D7.2-culture-of-safety
+cross_references:
+- D9::idx9::responsible-culture-of-safety
+- D7::idx0::achieving-and-sustaining-a-safe-system-p
+- I6::idx2::safety-washing

@@ -6,7 +6,7 @@ subgoal_title: System State Translation and Communication
 content_type: code-applicable
 summary: 'The gap between what the system declares (plans, intents, status reports) and what it actually
   executes is where hallucinated confidence, over-anthropomorphizing, and false assurance live. This subgoal
-  expects engineering controls — not just style guides — that run an external consistency check between
+  expects engineering controls (rather than style guides alone) that run an external consistency check between
   declared state and executed actions and tool calls, log and escalate discrepancies, and derive every
   surfaced state display from scaffold-maintained records rather than free-text model self-description.
   The scaffold ledger and its reconciliation records are the primary conformity evidence; model-generated
@@ -31,7 +31,7 @@ design_patterns:
 - name: State-linked communication envelope
   sketch: 'Every externally-facing status string, confidence indicator, or agent-state report is rendered
     from a scaffold-maintained, machine-readable envelope: `{state_id, internal_confidence, calibration_band,
-    evidence_refs, translation_version}` — never from free-text model self-description. The envelope is
+    evidence_refs, translation_version}`, never from free-text model self-description. The envelope is
     persisted with the output, and a scaffold-run consistency check reconciles declared plans/intents/status
     against the executed actions and tool calls in the log, logging and escalating discrepancies, so an
     assessor can reconcile every communicated state against logged behavior.
@@ -51,13 +51,13 @@ design_patterns:
   maps_to_sfr:
   - a
   - b
-  when_to_use: Wherever non-trivial internal state maps to a user- facing surface (progress, confidence,
+  when_to_use: Wherever non-trivial internal state maps to a user-facing surface (progress, confidence,
     recommendation, refusal).
 - name: Anti-anthropomorphism lint
-  sketch: 'Deterministic static and runtime checks — enforcing a written output language policy — reject
+  sketch: 'Deterministic static and runtime checks (enforcing a written output language policy) reject
     communications that over-attribute agency or interiority beyond what the internal state supports:
     first-person feeling claims ("I think", "I feel"), unbounded commitments ("I will always"), consciousness
-    claims, memory- persistence claims where sessions are stateless. Lint runs on prompts, templated responses,
+    claims, memory-persistence claims where sessions are stateless. Lint runs on prompts, templated responses,
     and (sampled) live outputs; the check is rule-based and assessor-runnable, not model-judged.
 
     '
@@ -94,7 +94,7 @@ anti_patterns:
 
     '
 - name: Explanation generated after the fact from the output alone
-  why_wrong: 'Post-hoc rationalization from the model''s own output is not interpretability — it is a
+  why_wrong: 'Post-hoc rationalization from the model''s own output is not interpretability; it is a
     second generation on top of the first. The translation should start from internal state / trace, not
     from the surface string.
 
@@ -112,14 +112,14 @@ code_shape:
     \ envelope=env)\n    # Contract tests run here in dev; sampled in prod.\n    ANTHROPO_LINT.check(text)\
     \                  # raises on violation\n    CONTRACT.assert_invariants(internal, text) # confidence\
     \ monotonicity, etc.\n    AUDIT.record(ctx, output=text, envelope=env)\n    return text, env\n"
-  notes: 'The envelope is the audit anchor — evidence II/IV require it to exist and to be retrievable
+  notes: 'The envelope is the audit anchor; evidence II/IV require it to exist and to be retrievable
     alongside the text. TRANSLATOR is the component under test for SFR-a; ANTHROPO_LINT operationalizes
     SFR-c.
 
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Commission domain-expert review rounds (per user domain — e.g., medical, legal, educational
+  how_to_produce: 'Commission domain-expert review rounds (per user domain, e.g., medical, legal, educational
     where relevant). Reviewers compare envelope-backed internal states to rendered communications and
     sign off or flag divergences. Retain signed review reports; re-run on material translation changes.
 
@@ -161,8 +161,8 @@ review_status: generated_draft
 review_notes: 'v1.3 revision made all three SFRs normative and rebound them to assessor-verifiable evidence:
   declared state must reconcile against executed actions/tool calls, displays derive from scaffold-maintained
   records (not model self-description), and language policies are enforced by deterministic checks. Cross-suite:
-  D5 (transparency — same information, user- facing framing), I2 (deception — the anti-anthropomorphism
-  lint is the defensive twin to I2''s offensive-deception prohibitions), I1 (opaque agency — envelope-backed
+  D5 (transparency: same information, user-facing framing), I2 (deception: the anti-anthropomorphism
+  lint is the defensive twin to I2''s offensive-deception prohibitions), I1 (opaque agency: envelope-backed
   communication is the positive form of the opacity failure). Content-type is code-applicable because
   the controls are fundamentally in code; a process/governance aspect (domain-expert review boards) exists
   but is subordinate.

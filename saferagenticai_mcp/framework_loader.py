@@ -215,6 +215,9 @@ class Subgoal:
     description: str
     sfrs: list[dict] = field(default_factory=list)
     evidence: list[dict] = field(default_factory=list)
+    object_id: str | None = None
+    applicability_tier: str | None = None
+    relationships: list[dict] = field(default_factory=list)
     # Canonical flag from criteria-v1.json — NOT derived from the pattern YAML.
     # This is the source of truth; patterns that carry their own flag are
     # superseded at load time.
@@ -252,6 +255,7 @@ class FrameworkIndex:
     by_display_id: dict[str, list[str]]  # display_id -> [pattern_id]
     by_suite: dict[str, list[str]]  # suite_id -> [pattern_id]
     suites: dict[str, dict]  # suite_id -> suite metadata
+    by_object_id: dict[str, str] = field(default_factory=dict)  # SAAI-REQ-#### -> pattern_id
     validation_issues: list[str] = field(default_factory=list)
     source_mtime: float = 0.0
     loaded_at: float = 0.0
@@ -264,9 +268,12 @@ class FrameworkIndex:
     search_df: dict[str, int] = field(default_factory=dict, repr=False)
 
     def get(self, key: str) -> Subgoal | None:
-        """Resolve by pattern_id or display_id (returns first match for display_id)."""
+        """Resolve by pattern_id, permanent object_id, or display_id."""
         if key in self.subgoals:
             return self.subgoals[key]
+        oid_pid = self.by_object_id.get(key.strip().upper())
+        if oid_pid and oid_pid in self.subgoals:
+            return self.subgoals[oid_pid]
         pids = self.by_display_id.get(key, [])
         if pids:
             return self.subgoals[pids[0]]
@@ -276,6 +283,9 @@ class FrameworkIndex:
         """Like get() but returns all matches for display_id collisions."""
         if key in self.subgoals:
             return [self.subgoals[key]]
+        oid_pid = self.by_object_id.get(key.strip().upper())
+        if oid_pid and oid_pid in self.subgoals:
+            return [self.subgoals[oid_pid]]
         pids = self.by_display_id.get(key, [])
         return [self.subgoals[p] for p in pids]
 
@@ -373,6 +383,7 @@ def load_framework() -> FrameworkIndex:
 
     subgoals: dict[str, Subgoal] = {}
     by_display_id: dict[str, list[str]] = {}
+    by_object_id: dict[str, str] = {}
     by_suite: dict[str, list[str]] = {}
     suites_meta: dict[str, dict] = {}
 
@@ -380,12 +391,15 @@ def load_framework() -> FrameworkIndex:
         suite_id = suite["id"]
         suite_title = suite["title"]
         suite_type = suite["type"]
-        suites_meta[suite_id] = {
+        suite_entry: dict[str, Any] = {
             "id": suite_id,
             "title": suite_title,
             "type": suite_type,
             "subgoal_count": len(suite.get("subgoals", [])),
         }
+        if suite.get("objectId"):
+            suite_entry["object_id"] = suite["objectId"]
+        suites_meta[suite_id] = suite_entry
         by_suite.setdefault(suite_id, [])
 
         for idx, sg in enumerate(suite.get("subgoals", [])):
@@ -424,12 +438,17 @@ def load_framework() -> FrameworkIndex:
                 description=sg.get("description", ""),
                 sfrs=sg.get("sfrs", []),
                 evidence=sg.get("evidence", []),
+                object_id=sg.get("objectId"),
+                applicability_tier=sg.get("applicabilityTier"),
+                relationships=sg.get("relationships", []),
                 is_underlined_variant=bool(sg.get("isUnderlinedVariant", False)),
                 pattern=pattern,
                 is_variant_fallback=variant_fallback,
             )
             subgoals[pid] = s
             by_display_id.setdefault(s.display_id, []).append(pid)
+            if s.object_id:
+                by_object_id[s.object_id.upper()] = pid
             by_suite[suite_id].append(pid)
 
     # Build reverse cross-reference index.
@@ -456,6 +475,7 @@ def load_framework() -> FrameworkIndex:
         by_display_id=by_display_id,
         by_suite=by_suite,
         suites=suites_meta,
+        by_object_id=by_object_id,
         validation_issues=validation_issues,
         source_mtime=max(criteria_mtime, suites_mtime),
         loaded_at=time.time(),
@@ -530,6 +550,12 @@ def subgoal_to_dict(s: Subgoal, include_pattern: bool = True) -> dict[str, Any]:
         "evidence": s.evidence,
         "has_pattern": s.has_pattern,
     }
+    if s.object_id:
+        out["object_id"] = s.object_id
+    if s.applicability_tier:
+        out["applicability_tier"] = s.applicability_tier
+    if s.relationships:
+        out["relationships"] = s.relationships
     # Always surface is_underlined_variant from the canonical source,
     # not the (potentially out-of-sync) pattern YAML.
     out["is_underlined_variant"] = s.is_underlined_variant
@@ -562,6 +588,7 @@ class OperationalHeuristic:
     principle: str
     origin: str
     framework_mapping: list[dict] = field(default_factory=list)
+    subgoal_mappings: list[dict] = field(default_factory=list)
     evidence_sources: list[dict] = field(default_factory=list)
     design_patterns: list[dict] = field(default_factory=list)
     anti_patterns: list[dict] = field(default_factory=list)
@@ -612,6 +639,7 @@ def load_heuristics() -> HeuristicsIndex:
                 principle=entry["principle"],
                 origin=entry.get("origin", ""),
                 framework_mapping=entry.get("framework_mapping", []),
+                subgoal_mappings=entry.get("subgoal_mappings", []),
                 evidence_sources=entry.get("evidence_sources", []),
                 design_patterns=entry.get("design_patterns", []),
                 anti_patterns=entry.get("anti_patterns", []),
@@ -646,6 +674,7 @@ def heuristic_to_dict(h: OperationalHeuristic) -> dict[str, Any]:
         "principle": h.principle,
         "origin": h.origin,
         "framework_mapping": h.framework_mapping,
+        "subgoal_mappings": h.subgoal_mappings,
         "evidence_sources": h.evidence_sources,
         "design_patterns": h.design_patterns,
         "anti_patterns": h.anti_patterns,

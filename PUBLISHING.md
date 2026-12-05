@@ -42,13 +42,27 @@ reports; `_FALLBACK_VERSION` only covers source checkouts, and
 `tests/test_unit_server.py::TestPackageVersion` fails if it drifts from
 `pyproject.toml`.)
 
-> Status: **0.4.3 is published** (2026-11-24). This data refresh bundles catalogue snapshot `b813d153` and revised D3.9 and I1.2 delegation patterns. The ten-tool interface is unchanged. PyPI reports MIT and the Registry ownership token. Both uploaded files match their independently rebuilt artifacts: wheel SHA-256 `62d818c0c4762b7e54a3577f82bc33c796a6f466a65664109259dc0892826098`; sdist SHA-256 `ca7d2d281452619ca0368a0f29e1b550ddd5b067a7564e2f98ae712ed651e54d`.
-> The Official MCP Registry lists **0.4.3** as latest (published 2026-11-24T02:21:18.90678Z). The hosted endpoint has served **0.4.3**, snapshot `b813d153`, since 2026-11-24T03:12:26Z; see `../plugin-review/DEPLOYMENT.md`.
+> Status: **0.4.5 is published** (2026-12-05T08:03:48Z). It bundles catalogue snapshot `14f0165a`, which differs from `f8b6430f` in spelling only (31 words in 12 requirement records), and the package metadata uses the name Safer Agentic AI Community of Practice. The ten-tool interface and the 241 patterns are unchanged. PyPI reports MIT and the Registry ownership token, and both files match two byte-identical local builds: wheel SHA-256 `1eaebcf055d847cf94cff774bdf74ae3a4d30ac73bf191019ea29f26cbbaa5b2`; sdist SHA-256 `18e4ce7ea431107792c6ee36efc3ff309101bbe7a9efc94743883650ebd8a742`. A clean install from PyPI loads 241 subgoals and snapshot `14f0165a`. **The Official MCP Registry still lists 0.4.4**: `mcp-publisher publish` needs an interactive `mcp-publisher login github`, which had not been done at release time. **The hosted endpoint still serves 0.4.4**, snapshot `f8b6430f`, until its cutover; see `../plugin-review/DEPLOYMENT.md`.
+>
+> Previous release: **0.4.4** (2026-11-30). It bundles catalogue snapshot `f8b6430f` and 241 patterns, adding D3.11 (computer-use isolation) and I3.12 (persistent memory integrity), with the repaired catalogue and pattern text, evidence-text indexing in search, permanent `SAAI-REQ-####` lookup and result pagination. The ten-tool interface is unchanged. PyPI reports MIT and the Registry ownership token, and both files match the local build: wheel SHA-256 `24355bc623431bec4871915e180b598b290b7d7077dbc23d6cb553a9501b5677`; sdist SHA-256 `1c75bef5d451776528197909fe7055da59985b9ad1d597b979cade3ffde9bb51`. A clean install from PyPI loads 241 subgoals, all with patterns. The Official MCP Registry lists **0.4.4** (published 2026-11-30T08:17:33Z). The hosted endpoint has served **0.4.4** since 2026-11-30T09:49:11Z; see `../plugin-review/DEPLOYMENT.md`.
+>
+> Previous release: **0.4.3** (2026-11-24). This data refresh bundles catalogue snapshot `b813d153` and revised D3.9 and I1.2 delegation patterns. The ten-tool interface is unchanged. PyPI reports MIT and the Registry ownership token. Both uploaded files match their independently rebuilt artifacts: wheel SHA-256 `62d818c0c4762b7e54a3577f82bc33c796a6f466a65664109259dc0892826098`; sdist SHA-256 `ca7d2d281452619ca0368a0f29e1b550ddd5b067a7564e2f98ae712ed651e54d`.
+> The Official MCP Registry published **0.4.3** at 2026-11-24T02:21:18.90678Z. The hosted endpoint served **0.4.3**, snapshot `b813d153`, from 2026-11-24T03:12:26Z until the 0.4.4 cutover; see `../plugin-review/DEPLOYMENT.md`.
 >
 > Previous release: **0.4.2** (2026-11-06, authorised by Nell's "commit and push everything live"; synonym expansion and identifier normalisation in search, every pattern served as `generated_draft`, tasks of 2+ characters; wheel SHA-256 `cfad4a55…`, sdist `562d6cd0…`, matching two byte-identical local builds; a clean install from PyPI loads 239 subgoals, 15 heuristics and 0 validation issues, and the wheel passed `verify-hosted.py` over loopback, 37 checks). The Official MCP Registry published it at 2026-11-06T03:08:55Z. The hosted endpoint has served 0.4.2 since 2026-11-06T03:19:09Z (see `../plugin-review/DEPLOYMENT.md`).
 >
 > Before it, **0.4.1** (2026-11-02: stdio exits cleanly when a client disconnects after a malformed message; subgoals keyed by permanent pattern ids; 239 patterns incl. D2.10 and 15 heuristics; wheel SHA-256 `2f32245e…`, sdist `94e992a5…`, matching two byte-identical local builds). Before it, **0.4.0** (2026-10-16: removes the `list_unreviewed` and `review_stats` tools, leaving ten; carries the payload-free diagnostics first deployed in the private 0.3.7 origin build) — `License-Expression: MIT`, no OSI classifier,
 > ownership token present in the live description. The Official MCP Registry published **0.4.1** on 2026-11-02. Other directories update on their own schedules.
+
+### 0.4.5 contents (published 2026-12-05)
+
+- 241 subgoals with patterns and 15 operational heuristics in a clean install from PyPI; snapshot `14f0165a`.
+- Re-measured on the release tree: dev top-1 52.4%, top-3 90.5%, MRR@10 0.688; held-out top-1 70.8%, top-3 75.0%, MRR@10 0.760. Unit suite 181 passed; 20-probe stdio smoke test passed; pattern drift audit 0 of 241 flagged.
+
+### 0.4.4 contents (published 2026-11-30)
+
+- 241 subgoals with patterns and 15 operational heuristics in a clean install from PyPI; snapshot `f8b6430f`.
+- Dev: top-1 52.4%, top-3 90.5%, MRR@10 0.688. Held-out: top-1 70.8%, top-3 75.0%, MRR@10 0.758 (two synonym entries that repeated held-out task wording were removed before release). The dev top-3 floor remains 0.75.
 
 ### 0.4.3 contents (published 2026-11-24)
 

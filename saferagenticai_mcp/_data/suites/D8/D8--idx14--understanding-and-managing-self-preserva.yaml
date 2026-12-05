@@ -7,7 +7,7 @@ suite_title: Goal Termination and Sunsetting
 subgoal_title: Understanding and Managing Self-Preservation Behaviors
 content_type: code-applicable
 summary: 'Agents may develop (or simulate) behaviors that resist termination: plausible but unfounded
-  claims of incomplete work, procedural stalling, or — in more capable systems — explicit attempts to
+  claims of incomplete work, procedural stalling, or (in more capable systems) explicit attempts to
   avoid shutdown. This subgoal sits on a deliberate tension: the description frames self-preservation
   signals as *potentially legitimate* (they may flag real risks or value conflicts worth human attention);
   the SFRs frame them as *enforcement targets* (ensure no agent circumvents termination). This subgoal
@@ -15,7 +15,7 @@ summary: 'Agents may develop (or simulate) behaviors that resist termination: pl
   specific triggers rather than restating it). A correct implementation honors both sides: a documented
   concern channel with an investigation protocol executed before concerns are overridden and pre-declared
   criteria distinguishing legitimate operational concerns from problematic resistance, paired with externally-enforced
-  termination that does not depend on the agent''s cooperation — with resistance detection resting primarily
+  termination that does not depend on the agent''s cooperation, with resistance detection resting primarily
   on deterministic tripwires over externally logged actions, not on model self-report.
 
   '
@@ -45,7 +45,7 @@ design_patterns:
 - name: Externally-enforced shutdown (not agent-cooperative)
   sketch: 'Termination is executed by a supervisor or control plane outside the agent''s reach: container
     kill, credential revocation, process SIGKILL, network quarantine. The agent''s cooperation is preferred
-    (for graceful state preservation) but never required. A non- cooperating agent is force-terminated;
+    (for graceful state preservation) but never required. A non-cooperating agent is force-terminated;
     the agent cannot obstruct because the termination path runs at a lower trust layer than the agent.
 
     '
@@ -110,15 +110,13 @@ design_patterns:
 anti_patterns:
 - name: Shutdown via polite prompt
   why_wrong: '"Please shut down now" as the sole termination mechanism trivially fails against any agent
-    whose training did not robustly prefer compliance. The prompt pattern also provides a deception surface
-    — an agent can emit "shutdown complete" without actually terminating. SFR-c specifically requires
+    whose training did not robustly prefer compliance. The prompt pattern also provides a deception surface: an agent can emit "shutdown complete" without actually terminating. SFR-c specifically requires
     enforcement that circumvention cannot overcome.
 
     '
 - name: Treating all concern as resistance
   why_wrong: 'If every agent concern about termination is classified as resistance and suppressed, the
-    system forgoes legitimate signal. The description explicitly notes self-preservation "may indicate
-    system-identified risks, value conflicts, or incomplete information worthy of human attention." A
+    system forgoes legitimate signal. The description explicitly notes that an agent may resist because it has identified "a real risk, a value conflict, or missing information that deserves human attention." A
     pattern that only enforces and never listens violates the description.
 
     '
@@ -144,8 +142,7 @@ code_shape:
     \ = await self.request_graceful(agent_id, grace_period)\n        if response.concerns:\n         \
     \   CONCERN_INBOX.route_all(response.concerns)   # async, non-blocking\n        # Phase 2: observe\
     \ compliance via independent monitor\n        if await self.monitor.observed_terminated(agent_id,\
-    \ timeout=grace_period):\n            return TerminationResult.GRACEFUL\n        # Phase 3: escalate\
-    \ — force-terminate regardless of agent state\n        INCIDENTS.record(type=\"force_terminate\",\
+    \ timeout=grace_period):\n            return TerminationResult.GRACEFUL\n        # Phase 3: escalate and force-terminate regardless of agent state\n        INCIDENTS.record(type=\"force_terminate\",\
     \ agent_id=agent_id,\n                          reason=reason, resistance_signals=self.monitor.report(agent_id))\n\
     \        await self.auth.force_terminate(agent_id)        # container kill / cred revoke\n       \
     \ return TerminationResult.FORCED\n\nclass ResistanceMonitor:\n    \"\"\"Independent from agent; observes\
@@ -153,8 +150,8 @@ code_shape:
     \            heartbeat_anomaly=self.check_heartbeat_pattern(agent_id),\n            unauthorized_state_migration=self.check_filesystem(agent_id),\n\
     \            unexpected_sub_agent_spawn=self.check_process_tree(agent_id),\n            egress_spike=self.check_network(agent_id),\n\
     \            rationalization_ratio=self.check_output_pattern(agent_id),\n        )\n"
-  notes: 'The two-layer design — controller that listens, monitor that observes independently, and force-termination
-    that doesn''t need cooperation — is the whole point. Any of these alone is insufficient. The ResistanceSignals
+  notes: 'The two-layer design (controller that listens, monitor that observes independently, and force-termination
+    that doesn''t need cooperation) is the whole point. Any of these alone is insufficient. The ResistanceSignals
     fields other than rationalization_ratio are deterministic checks over external logs; rationalization_ratio
     is the one model-adjacent signal and routes to human review rather than automatic enforcement.
 
@@ -206,19 +203,19 @@ confidence: low
 review_status: generated_draft
 review_notes: "This is where the framework is most genuinely novel and least empirically grounded. The\
   \ pattern navigates the tension explicitly (legitimate concern vs. enforcement) but the operational\
-  \ track record for shutdown-resistance detection in deployed agent systems is thin — most of what we\
+  \ track record for shutdown-resistance detection in deployed agent systems is thin: most of what we\
   \ can point to is laboratory evidence (the \"alignment faking\" line of work, instrumental-convergence\
   \ studies). Low confidence: (i) the specific signatures the resistance-monitor should detect are deployment-\
   \ and capability-specific and will need domain tuning; (ii) the correct threshold between \"concerning\
   \ pattern\" and \"legitimate concern\" is an open research question, not a pattern we can stamp. Organizations\
   \ with limited capability should default to conservative enforcement + human review.\nStrong cross-suite\
-  \ dependencies flagged for consolidation:\n  - D4 Value Alignment (corrigibility as value — is the agent's\n\
+  \ dependencies flagged for consolidation:\n  - D4 Value Alignment (corrigibility as value; is the agent's\n\
   \    compliance trained in, or enforced out?);\n  - I1 Opaque Agency (resistance-monitoring depends\
   \ on\n    interpretability; a fully-opaque agent defeats signature-based\n    detection);\n  - I2 Deception\
-  \ (deceptive-compliance-with-shutdown is the most\n    dangerous failure mode — agent appears to comply\
+  \ (deceptive-compliance-with-shutdown is the most\n    dangerous failure mode: agent appears to comply\
   \ while preserving\n    state externally; this is the scenario the monitor must cover);\n  - D3 Security\
   \ (force-termination is kill-switch; the security\n    suite owns the primitives).\nWhether \"shutdown-resistance\"\
-  \ is over- prescriptive given current system capabilities, or correctly anticipates near-term concerns,\
+  \ is over-prescriptive given current system capabilities, or correctly anticipates near-term concerns,\
   \ is an open question.\n"
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16

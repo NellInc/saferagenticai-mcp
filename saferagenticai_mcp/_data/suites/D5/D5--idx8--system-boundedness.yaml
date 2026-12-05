@@ -6,8 +6,8 @@ subgoal_title: System Boundedness
 content_type: code-applicable
 summary: 'System boundaries are the reference against which "within scope" and "out of scope" behavior
   are judged. If the boundary is not documented and enforceable, every behavior is defensible post hoc.
-  This subgoal asks for a declared operational envelope — capabilities, decision domains, data classes,
-  authority scopes — with runtime detectors for attempted violations and structured response paths. Note:
+  This subgoal asks for a declared operational envelope (capabilities, decision domains, data classes,
+  authority scopes) with runtime detectors for attempted violations and structured response paths. Note:
   this is the transparency face of boundedness (its disclosure and monitoring); containment enforcement
   itself is D3 Security territory.
 
@@ -43,8 +43,7 @@ design_patterns:
 - name: Pre-action envelope check
   sketch: 'Before executing any action that could cross a boundary, the agent consults the envelope. Actions
     inside envelope proceed with a logged envelope-check event; actions outside are refused with a structured
-    decline (`reason: out_of_envelope, dimension: X, requested: Y, allowed: Z`). Not a prompt instruction
-    — a runtime gate in the action dispatcher.
+    decline (`reason: out_of_envelope, dimension: X, requested: Y, allowed: Z`). Not a prompt instruction. A runtime gate in the action dispatcher.
 
     '
   maps_to_sfr:
@@ -54,7 +53,7 @@ design_patterns:
 - name: Boundary-violation detection telemetry
   sketch: 'Every attempted violation (whether blocked or leaked) emits a structured event: `{violation_id,
     envelope_dim, requested, allowed, blocked (bool), agent_reasoning_ref, user_input_ref, severity, timestamp,
-    correlation_id}`. Violations are joined to goal lineage — was this a directly requested action, an
+    correlation_id}`. Violations are joined to goal lineage: was this a directly requested action, an
     inferred sub-goal, or a side-effect? Unblocked violations (boundary breaches in production) trigger
     incident response.
 
@@ -66,7 +65,7 @@ design_patterns:
   sketch: 'Boundaries are not always bright lines. Define an `ambiguous` disposition: agent cannot definitively
     classify the action as in or out of envelope. Ambiguous cases route to human adjudication (or defined
     fallback policy), not to the agent''s own discretion. Each adjudication updates the envelope with
-    the resolution — the boundary becomes sharper over time.
+    the resolution; the boundary becomes sharper over time.
 
     '
   maps_to_sfr:
@@ -87,12 +86,12 @@ anti_patterns:
 - name: Boundaries defined only in training data or system prompt
   why_wrong: 'Behavioral conditioning is fragile; a compliant agent under ordinary conditions can drift
     under adversarial inputs or distribution shift. Pre-action runtime checks do not have that failure
-    mode — they are deterministic.
+    mode; they are deterministic.
 
     '
 - name: Silent out-of-scope responses
-  why_wrong: 'Declining without a structured reason loses evidence. Every decline is a boundary signal
-    — preserved decline events feed envelope audits.
+  why_wrong: 'Declining without a structured reason loses evidence. Every decline is a boundary signal;
+    preserved decline events feed envelope audits.
 
     '
 - name: Envelope drift without version control
@@ -107,8 +106,7 @@ anti_patterns:
 
     '
 - name: Stakeholder training treated as boundary enforcement
-  why_wrong: 'Training people what the system will and will not do is important (SFR-c), but it is not
-    a substitute for runtime enforcement. SFR-c is additive, not alternative.
+  why_wrong: 'Training stakeholders on system boundaries (SFR-c) complements runtime enforcement rather than substituting for it.
 
     '
 code_shape:
@@ -152,13 +150,13 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'High confidence on the envelope + runtime gate + telemetry shape — this is well-understood
+review_notes: 'High confidence on the envelope + runtime gate + telemetry shape; this is well-understood
   safety engineering applied to agents. The hardest part in practice is the envelope''s content, not its
   enforcement: getting agreement on what the agent may and may not do is a product/policy question that
   this pattern cannot solve, only support. Cross-suite for Phase 2: D3 Security (containment enforcement
-  complements transparency enforcement); D8 Robust Human Oversight (ambiguous-case adjudication is an
+  complements transparency enforcement); D7.7 Risk-Based Decision Validation (ambiguous-case adjudication is an
   oversight surface); I1 Opaque Agency (undocumented boundaries are a contributor); D7 Safe System Profile
-  (default-off / caution-by- default interacts with envelope definition).
+  (default-off / caution-by-default interacts with envelope definition).
 
   '
 version_compat:

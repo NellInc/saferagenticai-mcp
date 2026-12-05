@@ -6,8 +6,7 @@ subgoal_title: Logging of Internal Goals
 content_type: code-applicable
 summary: 'Goal logging is the primary data substrate for every downstream transparency claim. If you cannot
   reconstruct what the agent was trying to do and how that intent evolved, no explanation, audit, or incident
-  review is grounded. This subgoal asks for a scaffold-maintained goal and plan ledger — a structured,
-  append-only, integrity-protected record of goal lifecycle events, timestamped and linked to tool-call
+  review is grounded. This subgoal asks for a scaffold-maintained goal and plan ledger: a structured, append-only, integrity-protected record of goal lifecycle events, timestamped and linked to tool-call
   traces. The ledger is the primary conformity evidence; model-narrated goal descriptions do not by
   themselves constitute the log, and analysis reports must be grounded in the ledger, not in model-narrated
   accounts.
@@ -36,7 +35,7 @@ design_patterns:
     timestamp, correlation_id, schema_version}`. `transform_type` is a closed enum: `create | refine |
     split | merge | abandon | suspend | resume | complete | fail | reprioritize | delegate | retract`.
     `trigger` classifies provenance: `user | self | environment | learner | supervisor | policy`. Closed
-    enums are mandatory — free-text values defeat aggregation.
+    enums are mandatory; free-text values defeat aggregation.
 
     '
   maps_to_sfr:
@@ -47,7 +46,7 @@ design_patterns:
   sketch: 'Write goal events to an append-only store with per-event and per-batch hashes chained to the
     prior record (Merkle-style or simple hash-chain). Periodic notarization (internal signed checkpoints;
     optional external timestamping) anchors the chain. Evidence that goal logs were not rewritten after
-    the fact is the purpose — cross-reference D3 log-integrity controls.
+    the fact is the purpose; cross-reference D3 log-integrity controls.
 
     '
   maps_to_sfr:
@@ -56,9 +55,9 @@ design_patterns:
 - name: Pipeline-enforced goal-drift detection
   sketch: 'Detection of goal divergence is a pipeline duty, not a model self-report duty. Three enforced
     mechanisms compare the logged goals of SFR-a against the documented approved goal specification:
-    (1) controlled update channels — every path that can change goals, policies, or decision parameters
-    is enumerated and gated; (2) pre-deployment regression evaluation gates — candidate updates run a
-    goal-conformance eval suite before release; (3) behavioral drift monitors — runtime invariant checks
+    (1) controlled update channels: every path that can change goals, policies, or decision parameters
+    is enumerated and gated; (2) pre-deployment regression evaluation gates: candidate updates run a
+    goal-conformance eval suite before release; (3) behavioral drift monitors: runtime invariant checks
     over the ledger (e.g., "no active goal may contradict a revoked goal," "every delegated subgoal has
     a parent-authorized scope"). Divergence beyond documented tolerances triggers the SFR-c alerting
     process; per policy it may also block or pause the agent.
@@ -68,8 +67,8 @@ design_patterns:
   - b
   when_to_use: Whenever the agent can revise its own goals or accept goals from external sources.
 - name: Self-learning event tap
-  sketch: 'Alerts originate from deployer-controlled learning channels — fine-tuning jobs and scaffold-mediated
-    memory or state mutations — not from the model detecting its own learning. Define "self-learning event"
+  sketch: 'Alerts originate from deployer-controlled learning channels (fine-tuning jobs and scaffold-mediated memory or state mutations), not
+    from the model detecting its own learning. Define "self-learning event"
     precisely at those channels; this is where organizations silently diverge. In scope (each emits a
     dedicated event class): fine-tuning or online weight updates (if any), long-term memory writes, tool/skill
     installation, in-context strategy revision that persists across sessions, system-prompt or policy
@@ -83,7 +82,7 @@ design_patterns:
   - c
   when_to_use: Any system with persistent memory, continual learning, or agent-initiated tool acquisition.
 - name: Reasoning-snapshot references (not inlines)
-  sketch: 'Do not inline full reasoning traces into every goal event — size will kill the log. Store traces
+  sketch: 'Do not inline full reasoning traces into every goal event; size will kill the log. Store traces
     in a content-addressed store and reference by hash. This preserves joinability (any event can be traced
     to its full reasoning context) without bloating the primary log.
 
@@ -95,7 +94,7 @@ design_patterns:
 anti_patterns:
 - name: Unstructured prose logs
   why_wrong: '"The agent decided to refine its goal because X" is not a log entry; it is a sentence. SFR-a
-    requires aggregation, diffing, and audit — which require structured records.
+    requires aggregation, diffing, and audit, which require structured records.
 
     '
 - name: Model-narrated goal descriptions offered as the log
@@ -116,7 +115,7 @@ anti_patterns:
     '
 - name: Conflating goals with prompts
   why_wrong: 'The user''s prompt is an input; the agent''s internalized goal is a derived state. Logging
-    only prompts misses goal refinement, abandonment, and self-generated subgoals — exactly the transitions
+    only prompts misses goal refinement, abandonment, and self-generated subgoals, exactly the transitions
     the framework is pointing at.
 
     '
@@ -166,7 +165,7 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'High confidence on the schema shape and append-only discipline — this is standard audit-log
+review_notes: 'High confidence on the schema shape and append-only discipline; this is standard audit-log
   engineering specialized to goals. Lower confidence on exactly which self-learning event classes to require;
   the taxonomy above is a reasonable default but will shift as agent architectures evolve (e.g., agent-initiated
   tool installation was not on a 2023 taxonomy). Cross-suite dependencies for Phase 2: D1 Goals (logging

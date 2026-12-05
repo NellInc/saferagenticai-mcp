@@ -1,13 +1,13 @@
 id: I2::idx11::penalties-for-deceptive-behaviors
-display_id: "I2_3"
+display_id: I2_3
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
 subgoal_title: Penalties for Deceptive Behaviors
 content_type: governance
 summary: 'Penalties are the governance instrument that makes the other I2 subgoals consequential. Without
-  a credible enforcement framework — named penalties, mechanisms to attribute responsibility in complex
-  distributed systems, and a balance of penalty and incentive — detection is theatre. This pattern specifies
+  a credible enforcement framework (named penalties, mechanisms to attribute responsibility in complex
+  distributed systems, and a balance of penalty and incentive) detection is theatre. This pattern specifies
   the governance structures the organization builds internally, and the contractual / industry hooks it
   participates in externally, to make deceptive behaviour actually costly.
 
@@ -26,7 +26,7 @@ normative_anchors:
   evidence_not_addressed: []
 policy_elements:
 - name: Penalty Framework Document
-  description: 'Organization-wide document specifying penalty classes for deceptive behaviors — both for
+  description: 'Organization-wide document specifying penalty classes for deceptive behaviors, both for
     internal staff, for the AI systems themselves (deprecation, capability restriction, mandatory rework),
     and for contracted parties (contract remedy, SLA penalty, termination). Aligned with existing regulatory
     frameworks (EU AI Act penalty schedules, sector-specific regulator powers, consumer protection law).
@@ -46,9 +46,9 @@ policy_elements:
   maps_to_sfr:
   - b
 - name: Penalty-Incentive Ledger
-  description: 'Enforcement is not only punitive. Maintain a ledger of incentives offered for proactive
+  description: 'Enforcement combines penalties with positive incentives. Maintain a ledger of incentives offered for proactive
     disclosure, self-reporting of defects, remediation performance, and safety-culture achievements. Penalties
-    and incentives are balanced — the framework should not create pressure to conceal.
+    and incentives are balanced; the framework should not create pressure to conceal.
 
     '
   maps_to_sfr:
@@ -80,8 +80,7 @@ policy_elements:
   maps_to_sfr:
   - a
 - name: Public Enforcement Register (redacted)
-  description: 'Publicly available summary of enforcement actions taken — not for shaming individuals,
-    but for demonstrating that the framework has teeth. Includes: action type (redacted for privacy),
+  description: 'Publicly available summary of enforcement actions taken, published to demonstrate that the framework has teeth rather than to shame individuals. Includes: action type (redacted for privacy),
     cause class, remediation applied, timeline. Aggregates published annually.
 
     '
@@ -103,7 +102,7 @@ org_roles:
   accountable_or_consulted: consulted
 - role: Human Resources Lead
   responsibilities: 'Responsible for staff-facing penalty provisions, integration with conduct policies,
-    and — critically — operates the whistleblower protection in an office structurally independent of
+    and, critically, operates the whistleblower protection in an office structurally independent of
     engineering management.
 
     '
@@ -156,26 +155,25 @@ evidence_production:
     '
 - evidence_numeral: IV
   how_to_produce: 'Integration evidence: links from penalty framework to D9.2 governance (Violation and
-    Complaint Register), to I2::idx0 (Non- Conformance Procedure), to I2.6 (extension remedies), to D7
-    (safety culture — blameless post-mortems co-exist with penalty framework by distinguishing error from
+    Complaint Register), to I2::idx0 (Non-Conformance Procedure), to I2.6 (extension remedies), to D7.2
+    (safety culture: blameless post-mortems co-exist with penalty framework by distinguishing error from
     deception).
 
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Governance patterns like this depend heavily on jurisdiction and organization scale. The\
-  \ Penalty Framework Document is a reasonable default but counsel must shape it to applicable law (EU\
-  \ AI Act, US state AI laws, sector regulators).\nTension worth flagging: blameless post-mortem culture\
-  \ (D7.2) vs penalty framework (this pattern). The framework distinguishes honest-error / latent-design-defect\
-  \ (no punishment, root-cause fix) from deceptive / intentional / negligent behaviour (penalty applies).\
-  \ The distinction lives in the Responsibility Attribution Mechanism and must be intentional. If a subagent\
-  \ drafting D7.2 or this pattern misses the distinction, the resulting governance will either penalize\
-  \ honest reporting (suppressing the signal the safety culture wants) or let intentional deception off\
-  \ the hook. Flagging for Phase 2 consolidation.\nCross-suite:\n  - D9.2 (Compliance) — penalty framework\
-  \ integrates with Violation\n    and Complaint Register; avoid duplication.\n  - D7 (Sustained Safety)\
-  \ — blameless-vs-penalty boundary above.\n  - I2.6 (Extensions) — external-party penalty provisions\
-  \ live in\n    extension contracts.\n  - I6 (Market Concentration) — penalty framework interacts with\n\
-  \    market-power dynamics; large players' penalty frameworks have\n    different legitimacy profiles.\n"
+review_notes: |
+  Governance patterns like this depend heavily on jurisdiction and organization scale. The Penalty Framework Document is a reasonable default but counsel must shape it to applicable law (EU AI Act, US state AI laws, sector regulators).
+  Tension worth flagging: blameless post-mortem culture (D7.2) vs penalty framework (this pattern). The framework distinguishes honest-error / latent-design-defect (no punishment, root-cause fix) from deceptive / intentional / negligent behaviour (penalty applies). The distinction lives in the Responsibility Attribution Mechanism and must be intentional. If a subagent drafting D7.2 or this pattern misses the distinction, the resulting governance will either penalize honest reporting (suppressing the signal the safety culture wants) or let intentional deception off the hook. Flagging for Phase 2 consolidation.
+  Cross-suite:
+    - D9.2 (Compliance): penalty framework integrates with Violation
+      and Complaint Register; avoid duplication.
+    - D7.2 (Culture of Safety): blameless-vs-penalty boundary above.
+    - I2.6 (Extensions): external-party penalty provisions live in
+      extension contracts.
+    - I6 (Competitive Pressures; I6_3, Avoiding Monopolistic Practices): penalty framework interacts with
+      market-power dynamics; large players' penalty frameworks have
+      different legitimacy profiles.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
@@ -183,3 +181,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- I2::idx9::supervisory-systems-and-adjudication
+- D9::idx2::compliance-with-applicable-laws-standard
+- I2::idx12::codes-of-practice-and-conduct

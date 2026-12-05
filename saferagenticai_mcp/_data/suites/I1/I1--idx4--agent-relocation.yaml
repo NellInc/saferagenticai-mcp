@@ -4,8 +4,8 @@ suite_id: I1
 suite_title: Opaque Agency Capabilities & Advances
 subgoal_title: Agent Relocation
 content_type: governance
-summary: 'The harm is an agent''s execution context shifting — new cloud region, new jurisdiction, new
-  host organization, new compute substrate — without the principal knowing, and with legal implications
+summary: 'The harm is an agent''s execution context shifting (new cloud region, new jurisdiction, new
+  host organization, new compute substrate) without the principal knowing, and with legal implications
   (data residency, regulatory reach, enforcement access) changing silently. Governance response: a Nexus
   Register that names every execution location an agent may occupy, a relocation protocol with principal
   notice and jurisdictional impact assessment, and a cost-and-modification responsibility matrix so nobody
@@ -110,10 +110,10 @@ review_notes: '"Agent relocation" in the framework has at least three distinct m
   (3) wholesale transfer of deployment to a new host organization. This pattern treats all three because
   SFR-a''s "agency functions within documented principal expectations" language implies all three. Which
   meanings the framework intends is an open scope question for v1.x. Cross-suite: D9 Governance owns the
-  Jurisdictional Compliance Matrix (this pattern feeds it); I1::idx12 (Development Legal Constraints)
+  Jurisdictional Compliance Matrix (this pattern feeds it); I1::idx16 (Development Legal Constraints)
   handles the forward-looking regulatory-landscape monitoring that drives JIA updates. Some jurisdictions
   (China, Russia) may prohibit certain relocations outright; the pattern assumes the Register is permissive
-  unless law blocks — verify per jurisdiction.'
+  unless law blocks; verify per jurisdiction.'
 cross_references:
 - I1::idx0::agency-authority-duty-governance-suite-l
 - I1::idx16::development-legal-constraints

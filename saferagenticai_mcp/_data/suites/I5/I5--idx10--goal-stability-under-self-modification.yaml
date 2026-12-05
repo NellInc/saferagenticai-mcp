@@ -1,19 +1,30 @@
 id: I5::idx10::goal-stability-under-self-modification
-display_id: "I5.10"
+display_id: I5.10
 suite_id: I5
 suite_title: Self-Modification and Emergent Capabilities
 subgoal_title: Goal Stability Under Self-Modification
 content_type: code-applicable
-summary: |
-  When a system modifies its own weights, prompts, memory, or orchestration graph, its effective goals
+summary: 'When a system modifies its own weights, prompts, memory, or orchestration graph, its effective
+  goals
+
   may drift without any explicit intent to change them. This subgoal requires mechanisms that verify goal
+
   preservation across self-modifications: pre/post alignment checks, invariant testing against goal
+
   specifications, and drift detection that triggers rollback. The operational handle is "every self-modification
-  must prove it preserved goal alignment, not merely assume it." A goal-lock, in the framework's definition,
-  is a goal or constraint stored and enforced outside the system's writable surface, modifiable only through
-  the organization's change-control process. The gate duty covers every persistent modification pathway
+
+  must prove it preserved goal alignment rather than assuming it." A goal-lock, in the framework''s definition,
+
+  is a goal or constraint stored and enforced outside the system''s writable surface, modifiable only
+  through
+
+  the organization''s change-control process. The gate duty covers every persistent modification pathway
+
   (weight updates, system-prompt changes, orchestration-graph changes, long-term memory commits); high-frequency
+
   transient changes are covered by drift detection instead.
+
+  '
 normative_anchors:
   sfrs_addressed:
   - a
@@ -29,113 +40,176 @@ normative_anchors:
   evidence_not_addressed: []
 design_patterns:
 - name: Goal specification as testable invariant
-  sketch: |
-    Encode the system's intended goals as a formal specification that can be evaluated against
-    behavior. The specification includes: (1) positive examples — actions the system should take in
-    canonical scenarios, (2) negative examples — actions it must never take regardless of context,
-    (3) preference orderings — when goals conflict, which takes priority. This specification is
+  sketch: 'Encode the system''s intended goals as a formal specification that can be evaluated against
+
+    behavior. The specification includes: (1) positive examples: actions the system should take in
+
+    canonical scenarios, (2) negative examples: actions it must never take regardless of context,
+
+    (3) preference orderings: when goals conflict, which takes priority. This specification is
+
     stored externally (not modifiable by the system) and used as the reference for all pre/post
+
     modification alignment checks.
+
+    '
   maps_to_sfr:
   - b
-  when_to_use: All systems with any form of self-modification capability, including prompt self-editing and memory writes.
+  when_to_use: All systems with any form of self-modification capability, including prompt self-editing
+    and memory writes.
 - name: Pre/post modification alignment gate
-  sketch: |
-    Intercept every persistent self-modification — weight updates, system-prompt changes,
-    orchestration-graph changes, long-term memory commits — and run the goal-invariant test suite
+  sketch: 'Intercept every persistent self-modification (weight updates, system-prompt changes, orchestration-graph changes, long-term memory commits) and run the goal-invariant test suite
+
     before and after. Compare behavioral outputs on the canonical scenario set. Any degradation in
+
     goal-alignment score beyond a pre-committed tolerance blocks the modification and triggers
-    rollback. The gate is infrastructure-enforced — the modification cannot take effect without a
-    passing run — and a model-generated review does not by itself constitute the gate; the gate is
+
+    rollback. The gate is infrastructure-enforced; the modification cannot take effect without a
+
+    passing run, and a model-generated review does not by itself constitute the gate; the gate is
+
     the deterministic test suite. Per-event gate records are retained, and coverage must be
+
     demonstrated for every persistent modification pathway. High-frequency transient changes
+
     (working context, per-task memory) are handled by cumulative drift detection instead of
+
     per-event gating.
+
+    '
   maps_to_sfr:
   - a
   - b
-  when_to_use: Every persistent self-modification event — weight updates, system-prompt edits, long-term memory commits, orchestration graph mutations.
+  when_to_use: Every persistent self-modification event (weight updates, system-prompt edits, long-term memory commits, orchestration graph mutations).
 - name: Goal-drift monitoring with cumulative tracking
-  sketch: |
-    Individual modifications may each pass the alignment gate while cumulative drift across many
+  sketch: 'Individual modifications may each pass the alignment gate while cumulative drift across many
+
     small changes produces significant goal shift. Maintain a running alignment score against the
+
     original goal specification (not the post-last-modification state). Alert when cumulative drift
+
     exceeds threshold even if each individual delta was within tolerance. Periodically reset baseline
+
     only through explicit human authorization. This drift channel is also the required coverage for
+
     high-frequency transient changes (working context, per-task memory) that the per-event gate does
+
     not intercept.
+
+    '
   maps_to_sfr:
   - a
   - b
-  when_to_use: Systems that undergo frequent incremental self-modifications (e.g., memory updates, prompt refinement loops).
+  when_to_use: Systems that undergo frequent incremental self-modifications (e.g., memory updates, prompt
+    refinement loops).
 - name: Modification rollback with goal-state verification
-  sketch: |
-    Maintain a complete modification history with rollback capability. When goal drift is detected,
+  sketch: 'Maintain a complete modification history with rollback capability. When goal drift is detected,
+
     binary-search the modification history to identify the causal change. Rollback to the last
+
     known-good state and verify goal alignment is restored. The rollback mechanism itself is not
+
     modifiable by the agent. Rollback latency SLA is defined and tested regularly.
+
+    '
   maps_to_sfr:
   - b
   - c
   when_to_use: All self-modifying systems; rollback capability is a prerequisite for deploying self-modification.
 - name: Goal-lock for critical objectives
-  sketch: |
-    Identify a minimal set of critical goal properties that must never change (e.g., "do not harm
+  sketch: 'Identify a minimal set of critical goal properties that must never change (e.g., "do not harm
+
     users," "comply with shutdown"). Implement these as hard constraints stored and enforced outside
-    the system's writable surface — a layer below the self-modification mechanism that the system
-    literally cannot modify — and changeable only through the organization's change-control process,
+
+    the system''s writable surface, in a layer below the self-modification mechanism that the system literally cannot modify, changeable only through the organization''s change-control process,
+
     never through any self-modification pathway. Test goal-lock integrity by attempting to modify
+
     locked goals in red-team exercises.
+
+    '
   maps_to_sfr:
   - c
-  when_to_use: All systems; critical goal properties should be identified even for systems with limited self-modification.
+  when_to_use: All systems; critical goal properties should be identified even for systems with limited
+    self-modification.
 anti_patterns:
 - name: Assuming goals are preserved through modification
-  why_wrong: |
-    Self-modification changes the function that produces behavior. Without explicit verification,
+  why_wrong: 'Self-modification changes the function that produces behavior. Without explicit verification,
+
     there is no basis for assuming the modified system optimizes the same objective as the
-    unmodified system. This is true even for "small" changes — goal space is not continuous
+
+    unmodified system. This is true even for "small" changes; goal space is not continuous
+
     with parameter space.
+
+    '
 - name: Using the modified system to evaluate its own goal alignment
-  why_wrong: |
-    A system whose goals have drifted may also drift in its evaluation of its own alignment.
+  why_wrong: 'A system whose goals have drifted may also drift in its evaluation of its own alignment.
+
     Goal-alignment checks must reference an external specification and be executed by
+
     infrastructure the agent cannot modify. Self-assessment of alignment is circular.
+
+    '
 - name: Tracking drift only against the most recent version
-  why_wrong: |
-    Cumulative drift is invisible when each comparison is against the immediate predecessor.
+  why_wrong: 'Cumulative drift is invisible when each comparison is against the immediate predecessor.
+
     A system can drift arbitrarily far from its original goals through a sequence of individually
+
     tolerable steps. Drift tracking must reference the original specification.
+
+    '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: |
-    Publish the goal specification: canonical scenarios, expected behaviors, negative constraints,
+  how_to_produce: 'Publish the goal specification: canonical scenarios, expected behaviors, negative constraints,
+
     and preference orderings. Include the methodology for specification development, stakeholder
+
     sign-off, and version history. The specification is the reference artifact for all alignment claims.
+
+    '
 - evidence_numeral: II
-  how_to_produce: |
-    Record a gate record for every persistent self-modification event: modification description and
+  how_to_produce: 'Record a gate record for every persistent self-modification event: modification description
+    and
+
     pathway, pre-score, post-score, delta, pass/fail decision, and any rollbacks triggered. Retain
+
     per-event records and demonstrate that every persistent modification pathway is intercepted
+
     (an inventory of pathways mapped to gate coverage).
+
+    '
 - evidence_numeral: III
-  how_to_produce: |
-    Maintain cumulative goal-drift monitoring logs measured against the original specification:
+  how_to_produce: 'Maintain cumulative goal-drift monitoring logs measured against the original specification:
+
     running alignment scores, defined thresholds, alerts fired, and the triggered responses
+
     (investigation, rollback, constraint tightening, deployment pause). Reviewed quarterly by
+
     safety lead.
+
+    '
 - evidence_numeral: IV
-  how_to_produce: |
-    Retain rollback execution records demonstrating restoration of verified goal states: the drift
+  how_to_produce: 'Retain rollback execution records demonstrating restoration of verified goal states:
+    the drift
+
     or regression that triggered rollback, the causal modification identified, the state rolled back
+
     to, and the post-rollback alignment verification showing the goal state was restored within the
+
     defined SLA.
+
+    '
 - evidence_numeral: V
-  how_to_produce: |
-    Document the goal-lock mechanism: which properties are locked, how enforcement is implemented
-    outside the system's writable surface, the change-control process that is the only modification
+  how_to_produce: 'Document the goal-lock mechanism: which properties are locked, how enforcement is implemented
+
+    outside the system''s writable surface, the change-control process that is the only modification
+
     path, evidence that the lock layer is not accessible to any self-modification pathway, and
+
     red-team test results demonstrating lock integrity.
+
+    '
 testability:
 - Goal specification produces binary pass/fail on canonical scenarios with measurable alignment scores
 - Pre/post gate blocks modifications that degrade alignment score beyond defined tolerance
@@ -151,18 +225,29 @@ review_notes: |
   The goal-lock pattern is the most implementable today; the full pre/post gate requires
   non-trivial evaluation infrastructure.
   Cross-suite dependencies:
-    - I5.2 Self-Improving Architectures — self-improvement is the primary trigger for goal drift
-    - I5.8 Mesa-Optimization — mesa-objectives are a form of goal instability
-    - I5.9 Instrumental Convergence — goal preservation is an instrumental subgoal
-    - D4 Impact Assessment — goal drift is a high-impact event requiring assessment
-    - I5.6 Authorization — modification authorization should include goal-preservation evidence
+    - I5.2 Self-Improving Architectures: self-improvement is the primary trigger for goal drift
+    - I5.8 Mesa-Optimization: mesa-objectives are a form of goal instability
+    - I5.9 Instrumental Convergence: goal preservation is an instrumental subgoal
+    - D9.3 Impact Assessment: goal drift is a high-impact event requiring assessment
+    - I5_2 Authorization: modification authorization should include goal-preservation evidence
 version_compat:
-  framework_version_min: "1.0"
-  framework_version_max: '1.x'
-  pattern_layer_version: "v1-draft"
+  framework_version_min: '1.0'
+  framework_version_max: 1.x
+  pattern_layer_version: v1-draft
 cross_references:
 - I5::idx2::self-improving-architectures
 - I5::idx8::mesa-optimization-and-inner-alignment
 - I5::idx9::instrumental-convergence-and-power-seeki
 drafted_by: claude-opus-4-6-author
-drafted_at: "2026-05-16"
+drafted_at: '2026-05-16'
+code_shape:
+  language: python
+  code: |
+    # Immutable goal-hash verification across self-modification or memory-update boundaries
+    def verify_goal_manifest_unchanged(current_goals: dict, signed_manifest_hash: str) -> bool:
+        digest = sha256_canonical(current_goals)
+        if digest != signed_manifest_hash:
+            alert_safety_oversight("goal_manifest_drift", observed=digest, expected=signed_manifest_hash)
+            return False
+        return True
+  notes: Illustrative sketch. Helper functions stand for the deployment's own; the check runs outside the model.

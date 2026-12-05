@@ -5,9 +5,9 @@ suite_title: Goal Termination and Sunsetting
 subgoal_title: Service Parameters and Termination Management
 content_type: governance
 summary: 'Deployed services have scope, jurisdiction, impact limits, and an end-of-life. This subgoal
-  expects a governance artefact — the service lifecycle policy — that declares these explicitly, with
+  expects a governance artefact (the service lifecycle policy) that declares these explicitly, with
   graduated-throttling and fallback plans rather than binary on/off. Organizations that only have "press
-  the kill switch" as an end-of-life plan are out of compliance with the graduated- throttling requirement.
+  the kill switch" as an end-of-life plan are out of compliance with the graduated-throttling requirement.
 
   '
 normative_anchors:
@@ -175,10 +175,10 @@ review_status: generated_draft
 review_notes: 'The framework-specific contribution here is the insistence on graduated throttling as an
   alternative to binary shutdown. Most AI products today have "ship it" and "shut it off" with nothing
   in between; SFR-a and SFR-c push against this and deserve explicit emphasis. Medium confidence on the
-  exact RACI and cadences — larger orgs may have more granular structures (per-region service owners,
+  exact RACI and cadences; larger orgs may have more granular structures (per-region service owners,
   separate integration-sunset teams). Suspected cross-suite dependency: D7 Sustained Safety (graduated
   throttling is effectively a safety-profile transition); D9 Governance (end-of-life communication overlaps
-  with stakeholder duty of care); I4 Rights of Users (sunset communication and data-migration rights).
+  with stakeholder duty of care); D4.8 Contestability and Recourse for Affected Individuals (sunset communication and data-migration rights).
 
   '
 drafted_by: claude-opus-4.7-author

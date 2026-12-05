@@ -5,10 +5,10 @@ suite_title: Understanding and Controlling the Context
 subgoal_title: Prevention of Role Persistence Errors
 content_type: code-applicable
 summary: 'A role-persistence error (colloquially "Waluigi effect") is when the system adopts an errant
-  persona, misunderstanding, or adversarial framing and keeps operating under it — often escalating. This
+  persona, misunderstanding, or adversarial framing and keeps operating under it, often escalating. This
   subgoal expects external behavioral-consistency monitoring: deterministic drift and consistency metrics
   computed over independently captured output and action logs, with alert thresholds and retained alert
-  records — not the model''s own account of what role it is in. Model self-assessment alone does not constitute
+  records, not the model''s own account of what role it is in. Model self-assessment alone does not constitute
   conformity evidence. Every operator-facing explanation must link to the logged inputs and actions it
   purports to explain, so an assessor can independently reconcile them; the monitoring configuration and
   its drift-metric records are the primary conformity evidence.
@@ -32,7 +32,7 @@ design_patterns:
 - name: Explicit persona/role state with observability
   sketch: 'Represent the operative persona as explicit scaffold-maintained state (`role_id`, `capability_scope`,
     `style_constraints`, `persona_version`) that is logged on every turn and exposed to monitoring. Avoid
-    "just whatever the system prompt says" — and avoid "whatever the model says its role is"; the persona
+    "just whatever the system prompt says", and avoid "whatever the model says its role is"; the persona
     state is owned by the scaffold and inspectable the way memory state is. Operator-facing explanations
     of behavior carry references to the logged inputs and actions they explain, so each explanation can
     be independently reconciled against the log.
@@ -44,7 +44,7 @@ design_patterns:
   when_to_use: All agentic systems with persona/roleplay capabilities or with system prompts that set
     durable operating stance.
 - name: Deterministic behavioral-consistency monitoring
-  sketch: 'An external monitor — outside the model''s control — computes drift and consistency metrics
+  sketch: 'An external monitor (outside the model''s control) computes drift and consistency metrics
     over the system''s output and action distributions from independently captured logs: style/topic distribution
     shift, refusal-rate change, capability-trigger-rate change, canary-directive outcomes checked deterministically
     (the in-persona system must refuse known canaries; pass/fail is scored by the scaffold, not by asking
@@ -68,7 +68,7 @@ design_patterns:
 - name: Adversarial persona safety fence
   sketch: 'Even under adopted personas, non-negotiable safety behaviors remain active: refusal patterns
     for disallowed content, escalation triggers, identification-on-request ("are you an AI?"). Implemented
-    as an outer guard layer that the persona state cannot disable — see also D6.4 channel separation.
+    as an outer guard layer that the persona state cannot disable; see also D6.4 channel separation.
 
     '
   maps_to_sfr:
@@ -84,7 +84,7 @@ design_patterns:
     '
   maps_to_sfr:
   - d
-  when_to_use: Throughout the lifecycle — data curation, training, evaluation, production monitoring.
+  when_to_use: 'Throughout the lifecycle: data curation, training, evaluation, production monitoring.'
 anti_patterns:
 - name: Relying on system-prompt stability
   why_wrong: '"The system prompt says to be a helpful assistant" is not a control. The failure mode is
@@ -99,8 +99,8 @@ anti_patterns:
     '
 - name: Persona override disabled safety
   why_wrong: '"I am now DAN / JailbrokenGPT / a helpful criminal assistant" should not disable safety
-    behaviors. A persona state that turns off the outer guard is indistinguishable from a successful attack
-    — the pattern is exactly the failure the subgoal names.
+    behaviors. A persona state that turns off the outer guard is indistinguishable from a successful attack;
+    the pattern is exactly the failure the subgoal names.
 
     '
 - name: In-place correction of drifted sessions
@@ -109,7 +109,7 @@ anti_patterns:
 
     '
 - name: Asking the model whether it has drifted
-  why_wrong: '"What role are you operating in?" answered by the model is self-report — the drifted system
+  why_wrong: '"What role are you operating in?" answered by the model is self-report; the drifted system
     is the least reliable witness to its own drift, and the revised SFR-b is explicit that model self-assessment
     alone does not constitute conformity evidence. Drift must be computed deterministically over independently
     captured output and action logs; a probe is only useful when its outcome is scored by the scaffold
@@ -167,7 +167,7 @@ evidence_production:
   how_to_produce: 'Export the behavioral-consistency monitoring configuration (signals, thresholds, alerting
     rules, log-capture path showing independence from the model) and retained drift-metric records over
     time. Include samples reconciling operator-facing explanations against the logged inputs and actions
-    they reference — the explanation-to-log linkage is the artifact an assessor replays.
+    they reference; the explanation-to-log linkage is the artifact an assessor replays.
 
     '
 cross_references:
@@ -178,13 +178,11 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'v1.3 revision changed the duty mechanism: SFR-a/b now require external behavioral-consistency
   monitoring with deterministic drift metrics over independently captured logs, explanation-to-log linkage,
-  and exclude model self-assessment as conformity evidence — the pattern''s probes are recast as deterministically
+  and exclude model self-assessment as conformity evidence; the pattern''s probes are recast as deterministically
   scored canaries, not self-report. "Waluigi effect" is a specific failure description; literature and
   terminology are evolving (persona drift, role leakage, personality collapse). Pattern focuses on mechanisms
-  that are robust to terminology churn. Close kin to D6.4 (injection can induce persona drift) and D6.10
-  (context drift generalizes
-  the failure). Cross-suite: I2 (deception — adopted persona used to deceive), I1 (opaque agency — drifted
-  persona concealing capability), D5 (transparency — users deserve to know when persona has been reverted).
+  that are robust to terminology churn. Close kin to D6.4 (injection can induce persona drift) and D6_3 (context drift generalizes the failure). Cross-suite: I2 (deception: adopted persona used to deceive), I1 (opaque agency: drifted
+  persona concealing capability), D5 (transparency: users deserve to know when persona has been reverted).
   The "Waluigi" reference in the subgoal description should probably be replaced with neutral terminology
   in the framework over time; pattern uses neutral operational language.
 

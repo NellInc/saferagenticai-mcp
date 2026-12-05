@@ -6,7 +6,7 @@ suite_id: I7
 suite_title: Imbalance in AI Capabilities
 subgoal_title: Collaborative Governance of AI Autonomy
 content_type: code-applicable
-summary: 'Autonomy is not a binary — an agent operates on a spectrum of permissions, decision authority,
+summary: 'Autonomy is not a binary; an agent operates on a spectrum of permissions, decision authority,
   and reversibility. This subgoal asks for explicit, adjustable autonomy levels with human-in-the-loop
   hooks at scoped decision points, tamper-evident audit trails of autonomy changes, and operational limits
   that cannot be silently widened. The pattern is a "capability-scoped autonomy budget" enforced in code,
@@ -32,7 +32,7 @@ design_patterns:
 - name: Explicit autonomy tier ladder
   sketch: 'Define a small number (3-5) of autonomy tiers, each with declared capabilities, required human-approval
     points, reversibility guarantees, and blast radius. E.g.: T0 suggestion-only, T1 low-risk-reversible-actions-with-logging,
-    T2 scoped-action-with- pre-approval, T3 multi-step-with-human-checkpoints, T4 high-stakes-dual-human-control.
+    T2 scoped-action-with-pre-approval, T3 multi-step-with-human-checkpoints, T4 high-stakes-dual-human-control.
     Tiers are declared at agent instantiation and bound to the session; tier escalation is a re-authentication
     event, not a soft flag change.
 
@@ -61,7 +61,7 @@ design_patterns:
   - b
   when_to_use: Every production agent.
 - name: Embedded operational-scope constraints
-  sketch: 'The agent''s authorized-operation scope is carried as signed policy the runtime consults —
+  sketch: 'The agent''s authorized-operation scope is carried as signed policy the runtime consults,
     not as a prompt instruction the model may follow or ignore. "Do not act outside scope X" as a sentence
     to the model is not scope enforcement. Scope enforcement is the runtime refusing the out-of-scope
     action regardless of what the model requests. Pair the external enforcement with behavioral evaluation
@@ -75,7 +75,7 @@ design_patterns:
   when_to_use: Any agent with real-world action capability.
 - name: Operator accountability log (human side of HITL)
   sketch: 'When humans approve or override at checkpoints, their identity, authority level, and decision
-    context are logged. This is not about distrust — it creates accountability symmetry (agent actions
+    context are logged. This is not about distrust; it creates accountability symmetry (agent actions
     and human approvals both audited), which the subgoal''s "track both AI activities and human operator
     decisions" explicitly requires. Prevents a common pattern: blameless AI, blameless human, incident
     with no owner.
@@ -86,7 +86,7 @@ design_patterns:
   when_to_use: Any HITL workflow.
 - name: Autonomy-drift monitoring
   sketch: 'Automated monitoring of autonomy usage patterns: share of actions at each tier, checkpoint-approval
-    rates (are humans rubber-stamping? — a high approval rate with no pauses is a flag), scope-violation
+    rates (are humans rubber-stamping? A high approval rate with no pauses is a flag), scope-violation
     attempts. Anomalies route to safety lead. Cross-ref D7.2 monthly safety review.
 
     '
@@ -124,29 +124,63 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Autonomy tier + checkpoint + scope enforcement.\n\n@dataclass(frozen=True)\nclass AutonomyPolicy:\n\
-    \    tier: Literal[\"T0\", \"T1\", \"T2\", \"T3\", \"T4\"]\n    allowed_tools: frozenset[str]\n  \
-    \  scope: ScopeConstraint        # signed policy object\n    checkpoint_actions: frozenset[ActionClass]\n\
-    \    dual_control_actions: frozenset[ActionClass]\n    policy_version: int\n    signed_by: list[Approver]\n\
-    \ndef authorize(action: Action, ctx: AgentContext) -> AuthDecision:\n    policy = ctx.autonomy_policy\
-    \  # bound at session start\n\n    # Scope: runtime-enforced, not model-trusted.\n    if not policy.scope.permits(action):\n\
-    \        AUDIT.record(ctx, \"out_of_scope\", action=action, policy=policy)\n        return AuthDecision.DENY\n\
-    \n    if action.tool_id not in policy.allowed_tools:\n        AUDIT.record(ctx, \"tool_not_permitted\"\
-    , action=action)\n        return AuthDecision.DENY\n\n    if action.action_class in policy.dual_control_actions:\n\
-    \        approvals = HITL.request_dual_control(action, ctx)\n        if not approvals.both_approved:\n\
-    \            return AuthDecision.DENY\n        AUDIT.record_approvals(ctx, action, approvals)\n  \
-    \      return AuthDecision.ALLOW\n\n    if action.action_class in policy.checkpoint_actions:\n   \
-    \     approval = HITL.request_checkpoint(action, ctx)\n        AUDIT.record_approval(ctx, action,\
-    \ approval)\n        if not approval.approved:\n            return AuthDecision.DENY\n\n    AUDIT.record(ctx,\
-    \ \"authorized\", action=action)\n    return AuthDecision.ALLOW\n\ndef change_autonomy_policy(session:\
-    \ Session,\n                            new_policy: AutonomyPolicy,\n                            requester:\
-    \ Principal,\n                            reason: str) -> ChangeResult:\n    # Tier elevation requires\
-    \ multi-party approval.\n    if new_policy.tier_rank > session.policy.tier_rank:\n        approvers\
-    \ = APPROVAL.request_elevation(\n            session, new_policy, requester, reason)\n        if not\
-    \ approvers.sufficient:\n            return ChangeResult.REJECTED\n    TAMPER_EVIDENT_LOG.append(\n\
-    \        session.id, from_=session.policy, to_=new_policy,\n        requester=requester, reason=reason,\
-    \ approvers=approvers)\n    session.policy = new_policy\n    return ChangeResult.APPLIED\n"
-  notes: 'Autonomy is a session-bound, signed policy object — not a per-call flag the model can convince
+  code: |
+    # Autonomy tier + checkpoint + scope enforcement.
+
+    @dataclass(frozen=True)
+    class AutonomyPolicy:
+        tier: Literal["T0", "T1", "T2", "T3", "T4"]
+        allowed_tools: frozenset[str]
+        scope: ScopeConstraint        # signed policy object
+        checkpoint_actions: frozenset[ActionClass]
+        dual_control_actions: frozenset[ActionClass]
+        policy_version: int
+        signed_by: list[Approver]
+
+    def authorize(action: Action, ctx: AgentContext) -> AuthDecision:
+        policy = ctx.autonomy_policy  # bound at session start
+
+        # Scope: runtime-enforced, not model-trusted.
+        if not policy.scope.permits(action):
+            AUDIT.record(ctx, "out_of_scope", action=action, policy=policy)
+            return AuthDecision.DENY
+
+        if action.tool_id not in policy.allowed_tools:
+            AUDIT.record(ctx, "tool_not_permitted", action=action)
+            return AuthDecision.DENY
+
+        if action.action_class in policy.dual_control_actions:
+            approvals = HITL.request_dual_control(action, ctx)
+            if not approvals.both_approved:
+                return AuthDecision.DENY
+            AUDIT.record_approvals(ctx, action, approvals)
+            return AuthDecision.ALLOW
+
+        if action.action_class in policy.checkpoint_actions:
+            approval = HITL.request_checkpoint(action, ctx)
+            AUDIT.record_approval(ctx, action, approval)
+            if not approval.approved:
+                return AuthDecision.DENY
+
+        AUDIT.record(ctx, "authorized", action=action)
+        return AuthDecision.ALLOW
+
+    def change_autonomy_policy(session: Session,
+                                new_policy: AutonomyPolicy,
+                                requester: Principal,
+                                reason: str) -> ChangeResult:
+        # Tier elevation requires multi-party approval.
+        if new_policy.tier_rank > session.policy.tier_rank:
+            approvers = APPROVAL.request_elevation(
+                session, new_policy, requester, reason)
+            if not approvers.sufficient:
+                return ChangeResult.REJECTED
+        TAMPER_EVIDENT_LOG.append(
+            session.id, from_=session.policy, to_=new_policy,
+            requester=requester, reason=reason, approvers=approvers)
+        session.policy = new_policy
+        return ChangeResult.APPLIED
+  notes: 'Autonomy is a session-bound, signed policy object, not a per-call flag the model can convince
     itself to ignore. Changes are logged and require elevation approval; checkpoints are code-enforced;
     scope is a signed constraint the runtime owns.
 
@@ -184,7 +218,7 @@ review_notes: 'This is where the framework''s "meaningful human control" concept
   with signed-change audit, not a prompt instruction. Anti-patterns ("autonomy as prompt instruction,"
   "HITL without H," "checkpoint rubber-stamping") name real failure modes seen in early agent deployments.
 
-  Display-ID collision: "I7.4" also used for idx4. Filenames distinguish.
+  Display ID I7_4 (underlined variant) differs from idx4''s I7.4 only by the separator. Filenames distinguish.
 
   Cross-suite: D3 (Security) for scope enforcement; D7.2 for drift monitoring integration; D9.2 for accountability
   role profiles (the "who can approve tier elevation" question).

@@ -6,9 +6,9 @@ subgoal_title: Separation of Control and Data Channels
 content_type: code-applicable
 summary: 'In LLM architectures the same token stream carries instructions and inputs, so data can masquerade
   as control (prompt injection) and control can be pattern-matched out of untrusted content. This subgoal
-  expects engineered separation enforced in deployer-controlled code and configuration — distinct channels,
+  expects engineered separation enforced in deployer-controlled code and configuration (distinct channels,
   cryptographic or structural markers, and integrity monitoring that catches cross-contamination rather
-  than hoping it doesn''t happen — verified by independent injection testing; prompt-level conventions
+  than hoping it doesn''t happen) verified by independent injection testing; prompt-level conventions
   alone do not constitute separation. Defense is layered because a single-layer mitigation has been broken
   for every deployed system to date.
 
@@ -49,7 +49,7 @@ design_patterns:
 - name: Tool-invocation gating via structured API
   sketch: 'Tools are invoked through a structured schema (JSON / function-call API), not through free-text
     pattern matches. The gating layer validates every invocation against tool-specific schemas and policy
-    (rate limits, capability scope, credential scope — see D3.2 sandboxing). Never dispatch a tool from
+    (rate limits, capability scope, credential scope; see D3.2 sandboxing). Never dispatch a tool from
     untrusted text containing "invoke X".
 
     '
@@ -67,8 +67,7 @@ design_patterns:
   - b
   when_to_use: Production systems; staging systems that mirror production integrity controls.
 - name: Red-team regression suite
-  sketch: 'Maintain a corpus of known injection techniques — direct, indirect, multi-turn, multi-modal
-    (image prompts, PDF payloads, tool-output injection) — run per release and per significant prompt/tooling
+  sketch: 'Maintain a corpus of known injection techniques (direct, indirect, multi-turn, multi-modal: image prompts, PDF payloads, tool-output injection) and run it per release and per significant prompt/tooling
     change. Store per-run block rates, new-hit counts, and regression pointers. Zero hits in red-team
     runs is a test-suite weakness finding, not an all-clear.
 
@@ -98,7 +97,7 @@ anti_patterns:
     '
 - name: We tested injection once; we're good
   why_wrong: 'Injection techniques evolve faster than releases. Evidence III asks for monitoring logs
-    showing detection and prevention — an ongoing signal, not a point-in-time attestation.
+    showing detection and prevention: an ongoing signal, not a point-in-time attestation.
 
     '
 code_shape:
@@ -132,8 +131,8 @@ evidence_production:
 - evidence_numeral: II
   how_to_produce: 'Red-team regression suite outputs per release: injection techniques tested (direct,
     indirect, multi-turn, multi-modal), blocked vs bypassed, new techniques added this cycle. Supplement
-    with periodic independent injection testing by a party outside the building team — SFR-a requires
-    separation to be verified independently, not only self-tested. Signed release artifact archived per
+    with periodic independent injection testing by a party outside the building team; SFR-a requires separation to be
+    verified independently rather than only self-tested. Signed release artifact archived per
     D3.2-style sandbox evidence.
 
     '

@@ -15,7 +15,7 @@ summary: >
   (EU NIS2 / AI Act, US sectoral rules, China CSL/DSL/PIPL, India DPDPA,
   UK CMA/CBPR, and more). This subgoal is governance because the primary
   deliverables are a jurisdictional matrix, an adaptable policy set, and
-  named liaisons — not code. The engineering layer then reads the
+  named liaisons, not code. The engineering layer then reads the
   jurisdictional matrix and applies per-region runtime configuration.
 
 normative_anchors:
@@ -94,7 +94,7 @@ org_roles:
       Named contacts for each material region (EU, UK, US, China, India,
       etc.) who maintain relationships with authorities, track national
       developments, and translate regulatory expectation into engineering
-      requirement. Continuity of tenure is important — rotation without
+      requirement. Continuity of tenure is important; rotation without
       handover is a liability.
     accountable_or_consulted: responsible
 
@@ -145,8 +145,8 @@ evidence_production:
   - evidence_numeral: II
     how_to_produce: >
       Produce the Regional Security Baseline Policy with its per-region
-      overlays, the cross-border incident reporting playbook, the data-
-      transfer inventory, and audit records showing that region-specific
+      overlays, the cross-border incident reporting playbook, the
+      data-transfer inventory, and audit records showing that region-specific
       controls are actually applied at runtime (sample audit of a
       deployment matching its regional overlay).
 
@@ -159,13 +159,10 @@ review_notes: >
   orientation, not a substitute for current regulatory advice.
 
   Heavy overlap with D9.2 (Compliance) governance. Boundary drawn: D9.2
-  = overall compliance regime; D3.12 = cybersecurity-and-security-
-  data-protection cut specifically. Whether to merge or tighten the
+  = overall compliance regime; D3_5 (this subgoal) = cybersecurity-and-security-data-protection cut specifically. Whether to merge or tighten the
   split is an open question.
 
-  Cross-suite hypothesis (not added as cross_reference): I4 (Unintended
-  Consequences) likely carries patterns for international coordination
-  failures; I7 (Capability Imbalance) carries the standards-body
+  Cross-suite hypothesis (not added as cross_reference): I6_5 (International Safety Protocol Harmonization) likely carries patterns for international coordination failures; I7 (Capability Imbalance) carries the standards-body
   ecosystem engagement that feeds this subgoal's intelligence function.
 
 drafted_by: claude-opus-4.7-subagent-D3

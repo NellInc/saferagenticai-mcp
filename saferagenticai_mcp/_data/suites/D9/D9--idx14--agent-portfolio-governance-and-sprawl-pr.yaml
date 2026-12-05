@@ -1,14 +1,14 @@
 id: D9::idx14::agent-portfolio-governance-and-sprawl-pr
-display_id: "D9_5"
+display_id: D9_5
 is_underlined_variant: true
-display_id_variant_note: "D9.5_underlined"
+display_id_variant_note: D9.5_underlined
 suite_id: D9
 suite_title: Responsible Governance of AAI Safety
 subgoal_title: Agent Portfolio Governance and Sprawl Prevention
 content_type: code-applicable
 summary: 'As organizations deploy agents across teams and functions, without centralized inventory management
-  agent sprawl creates compounding governance failures: orphaned agents operating without oversight,
-  version incompatibilities between agent generations, cumulative security exposure from forgotten deployments,
+  agent sprawl creates compounding governance failures: orphaned agents operating without oversight, version
+  incompatibilities between agent generations, cumulative security exposure from forgotten deployments,
   and provenance failures when no one knows who authorized an agent. This subgoal asks for: (1) a centralized
   agent registry with ownership and authorization records, (2) lifecycle management including mandatory
   re-authorization, (3) portfolio audits for orphaned or unauthorized agents, (4) compatibility standards
@@ -55,10 +55,10 @@ design_patterns:
   when_to_use: When agent deployments persist across quarters or are managed by rotating team membership.
 - name: Orphan detection sweep
   sketch: 'Automated periodic scan comparing running agent processes and active credentials against the
-    registry. Any agent found running without a current registry entry, or with an expired entry, is
-    flagged for immediate review with automatic credential suspension pending investigation. Sweep runs
-    at least weekly; results reported to the security and governance teams. Detected orphans are traced
-    to their origin and the authorization gap addressed.
+    registry. Any agent found running without a current registry entry, or with an expired entry, is flagged
+    for immediate review with automatic credential suspension pending investigation. Sweep runs at least
+    weekly; results reported to the security and governance teams. Detected orphans are traced to their
+    origin and the authorization gap addressed.
 
     '
   maps_to_sfr:
@@ -76,9 +76,9 @@ anti_patterns:
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Agent registry export: current entries with fields (ID, owner, authorizer, scope,
-    dates). Schema documentation. Access control configuration showing who can write to the registry
-    and under what approval process.
+  how_to_produce: 'Agent registry export: current entries with fields (ID, owner, authorizer, scope, dates).
+    Schema documentation. Access control configuration showing who can write to the registry and under
+    what approval process.
 
     '
 - evidence_numeral: II
@@ -94,9 +94,9 @@ evidence_production:
 
     '
 - evidence_numeral: IV
-  how_to_produce: 'Retirement procedure documentation: steps for graceful agent shutdown, credential
-    revocation confirmation, registry update, data handling for agent-stored state, and post-retirement
-    audit. Sample retirement records.
+  how_to_produce: 'Retirement procedure documentation: steps for graceful agent shutdown, credential revocation
+    confirmation, registry update, data handling for agent-stored state, and post-retirement audit. Sample
+    retirement records.
 
     '
 - evidence_numeral: V
@@ -109,10 +109,9 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'The mandatory re-authorization cycle expiry period (90/180 days) is illustrative; the appropriate
   interval depends on organizational risk tolerance and agent privilege level and should be set explicitly
-  in policy. The "shadow agent deployment" anti-pattern is a genuine cultural challenge — registration
-  friction is a real barrier and reducing it is as important as enforcing compliance. Cross-suite: D9::idx12
-  (poor attribution of responsibility), D5 (authorization and scope), D9::idx5 (independent verification),
-  I5 (manipulation and deception via rogue agents).
+  in policy. The "shadow agent deployment" anti-pattern is a genuine cultural challenge: registration friction is a real barrier and reducing it is as important as enforcing compliance. Cross-suite: D9::idx12
+  (poor attribution of responsibility), D3.1 (authorization and scope), D9::idx5 (independent verification),
+  I2 (Deception: manipulation and deception via rogue agents).
 
   RELABELED 2026-06-10: content_type changed from governance to code-applicable to match the design_patterns/anti_patterns
   blocks this file actually carries (schema contract). The prose is org/governance-facing, so restructuring
@@ -126,3 +125,18 @@ version_compat:
 drafted_by: claude-sonnet-4-6-author
 drafted_at: 2026-05-21
 anchor_exemplar: D9::idx12::attribution-of-responsibility-in-complex
+cross_references:
+- D9::idx12::attribution-of-responsibility-in-complex
+- D3::idx1::authorization
+- D3::idx10::default-deny-agent-capability-posture
+code_shape:
+  language: python
+  code: |
+    # Centralized agent registry gate blocking unregistered or expired agent instances
+    def authorize_agent_deployment(agent_id: str, registry: dict[str, dict], now_ts: int) -> bool:
+        entry = registry.get(agent_id)
+        if not entry or entry.get("status") != "active":
+            return False
+        if entry.get("review_expires_at", 0) < now_ts:
+            return False
+        return bool(entry.get("named_owner"))

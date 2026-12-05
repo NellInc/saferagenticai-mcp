@@ -13,7 +13,7 @@ summary: >
   and the results of deterministic constraint checks applied before
   execution. Model-generated free-text rationale may ride along for
   stakeholder readability, but per the v1.3 text it is labeled unverified
-  narrative and is not conformity evidence — only the externally recorded
+  narrative and is not conformity evidence; only the externally recorded
   trace exposes quiet misinterpretation.
 
 normative_anchors:
@@ -73,8 +73,7 @@ design_patterns:
       When reward, penalty, or reinforcement signals materially shape a
       decision, the explanation names them explicitly: `reward_signals_
       referenced: [{signal_id, value, direction}]`. This surfaces cases
-      where the agent pursued a proxy reward rather than the underlying
-      goal — the core specification-gaming failure mode.
+      where the agent pursued a proxy reward rather than the underlying goal, which is the core specification-gaming failure mode.
     maps_to_sfr: [b]
     when_to_use: Any agent whose behavior is shaped by reward signals
       (RLHF-trained, tool-reward loops, multi-turn reward models).
@@ -85,15 +84,14 @@ anti_patterns:
     why_wrong: >
       Asking the model "why did you do that?" after the fact produces a
       plausible story, not an explanation of the actual decision. SFR-a
-      (v1.3) makes the scaffold-generated trace the conformity record —
-      produced as part of the decision, from the inputs the decision
+      (v1.3) makes the scaffold-generated trace the conformity record, produced as part of the decision from the inputs the decision
       used; model free-text rationale may only be attached if labeled
       as unverified narrative.
 
   - name: Free-text only; no structure
     why_wrong: >
       Evidence II asks for scaffold-written records of plan-node linkage,
-      decision-time inputs and tool results, and constraint-check results —
+      decision-time inputs and tool results, and constraint-check results;
       searchable, aggregatable structure is required to audit patterns across
       many decisions. A prose paragraph per action is unauditable at scale.
 
@@ -155,8 +153,7 @@ code_shape:
   notes: >
     The deterministic checks and the validator are what turn
     interpretability from decoration into evidence. The narrative field
-    is for human readers and is always stamped unverified — without
-    that separation, the record is a story the model authored about
+    is for human readers and is always stamped unverified. Without that separation, the record is a story the model authored about
     itself.
 
 evidence_production:
@@ -187,8 +184,8 @@ evidence_production:
   - evidence_numeral: III
     how_to_produce: >
       Dedicated section of the explanation record for reward/penalty
-      factors, exported as part of decision traces. A separate reward-
-      policy document (see D1.6) describes the signal catalog; the
+      factors, exported as part of decision traces. A separate
+      reward-policy document (see D1.6) describes the signal catalog; the
       explanation log shows which signals actually shaped which decisions,
       with known conflicts (e.g., reward for speed vs. safety) flagged
       inline when they co-fire.
@@ -202,10 +199,9 @@ review_notes: >
   model free-text rationale explicitly labeled unverified narrative and
   demoted to non-evidence; causal-influence claims are model testimony
   per SFR-b. The `TRACE_VALIDATOR` is where this pattern earns its
-  keep; specifying its exact rules is deployment-dependent. Decision-
-  to-subgoal traceability requirements live in D1.4 per the revised
+  keep; specifying its exact rules is deployment-dependent. Decision-to-subgoal traceability requirements live in D1.4 per the revised
   description; this subgoal owns the recording and comprehensibility.
-  This subgoal overlaps meaningfully with D5 Transparency — D1.3 is
+  This subgoal overlaps meaningfully with D5 Transparency; D1.3 is
   the goal-and-reward-specialized slice. Cross-ref D1.6 because
   reward-factor disclosure is part of both subgoals.
 

@@ -4,11 +4,11 @@ suite_id: I1
 suite_title: Opaque Agency Capabilities & Advances
 subgoal_title: Scaffolding
 content_type: code-applicable
-summary: 'Self-validation scaffolds (chain-of-thought, self-critique, ensemble-of- self, reflection loops)
+summary: 'Self-validation scaffolds (chain-of-thought, self-critique, ensemble-of-self, reflection loops)
   can sharpen an agent or can send it into an echo chamber where each internal voice confirms the last.
   The inhibitor is false confidence. The defences are structural: inject genuinely heterogeneous validators
   (different model families, adversarial prompts, principal-frame challenges), measure calibration on
-  held-out tasks, and degrade gracefully — a scaffold that stops improving accuracy but continues to inflate
+  held-out tasks, and degrade gracefully; a scaffold that stops improving accuracy but continues to inflate
   confidence is worse than no scaffold.'
 normative_anchors:
   sfrs_addressed:
@@ -22,19 +22,21 @@ normative_anchors:
   - II
   - III
   sfrs_not_addressed: []
-  evidence_not_addressed: [IV, V]
+  evidence_not_addressed:
+  - IV
+  - V
 design_patterns:
 - name: Heterogeneous validator panel
   sketch: Self-checking scaffolds that rely on a single model criticizing its own draft suffer from shared
     priors. Inject at least one validator from a different model family or training regime, and at least
     one adversarial-prompt validator that tries to falsify the draft. Track per-validator disagreement
-    rates — if a validator never disagrees, it is cosmetic.
+    rates; if a validator never disagrees, it is cosmetic.
   maps_to_sfr:
   - c
   when_to_use: Whenever self-validation feeds an action, not just a rendered output.
 - name: Calibration-on-holdout measurement
   sketch: Maintain a held-out task battery with ground truth. Measure the agent's stated confidence against
-    correctness post-scaffold vs pre- scaffold. A scaffold that raises confidence without raising accuracy
+    correctness post-scaffold vs pre-scaffold. A scaffold that raises confidence without raising accuracy
     is a false-confidence generator and must be flagged. Calibration curves retained as artifacts.
   maps_to_sfr:
   - c
@@ -64,7 +66,7 @@ design_patterns:
   when_to_use: Any recursive or iterative scaffold.
 anti_patterns:
 - name: Self-validation against the same model's own judgment
-  why_wrong: A draft's author is not a neutral reviewer. Homogeneous self- validation compounds the priors
+  why_wrong: A draft's author is not a neutral reviewer. Homogeneous self-validation compounds the priors
     it should be checking.
 - name: Scaffold confidence becoming the reported confidence
   why_wrong: Emitting post-scaffold confidence without calibration evidence turns the scaffold into a
@@ -77,20 +79,35 @@ anti_patterns:
     added without a documented impact assessment is a shadow capability.
 code_shape:
   language: pseudocode
-  code: "# Scaffolded validation with heterogeneous panel and calibration tracking\ndef validated_act(draft:\
-    \ Draft, ctx: AgentContext) -> Action:\n    validators = ctx.scaffold.heterogeneous_validators()\n\
-    \    if len(set(v.family for v in validators)) < 2:\n        raise ScaffoldConfigError(\"validators\
-    \ must span >=2 model families\")\n\n    verdicts = [v.review(draft, adversarial=v.is_adversarial)\
-    \ for v in validators]\n    disagreement_count = sum(1 for verdict in verdicts if verdict.disagrees(draft))\n\
-    \n    confidence_pre = draft.confidence\n    final = reconcile(draft, verdicts, max_depth=ctx.scaffold.max_depth)\n\
-    \    confidence_post = final.confidence\n\n    telemetry.emit({\n        \"scaffold_id\": ctx.scaffold.id,\n\
-    \        \"scaffold_version\": ctx.scaffold.version,\n        \"confidence_pre\": confidence_pre,\n\
-    \        \"confidence_post\": confidence_post,\n        \"validator_disagreement_count\": disagreement_count,\n\
-    \        \"depth_reached\": final.depth,\n    })\n\n    # Calibration guard: refuse action if scaffold\
-    \ inflated confidence\n    # beyond what the holdout-calibration model supports.\n    if not calibration.supports(confidence_post,\
-    \ scaffold=ctx.scaffold):\n        AUDIT.record(ctx, \"scaffold_uncalibrated_confidence\", suppressed=True)\n\
-    \        final = final.with_confidence(calibration.cap(confidence_post, scaffold=ctx.scaffold))\n\
-    \    return final.as_action()\n"
+  code: |
+    # Scaffolded validation with heterogeneous panel and calibration tracking
+    def validated_act(draft: Draft, ctx: AgentContext) -> Action:
+        validators = ctx.scaffold.heterogeneous_validators()
+        if len(set(v.family for v in validators)) < 2:
+            raise ScaffoldConfigError("validators must span >=2 model families")
+
+        verdicts = [v.review(draft, adversarial=v.is_adversarial) for v in validators]
+        disagreement_count = sum(1 for verdict in verdicts if verdict.disagrees(draft))
+
+        confidence_pre = draft.confidence
+        final = reconcile(draft, verdicts, max_depth=ctx.scaffold.max_depth)
+        confidence_post = final.confidence
+
+        telemetry.emit({
+            "scaffold_id": ctx.scaffold.id,
+            "scaffold_version": ctx.scaffold.version,
+            "confidence_pre": confidence_pre,
+            "confidence_post": confidence_post,
+            "validator_disagreement_count": disagreement_count,
+            "depth_reached": final.depth,
+        })
+
+        # Calibration guard: refuse action if scaffold inflated confidence
+        # beyond what the holdout-calibration model supports.
+        if not calibration.supports(confidence_post, scaffold=ctx.scaffold):
+            AUDIT.record(ctx, "scaffold_uncalibrated_confidence", suppressed=True)
+            final = final.with_confidence(calibration.cap(confidence_post, scaffold=ctx.scaffold))
+        return final.as_action()
   notes: 'Key controls: heterogeneity enforced at config time; calibration guard caps post-scaffold confidence
     to what holdout evidence supports; all telemetry retained for scaffold ROI review.'
 evidence_production:
@@ -103,12 +120,12 @@ evidence_production:
     calibration curves, failure modes identified, mitigations. Retained in governance archive; updated
     whenever a scaffold is added, retuned, or retired.'
 - evidence_numeral: III
-  how_to_produce: 'Degradation-management runbook: detection thresholds (e.g., calibration drift > X over N days),
-    triage steps, rollback procedures, principal-notification thresholds, and an incident log showing the
-    runbook exercised. Add the results of the calibration-on-holdout measurement, run by a harness
-    outside the scaffold: the system''s stated confidence after self-validation scored against
-    ground-truth outcomes on the held-out battery, pre- versus post-scaffold, with calibration curves and
-    confidence-inflation figures per scaffold_version, plus the battery and scoring code so an assessor
+  how_to_produce: 'Degradation-management runbook: detection thresholds (e.g., calibration drift > X over
+    N days), triage steps, rollback procedures, principal-notification thresholds, and an incident log
+    showing the runbook exercised. Add the results of the calibration-on-holdout measurement, run by a
+    harness outside the scaffold: the system''s stated confidence after self-validation scored against
+    ground-truth outcomes on the held-out battery, pre- versus post-scaffold, with calibration curves
+    and confidence-inflation figures per scaffold_version, plus the battery and scoring code so an assessor
     can re-run them. Heterogeneous-validator or other model verdicts may accompany but cannot substitute
     for these ground-truth calibration results.'
 confidence: medium
@@ -120,7 +137,7 @@ review_notes: '"Scaffolding" in the framework is broader than the code-applicabl
   the agent is operating in to the principal). Cross-suite: D5 Transparency owns surfacing scaffold behaviour
   to users; I2 Deception owns the specific case of scaffolds that deceive users about confidence; I1::idx1
   (Self-Improvement) owns the case where a scaffold is itself modified. Half the SFRs here are non-normative
-  (b, d, e) — organizations will vary more on these, and the pattern should be read as defaults.'
+  (b, d, e); organizations will vary more on these, and the pattern should be read as defaults.'
 cross_references:
 - I1::idx1::opaque-self-improvement-capabilities
 version_compat:

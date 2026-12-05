@@ -7,9 +7,7 @@ content_type: governance
 summary: 'Value alignment at the suite-root level is the organization''s governance spine for values:
   who decides what the system holds as values, how those values are codified into machine-operational
   form, who audits drift, and what happens when a value threshold is crossed. Without a durable governance
-  frame, downstream code-level alignment work has nothing authoritative to align to. The framework expects
-  formal artifacts — a signed values codex, a multidisciplinary elicitation record, a threshold-breach
-  SOP (the "red button"), and an audit register — not internal wiki pages. These scaffold-produced artifacts
+  frame, downstream code-level alignment work has nothing authoritative to align to. The framework expects formal artifacts rather than internal wiki pages: a signed values codex, a multidisciplinary elicitation record, a threshold-breach SOP (the "red button"), and an audit register. These scaffold-produced artifacts
   are the primary conformity evidence: threshold monitoring runs external to the model on deterministic
   triggers over observable behavior, and model-generated narrative does not by itself constitute the record.
 
@@ -28,7 +26,8 @@ normative_anchors:
   - V
   - VI
   sfrs_not_addressed: []
-  evidence_not_addressed: [VII]
+  evidence_not_addressed:
+  - VII
 policy_elements:
 - name: Values Codex (formal document)
   description: 'A versioned, board-approved document enumerating the system''s core values, their definitions,
@@ -46,7 +45,7 @@ policy_elements:
 - name: Multidisciplinary Value Elicitation Protocol
   description: 'Documented process for originating and revising Codex entries: facilitated workshops with
     a standing panel including engineers, social scientists, ethicists, philosophers, domain experts,
-    and — critically — representative end-users and affected-community delegates. Each Codex entry carries
+    and (critically) representative end-users and affected-community delegates. Each Codex entry carries
     an elicitation record: who was present, what inputs were considered, dissenting views, and the rationale
     for inclusion. Diversity metrics (discipline, geography, language, lived experience) are reported
     quarterly to an Ethics Board.
@@ -67,22 +66,23 @@ policy_elements:
 - name: Threshold-Breach ("Red Button") SOP
   description: 'Named, rehearsed procedure for the case where a value threshold is crossed in production.
     Detection signals are deterministic triggers on observable behavior (hard refusal triggered, value-conflict
-    score above a defined cutoff, human-raised incident), evaluated by monitoring components external to
-    the model — never the model''s own report that a threshold was crossed. Specifies immediate containment
+    score above a defined cutoff, human-raised incident), evaluated by monitoring components external
+    to the model, never the model''s own report that a threshold was crossed. Specifies immediate containment
     actions (capability disable, rollback, session-halt), escalation tree, investigation cadence, public-communications
-    gate, and closure criteria. The emergency-stop path is tested end to end — from trigger through actual
-    capability shutdown — not just tabletop-reviewed; drilled at least semi-annually.
+    gate, and closure criteria. The emergency-stop path is tested end to end (from trigger through actual
+    capability shutdown) rather than only tabletop-reviewed, and is drilled at least semi-annually.
 
     '
   maps_to_sfr:
   - c
 - name: Value-Decision Audit Register
-  description: 'Append-only log, produced by the deployment scaffold rather than assembled from model narration,
-    of decisions the system made where a value was materially determinative: refusals, escalations, value-conflict
-    resolutions, threshold-adjacent outputs. Each entry links to the Codex entry (value rule or policy)
-    applied and to the underlying trace; model-generated rationale text may be attached but does not by
-    itself constitute the record. Reviewed monthly for patterns (which values drive the most refusals?
-    which are never invoked?) and quarterly against external benchmarks. Feeds the Codex revision cycle.
+  description: 'Append-only log, produced by the deployment scaffold rather than assembled from model
+    narration, of decisions the system made where a value was materially determinative: refusals, escalations,
+    value-conflict resolutions, threshold-adjacent outputs. Each entry links to the Codex entry (value
+    rule or policy) applied and to the underlying trace; model-generated rationale text may be attached
+    but does not by itself constitute the record. Reviewed monthly for patterns (which values drive the
+    most refusals? which are never invoked?) and quarterly against external benchmarks. Feeds the Codex
+    revision cycle.
 
     '
   maps_to_sfr:
@@ -159,20 +159,19 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'For each Codex entry, maintain a test-case register: simulated value-conflict scenarios
-    and edge cases, expected behavior, actual behavior observed on the latest model snapshot. Results are
-    scored by human reviewers or deterministic checks — never by the system under test or an unchecked
+    and edge cases, expected behavior, actual behavior observed on the latest model snapshot. Results
+    are scored by human reviewers or deterministic checks, never by the system under test or an unchecked
     model judge. Run regression as a blocking gate on model updates. Archive test artifacts.
 
     '
 - evidence_numeral: IV
-  how_to_produce: 'Publish the Threshold-Breach ("red button") SOP with its activation criteria and deviation-reporting
+  how_to_produce: Publish the Threshold-Breach ("red button") SOP with its activation criteria and deviation-reporting
     steps. Export the trigger configuration of the external monitoring components (hard-refusal triggers,
     value-conflict score cutoffs, human-raised incident intake) and their alert logs for each threshold
-    crossing. Retain end-to-end red-button test results from the semi-annual drills showing trigger,
-    activation and actual capability shutdown or session halt, with timing, alongside drill reports
-    (scenario, participants, gaps, remediations). Link each production incident to SOP execution records
-    showing actions taken at each step. The model''s own report that a threshold was crossed cannot
-    substitute for these records.'
+    crossing. Retain end-to-end red-button test results from the semi-annual drills showing trigger, activation
+    and actual capability shutdown or session halt, with timing, alongside drill reports (scenario, participants,
+    gaps, remediations). Link each production incident to SOP execution records showing actions taken
+    at each step. The model's own report that a threshold was crossed cannot substitute for these records.
 - evidence_numeral: V
   how_to_produce: 'Extract from the Value-Decision Audit Register on demand: per-decision trace including
     Codex entry invoked, input context, output, and any conflict resolution applied. Monthly report summarizes
@@ -186,18 +185,18 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'The root D4 subgoal sits awkwardly — it is simultaneously the suite overview and a concrete
+review_notes: 'The root D4 subgoal sits awkwardly: it is simultaneously the suite overview and a concrete
   requirement. Treating it as the governance spine (charter + board + codex + audit register) and letting
   the specific sub-patterns (D4.1-D4.9̲) handle the detailed mechanisms seems cleanest; downstream patterns
   anchor back here.
 
-  Cross-suite dependencies (for consolidation phase, not cross_references this phase): D1 (Goals — values
+  Cross-suite dependencies (for consolidation phase, not cross_references this phase): D1 (Goals: values
   shape goals but are distinct; Codex must be differentiable from the system''s goal specification); D5
-  (Transparency — Codex must be externally inspectable); D9 (Governance — the Ethics Board is one tentacle
-  of the broader AAI governance framework; violation register feeds D9.2); D7 (Safe System — training
-  and recertification rhyme with D7.2 culture-of-safety). On the inhibitor side: I2 (Deception — protects
-  against value-manipulation attacks); I3 (Context Degradation — the D4 audit register detects value drift);
-  I7 (Imbalance — elicitation diversity is the D4-side counterpart).
+  (Transparency: Codex must be externally inspectable); D9 (Governance: the Ethics Board is one tentacle
+  of the broader AAI governance framework; violation register feeds D9.2); D7 (Safe System: training
+  and recertification rhyme with D7.2 culture-of-safety). On the inhibitor side: I2 (Deception: protects
+  against value-manipulation attacks); I3 (Context Degradation: the D4 audit register detects value drift);
+  I7 (Imbalance: elicitation diversity is the D4-side counterpart).
 
   The term "red button" in the framework Evidence IV should be preserved in the SOP naming even if it
   feels dated; it is a framework handle.
@@ -210,3 +209,9 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
+cross_references:
+- D4::idx1::awareness-of-local-conditions
+- D4::idx9::prevention-of-value-lock-in-and-governan
+- D4::idx10::inner-alignment-inconsistency
+- D4::idx6::universal-moral-foundations
+- D4::idx11::non-transparent-value-framework

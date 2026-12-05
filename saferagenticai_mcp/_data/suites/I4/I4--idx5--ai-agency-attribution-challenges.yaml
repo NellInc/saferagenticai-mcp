@@ -4,8 +4,8 @@ suite_id: I4
 suite_title: Frontier Uncertainty
 subgoal_title: AI Agency Attribution Challenges
 content_type: process
-summary: 'Agency attribution — whether a system is operational, delegated, or autonomous in a given context
-  — is the functional substrate under accountability and moral-status decisions. The framework asks for
+summary: 'Agency attribution (whether a system is operational, delegated, or autonomous in a given context)
+  is the functional substrate under accountability and moral-status decisions. The framework asks for
   an interdisciplinary, revisable process rather than a single categorical judgment: genuine openness
   in both directions, with protocols that can expand or contract recognition as evidence develops.
 
@@ -18,7 +18,9 @@ normative_anchors:
   - I
   - II
   sfrs_not_addressed: []
-  evidence_not_addressed: [III, IV]
+  evidence_not_addressed:
+  - III
+  - IV
 cross_references:
 - I4::idx0::frontier-uncertainty
 - I4::idx1::moral-and-legal-uncertainty-of-agentic-a
@@ -88,14 +90,14 @@ evidence_production:
     tests, experiential indicators, behavioral markers), assessment methodology, panel composition and
     credentials, explicit uncertainty handling, known limitations. Expert collaboration evidence: list
     interdisciplinary contributors with their roles and dissents. Ethical impact assessments on file per
-    material attribution decision — implications for human rights, legal responsibility attribution, social
-    norms — reviewable by external auditors.
+    material attribution decision (implications for human rights, legal responsibility attribution, social
+    norms) reviewable by external auditors.
 
     '
 - evidence_numeral: II
   how_to_produce: 'Uncertainty mitigation strategies documented: decision under ambiguity defaults (pattern
     recommendation: err toward higher-agency category for obligations on the org; err toward lower-agency
-    category for revocation of moral consideration — i.e., the cautious direction depends on the question).
+    category for revocation of moral consideration: i.e., the cautious direction depends on the question).
     Revision protocols with case studies of attribution adjustments in both directions. Human oversight
     records: continuous monitoring records, review processes, accountability records linking attribution
     decisions to named panel members.
@@ -104,23 +106,22 @@ evidence_production:
 confidence: low
 review_status: generated_draft
 evidence_maturity: aspirational
-review_notes: "Agency attribution under consciousness uncertainty is genuinely unsolved; the pattern is\
-  \ a structured way to act under that uncertainty, not a claim to resolve it. Sharpenings:\n  (1) \"\
-  Genuine openness in both directions\" (SFR-b) is the framework's\n      protection against both over-\
-  \ and under-attribution. The\n      revision protocol operationalizes this.\n  (2) Asymmetric precaution:\
-  \ when the consequence of misattribution\n      runs toward denying due consideration to a moral patient,\
-  \ err\n      one way; when it runs toward absolving humans of responsibility\n      by misattributing\
-  \ agency, err the other way. The pattern flags\n      this but cannot resolve it.\n  (3) Operational\
-  \ / delegated / autonomous categories (SFR-b) — the\n      pattern preserves these without collapsing\
-  \ to a binary.\n  (4) Self-report archive from I4::idx0 is the evidentiary substrate;\n      without\
-  \ it, attribution decisions lack input.\nCross-suite: I4::idx1 (moral/legal posture consumes attribution\
-  \ output), D9 Governance (accountability consumes attribution output), I1 Opaque Agency (concealed agency\
-  \ is attribution-evasion), I5 Future Technology. Low confidence because the philosophical bedrock is\
-  \ unsettled — a philosopher of mind should review.\nEvidence maturity: aspirational. For evidence requirements\
-  \ to become measurable, the field would need consensus on functional tests that reliably distinguish\
-  \ genuine agency from sophisticated behavioral mimicry — likely requiring advances in interpretability\
-  \ (causal tracing of goal-formation), standardized agency-attribution benchmarks with inter-rater reliability,\
-  \ and philosophical agreement on minimum criteria for autonomous vs. delegated classification.\n"
+review_notes: |
+  Agency attribution under consciousness uncertainty is genuinely unsolved; the pattern is a structured way to act under that uncertainty, not a claim to resolve it. Sharpenings:
+    (1) "Genuine openness in both directions" (SFR-b) is the framework's
+        protection against both over- and under-attribution. The
+        revision protocol operationalizes this.
+    (2) Asymmetric precaution: when the consequence of misattribution
+        runs toward denying due consideration to a moral patient, err
+        one way; when it runs toward absolving humans of responsibility
+        by misattributing agency, err the other way. The pattern flags
+        this but cannot resolve it.
+    (3) Operational / delegated / autonomous categories (SFR-b); the
+        pattern preserves these without collapsing to a binary.
+    (4) Self-report archive from I4::idx0 is the evidentiary substrate;
+        without it, attribution decisions lack input.
+  Cross-suite: I4::idx1 (moral/legal posture consumes attribution output), D9 Governance (accountability consumes attribution output), I1 Opaque Agency (concealed agency is attribution-evasion), I5 Self-Modification and Emergent Capabilities. Low confidence because the philosophical bedrock is unsettled; a philosopher of mind should review.
+  Evidence maturity: aspirational. For evidence requirements to become measurable, the field would need consensus on functional tests that reliably distinguish genuine agency from sophisticated behavioral mimicry, likely requiring advances in interpretability (causal tracing of goal-formation), standardized agency-attribution benchmarks with inter-rater reliability, and philosophical agreement on minimum criteria for autonomous vs. delegated classification.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

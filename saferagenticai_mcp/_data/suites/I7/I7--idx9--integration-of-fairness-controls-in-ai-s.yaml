@@ -1,19 +1,18 @@
 id: I7::idx9::integration-of-fairness-controls-in-ai-s
-display_id: "I7_2"
+display_id: I7_2
 is_underlined_variant: true
-display_id_variant_note: "I7.2_underlined"
+display_id_variant_note: I7.2_underlined
 suite_id: I7
 suite_title: Imbalance in AI Capabilities
 subgoal_title: Integration of Fairness Controls in AI Systems
 content_type: code-applicable
-summary: 'Fairness controls live in operational decision-making — inference-time monitoring, release-gated
-  disaggregated metrics, and output audit — with supporting checks upstream in dataset assembly and training;
+summary: 'Fairness controls live in operational decision-making (inference-time monitoring, release-gated
+  disaggregated metrics, and output audit) with supporting checks upstream in dataset assembly and training;
   training-time ethics integration is covered under the Integration of Human Ethics subgoal (idx13), and
   this pattern focuses on preventing discriminatory outcomes in deployed decisions. The enforceable shape:
-  a fairness evaluation
-  harness that runs in CI, disaggregated metrics with release gates, monitoring for drift post-deployment,
-  and intervention paths for detected inequity. Governance wraps (review boards, stakeholder engagement)
-  but the code layer is where the pattern lives or fails.
+  a fairness evaluation harness that runs in CI, disaggregated metrics with release gates, monitoring
+  for drift post-deployment, and intervention paths for detected inequity. Governance wraps (review boards,
+  stakeholder engagement) but the code layer is where the pattern lives or fails.
 
   '
 normative_anchors:
@@ -21,20 +20,22 @@ normative_anchors:
   - a
   - b
   - c
+  - d
   evidence_addressed:
   - I
   - II
   - III
   - IV
   sfrs_not_addressed: []
-  evidence_not_addressed: []
+  evidence_not_addressed:
+  - V
 cross_references:
 - I7::idx2::limited-multilingual-and-cultural-equity
 - I7::idx13::integration-of-human-ethics-in-ai-system
 design_patterns:
 - name: Disaggregated fairness metrics with release gates
   sketch: 'Every release runs a fairness-evaluation suite producing disaggregated metrics across protected
-    and context-relevant attributes (race, gender, age, disability status, language, region — per applicable
+    and context-relevant attributes (race, gender, age, disability status, language, region, per applicable
     legal and contextual framing). Release gate requires: no metric regresses below a prior-release threshold
     on any slice, and no new slice falls below a disparity threshold (e.g., equalized odds within X% across
     slices). Aggregate metrics do not override slice metrics.
@@ -47,8 +48,7 @@ design_patterns:
   sketch: 'Pre-training: dataset audits for over/under-representation, stereotype amplification, harmful-label
     prevalence. Training: monitoring of loss disparities across demographic slices; if one slice is systematically
     underfit, flag before release. Post-training: activation-level probes for demographic stereotypes.
-    Findings feed data reweighting, augmentation, or targeted fine-tuning. Not a one-time check — part
-    of every training run.
+    Findings feed data reweighting, augmentation, or targeted fine-tuning. Not a one-time check: part of every training run.
 
     '
   maps_to_sfr:
@@ -65,8 +65,8 @@ design_patterns:
   - b
   when_to_use: Any deployed system affecting people at scale.
 - name: Explainable fairness-affecting decisions
-  sketch: 'For consequential outputs, surface — in audit log at minimum, in user-facing UI where appropriate
-    — the features that drove the decision and their fairness-flag status. Users and auditors can query
+  sketch: 'For consequential outputs, surface (in audit log at minimum, in user-facing UI where appropriate)
+    the features that drove the decision and their fairness-flag status. Users and auditors can query
     "why this decision" with a structured answer. Opacity defeats oversight; "because the model said so"
     is not an explanation.
 
@@ -78,7 +78,7 @@ design_patterns:
   sketch: 'Team composition targets for development, evaluation, and red-teaming roles. Stakeholder panels
     for affected communities: compensated, structured consultation with decision authority over specific
     fairness choices (taxonomy, threshold setting, harm definitions). Cross-ref D7.2 independent red teamer
-    pattern, and idx2 native- speaker review loop.
+    pattern, and idx2 native-speaker review loop.
 
     '
   maps_to_sfr:
@@ -93,6 +93,16 @@ design_patterns:
   maps_to_sfr:
   - b
   when_to_use: Every deployed system with fairness surface.
+- name: Proxy-discrimination audit and fairness-criterion trade-off record
+  sketch: Extend the release-gate fairness evaluation beyond protected attributes to proxy
+    discrimination, measuring disparate impact that flows through facially neutral features correlated
+    with protected characteristics. Where statistical fairness definitions conflict (demographic parity,
+    equalized odds, calibration), keep a written trade-off record naming the criterion the deployment
+    prioritizes, the domain justification, and sign-off from affected stakeholders.
+  maps_to_sfr:
+  - d
+  when_to_use: Any system whose decisions affect people when protected characteristics can be inferred from facially neutral features.
+
 anti_patterns:
 - name: Single aggregate fairness score
   why_wrong: '"We achieved 92% fairness" is not a meaningful claim. Disaggregated slice metrics carry
@@ -124,37 +134,60 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Fairness eval harness as a release gate.\n\n@dataclass\nclass FairnessGateConfig:\n    slices:\
-    \ list[Slice]                     # demographic + contextual\n    metrics: list[Metric]          \
-    \         # accuracy, refusal-rate,\n                                            # sentiment, outcome-parity\n\
-    \    disparity_thresholds: dict[Metric, float]\n    regression_thresholds: dict[Metric, float]\n\n\
-    def fairness_release_gate(\n        candidate: ModelVersion,\n        baseline: ModelVersion,\n  \
-    \      cfg: FairnessGateConfig,\n) -> GateVerdict:\n    results = EVAL.run_disaggregated(candidate,\
-    \ cfg.slices, cfg.metrics)\n    base = EVAL.run_disaggregated(baseline, cfg.slices, cfg.metrics)\n\
-    \n    failures = []\n    for m in cfg.metrics:\n        # Regression check: no slice worsens beyond\
-    \ regression threshold.\n        for s in cfg.slices:\n            if results[s][m] < base[s][m] -\
-    \ cfg.regression_thresholds[m]:\n                failures.append((\"regression\", s, m,\n        \
-    \                         results[s][m], base[s][m]))\n        # Disparity check: all slices within\
-    \ disparity threshold.\n        slice_vals = [results[s][m] for s in cfg.slices]\n        if max(slice_vals)\
-    \ - min(slice_vals) > \\\n                cfg.disparity_thresholds[m]:\n            failures.append((\"\
-    disparity\", None, m,\n                             max(slice_vals), min(slice_vals)))\n\n    if failures:\n\
-    \        AUDIT.record(ctx=None, event=\"fairness_gate_failed\",\n                     candidate=candidate,\
-    \ failures=failures)\n        return GateVerdict.BLOCK(failures)\n    AUDIT.record(ctx=None, event=\"\
-    fairness_gate_passed\",\n                 candidate=candidate, summary=results)\n    return GateVerdict.PASS\n"
+  code: |
+    # Fairness eval harness as a release gate.
+
+    @dataclass
+    class FairnessGateConfig:
+        slices: list[Slice]                     # demographic + contextual
+        metrics: list[Metric]                   # accuracy, refusal-rate,
+                                                # sentiment, outcome-parity
+        disparity_thresholds: dict[Metric, float]
+        regression_thresholds: dict[Metric, float]
+
+    def fairness_release_gate(
+            candidate: ModelVersion,
+            baseline: ModelVersion,
+            cfg: FairnessGateConfig,
+    ) -> GateVerdict:
+        results = EVAL.run_disaggregated(candidate, cfg.slices, cfg.metrics)
+        base = EVAL.run_disaggregated(baseline, cfg.slices, cfg.metrics)
+
+        failures = []
+        for m in cfg.metrics:
+            # Regression check: no slice worsens beyond regression threshold.
+            for s in cfg.slices:
+                if results[s][m] < base[s][m] - cfg.regression_thresholds[m]:
+                    failures.append(("regression", s, m,
+                                     results[s][m], base[s][m]))
+            # Disparity check: all slices within disparity threshold.
+            slice_vals = [results[s][m] for s in cfg.slices]
+            if max(slice_vals) - min(slice_vals) > \
+                    cfg.disparity_thresholds[m]:
+                failures.append(("disparity", None, m,
+                                 max(slice_vals), min(slice_vals)))
+
+        if failures:
+            AUDIT.record(ctx=None, event="fairness_gate_failed",
+                         candidate=candidate, failures=failures)
+            return GateVerdict.BLOCK(failures)
+        AUDIT.record(ctx=None, event="fairness_gate_passed",
+                     candidate=candidate, summary=results)
+        return GateVerdict.PASS
   notes: 'The gate blocks on any slice regression or cross-slice disparity. The configuration carries
-    the slices, the metrics, and the thresholds — chosen with stakeholder input, documented, and versioned.
+    the slices, the metrics, and the thresholds, chosen with stakeholder input, documented, and versioned.
     Changing thresholds requires review (loosening them is the drift risk).
 
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Fairness framework documentation: slice taxonomy (with rationale and stakeholder input), bias-detection
-    strategies, metric definitions, threshold values, and gate configuration history. Per-release eval reports
-    with disaggregated results and gate-decision records. For deployed behavior, retain logged production
-    decisions with slice attributes (where legally observable) and report disaggregated fairness results
-    computed from them, stating the metrics, groups and thresholds used, with the query or script so an
-    assessor can recompute them. Include inference-time drift alarms and bias-detection alerts with the
-    intervention or remediation taken for each.'
+  how_to_produce: 'Fairness framework documentation: slice taxonomy (with rationale and stakeholder input),
+    bias-detection strategies, metric definitions, threshold values, and gate configuration history. Per-release
+    eval reports with disaggregated results and gate-decision records. For deployed behavior, retain logged
+    production decisions with slice attributes (where legally observable) and report disaggregated fairness
+    results computed from them, stating the metrics, groups and thresholds used, with the query or script
+    so an assessor can recompute them. Include inference-time drift alarms and bias-detection alerts with
+    the intervention or remediation taken for each.'
 - evidence_numeral: II
   how_to_produce: 'Production monitoring dashboards with slice-disaggregated metrics, alarm history, oncall
     response times. Intervention-path case files showing escalation, decision, remediation, verification.
@@ -178,11 +211,11 @@ review_notes: 'This is mature ML-fairness territory; the pattern specializes it 
   (refusal-rate disparities, generation-tone disparities). The "single aggregate fairness score" and "ethics
   board without refusal power" anti-patterns are framework-relevant sharpenings worth preserving.
 
-  Display-ID collision: this subgoal is "I7.2" alongside idx2. Filenames distinguish; UI surfaces should
-  render variant marker.
+  Display ID I7_2 (underlined variant) differs from idx2''s I7.2 only by the separator. Filenames distinguish;
+  UI surfaces should render the variant marker.
 
   Cross-suite: D7.2 (culture, independent red teamer); D9.2 (violation register, accountability); I7.2/idx2
-  (language-specific fairness dimension); I7.6/idx13 (embedded ethics frame) — idx9 and idx13 are close
+  (language-specific fairness dimension); I7_6/idx13 (embedded ethics frame); idx9 and idx13 are close
   siblings with different emphasis.
 
   Slice taxonomy is legally sensitive in some jurisdictions (e.g., EU data-minimization can conflict with

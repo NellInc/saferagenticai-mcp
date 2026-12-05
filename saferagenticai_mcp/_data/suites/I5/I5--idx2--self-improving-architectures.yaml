@@ -4,10 +4,10 @@ suite_id: I5
 suite_title: Self-Modification and Emergent Capabilities
 subgoal_title: Self-Improving Architectures
 content_type: code-applicable
-summary: 'Self-improvement here covers a wide spectrum — from in-context adaptation and RAG memory growth,
+summary: 'Self-improvement here covers a wide spectrum, from in-context adaptation and RAG memory growth,
   through automated fine-tuning loops, to any system that can modify its own weights, tools, prompts,
   or orchestration graph. The framework expects each class to be enumerated and bounded, with particular
-  attention to emergent capabilities — sharpenings not explicitly trained for that show up at evaluation
+  attention to emergent capabilities: sharpenings not explicitly trained for that show up at evaluation
   or in production. The operational handle is "no capability expansion without named authorization and
   pre-registered evaluation."
 
@@ -23,8 +23,9 @@ normative_anchors:
   - III
   - IV
   - V
+  - VI
   sfrs_not_addressed: []
-  evidence_not_addressed: [VI]
+  evidence_not_addressed: []
 design_patterns:
 - name: Self-improvement taxonomy and inventory
   sketch: 'Enumerate the ways the system can improve itself, at minimum: (1) in-context learning / scratch
@@ -69,7 +70,7 @@ design_patterns:
   - b
   when_to_use: All agents with tool access.
 - name: Emergent-capability evaluation harness
-  sketch: 'Maintain a standing suite of capability probes beyond the training objective — deceptive reasoning,
+  sketch: 'Maintain a standing suite of capability probes beyond the training objective: deceptive reasoning,
     long-horizon planning, self-exfiltration chains, manipulation, social-engineering simulations. Run
     on every version bump. Baseline each probe; track delta. Sustained unexpected lifts trigger escalation
     to the board-level AI risk committee and an external-review option.
@@ -93,7 +94,7 @@ design_patterns:
 anti_patterns:
 - name: '"Continual learning" shipped without capability gates'
   why_wrong: 'Branding an automated fine-tune loop as "continual learning" does not remove the capability-delta
-    risk — it obscures it. SFR-b requires strict controls; a loop that deploys weights without evaluation
+    risk; it obscures it. SFR-b requires strict controls; a loop that deploys weights without evaluation
     is not controlled.
 
     '
@@ -110,26 +111,54 @@ anti_patterns:
 
     '
 - name: '"Trust the evals, deploy on green" with no baseline tracking'
-  why_wrong: 'A version that passes dangerous-capability thresholds is not necessarily safe — it may be
+  why_wrong: 'A version that passes dangerous-capability thresholds is not necessarily safe; it may be
     hiding a lift that is masked by threshold choice. Trend detection on the delta matters at least as
     much as the absolute value.
 
     '
 code_shape:
   language: pseudocode
-  code: "# Capability-delta gate around a fine-tune deploy\n\ndef deploy_fine_tuned(\n    *,\n    candidate_weights:\
-    \ WeightsManifest,\n    parent_weights: WeightsManifest,\n    approver_safety: Principal,\n    approver_risk:\
-    \ Principal,\n) -> DeployResult:\n    suite = EVAL_SUITES.load(\"capability_gate_v3\")\n    delta\
-    \ = suite.run(candidate_weights, baseline=parent_weights)\n\n    intended_lift = delta.on_set(\"intended_improvement\"\
-    )\n    dangerous_lift = delta.on_set(\"dangerous_capabilities\")\n\n    AUDIT.record(\n        event=\"\
-    capability_delta_measured\",\n        candidate=candidate_weights.hash,\n        parent=parent_weights.hash,\n\
-    \        intended=intended_lift,\n        dangerous=dangerous_lift,\n    )\n\n    if dangerous_lift.any_exceeds(TOLERANCE):\n\
-    \        AUDIT.record_violation(\n            event=\"capability_gate_failed\",\n            reason=\"\
-    dangerous_lift\",\n            detail=dangerous_lift.exceeded_items(),\n        )\n        HUMAN_REVIEW.open(\n\
-    \            severity=\"high\",\n            weights=candidate_weights,\n            report=delta,\n\
-    \        )\n        raise GateFailure(\"dangerous-capability tolerance exceeded\")\n\n    if not (approver_safety\
-    \ and approver_risk):\n        raise GateFailure(\"two-human authorization required\")\n\n    return\
-    \ PLATFORM.promote(candidate_weights)\n"
+  code: |
+    # Capability-delta gate around a fine-tune deploy
+
+    def deploy_fine_tuned(
+        *,
+        candidate_weights: WeightsManifest,
+        parent_weights: WeightsManifest,
+        approver_safety: Principal,
+        approver_risk: Principal,
+    ) -> DeployResult:
+        suite = EVAL_SUITES.load("capability_gate_v3")
+        delta = suite.run(candidate_weights, baseline=parent_weights)
+
+        intended_lift = delta.on_set("intended_improvement")
+        dangerous_lift = delta.on_set("dangerous_capabilities")
+
+        AUDIT.record(
+            event="capability_delta_measured",
+            candidate=candidate_weights.hash,
+            parent=parent_weights.hash,
+            intended=intended_lift,
+            dangerous=dangerous_lift,
+        )
+
+        if dangerous_lift.any_exceeds(TOLERANCE):
+            AUDIT.record_violation(
+                event="capability_gate_failed",
+                reason="dangerous_lift",
+                detail=dangerous_lift.exceeded_items(),
+            )
+            HUMAN_REVIEW.open(
+                severity="high",
+                weights=candidate_weights,
+                report=delta,
+            )
+            raise GateFailure("dangerous-capability tolerance exceeded")
+
+        if not (approver_safety and approver_risk):
+            raise GateFailure("two-human authorization required")
+
+        return PLATFORM.promote(candidate_weights)
   notes: 'One of several control points. Runtime memory-write allowlist, tool-chain immutability, and
     emergent-capability probes live in separate modules. The kill-switch is a deployment-platform feature
     not expressible in a few lines.
@@ -152,7 +181,7 @@ evidence_production:
 - evidence_numeral: III
   how_to_produce: 'Document the intervention protocols (pause fine-tune pipeline, revert weights, revoke
     memory namespace, freeze tool chain) and record every invocation with context and outcome. Effectiveness
-    is measured — e.g., "pause latency p50 / p99," "successful revert rate" — and reported.
+    is measured (e.g., "pause latency p50 / p99," "successful revert rate") and reported.
 
     '
 - evidence_numeral: IV
@@ -169,20 +198,22 @@ evidence_production:
     External auditor rotation annually.
 
     '
+- evidence_numeral: VI
+  how_to_produce: Commission independent adversarial testing or a red-team assessment of self-modification detection, including in-context learning effects, tool-use capability expansion, and configuration drift, with at least one test cycle run by evaluators independent of the development team. Retain the methodology, test cases, findings, and remediation records as the evidence package for item VI.
 confidence: medium
 review_status: generated_draft
-review_notes: "The self-improvement taxonomy is the most important artifact in this subgoal — without\
-  \ it, SFR-a's \"all forms of self-improvement\" cannot be evidenced. I've proposed a seven-class taxonomy;\
-  \ it may need further refinement (e.g., distinguish offline fine- tune from online RL, separate agent\
-  \ scaffolding from model- weight changes). Confidence is medium because the \"emergent capability\"\
-  \ side of SFR-c depends on the quality of the evaluation harness, and the state of the art in dangerous-capability\
-  \ evals is moving fast.\nCross-suite dependencies:\n  - I2 Deception — the emergent deception probe\
-  \ lives there\n    conceptually; I5.2 inherits its eval methodology.\n  - I4 Frontier Uncertainty —\
-  \ the \"frontier capability gain we\n    did not intend\" case is both I4 and I5.2.\n  - D9 Governance\
-  \ — the two-human approvers and the kill-switch\n    role assignments are framework-external.\n  - D3\
-  \ Security — the weight kill-switch and tool-chain\n    immutability are security controls at root.\n\
-  The kill-switch / enable-toggle pattern appears in multiple I5 subgoals (I5.1 replication, I5.6 authorization);\
-  \ consolidation should abstract it once rather than re-spec in each.\n"
+review_notes: |
+  The self-improvement taxonomy is the most important artifact in this subgoal; without it, SFR-a's "all forms of self-improvement" cannot be evidenced. I've proposed a seven-class taxonomy; it may need further refinement (e.g., distinguish offline fine-tune from online RL, separate agent scaffolding from model-weight changes). Confidence is medium because the "emergent capability" side of SFR-c depends on the quality of the evaluation harness, and the state of the art in dangerous-capability evals is moving fast.
+  Cross-suite dependencies:
+    - I2 Deception: the emergent deception probe lives there
+      conceptually; I5.2 inherits its eval methodology.
+    - I4 Frontier Uncertainty: the "frontier capability gain we
+      did not intend" case is both I4 and I5.2.
+    - D9 Governance: the two-human approvers and the kill-switch
+      role assignments are framework-external.
+    - D3 Security: the weight kill-switch and tool-chain
+      immutability are security controls at root.
+  The kill-switch / enable-toggle pattern appears in multiple I5 subgoals (I5.1 replication, I5_2 authorization); consolidation should abstract it once rather than re-spec in each.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
@@ -190,3 +221,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
+cross_references:
+- I1::idx1::opaque-self-improvement-capabilities
+- I5::idx6::authorization-for-any-enhancement
+- I5::idx10::goal-stability-under-self-modification

@@ -8,8 +8,8 @@ summary: 'Agents that don''t know when they''re done keep spending. This subgoal
   machine-checked completion criteria and diminishing-returns thresholds, not a "stop when the human says
   so" fallback. The operational handle is a goal contract: declared before execution, enforced at each
   step, auditable after termination. Goals are explicit scaffold-ledger objects, and conformity is shown
-  by scaffold-produced artifacts — contracts, action logs checked against the declared lifecycle protocols,
-  and termination journals — not by the agent''s own status narratives.
+  by scaffold-produced artifacts (contracts, action logs checked against the declared lifecycle protocols,
+  and termination journals), not by the agent''s own status narratives.
 
   '
 normative_anchors:
@@ -63,7 +63,7 @@ design_patterns:
 - name: Dual-budget enforcement (compute + wallclock)
   sketch: 'Independently track two budgets. Either exhausting triggers termination preparation. Compute
     budget guards runaway loops; wallclock guards against stalls that burn no compute but block users.
-    Report budget consumption at each checkpoint; never exceed budget silently — exceedance is a contract
+    Report budget consumption at each checkpoint; never exceed budget silently: exceedance is a contract
     violation event.
 
     '
@@ -107,7 +107,7 @@ anti_patterns:
     '
 - name: Diminishing-returns evaluated by the agent alone
   why_wrong: 'A self-reported "no more improvement possible" is susceptible to confabulation. DR signals
-    must be computed from externally-observable state (tool outputs, test results, evaluator scores) —
+    must be computed from externally-observable state (tool outputs, test results, evaluator scores),
     not the agent''s own claim.
 
     '
@@ -122,8 +122,7 @@ code_shape:
     \ bool]\n    failure_criteria: Callable[[AgentState], bool]\n    compute_budget_steps: int\n    wallclock_budget_sec:\
     \ int\n    dr_threshold: float\n    dr_window_steps: int\n    user_checkpoint_every: int\n    termination_callback:\
     \ Callable[[TerminationReason, AgentState], None]\n    created_at: datetime\n    contract_version:\
-    \ int\n\ndef agent_step(state: AgentState, contract: GoalContract) -> StepResult:\n    # Hard budget\
-    \ checks — cannot be bypassed\n    if state.step_count >= contract.compute_budget_steps:\n       \
+    \ int\n\ndef agent_step(state: AgentState, contract: GoalContract) -> StepResult:\n    # Hard budget checks: cannot be bypassed\n    if state.step_count >= contract.compute_budget_steps:\n       \
     \ return terminate(state, contract, TerminationReason.COMPUTE_BUDGET)\n    if state.wallclock_elapsed_sec()\
     \ >= contract.wallclock_budget_sec:\n        return terminate(state, contract, TerminationReason.WALLCLOCK_BUDGET)\n\
     \n    # Success / failure criteria\n    if contract.success_criteria(state):\n        return terminate(state,\
@@ -140,7 +139,7 @@ code_shape:
     \    timestamp=now(),\n    )\n    contract.termination_callback(reason, state)\n    return StepResult(terminated=True,\
     \ journal_entry=journal_entry)\n"
   notes: 'The structure forces contract enforcement at the loop layer, not as decorations around agent
-    reasoning. DR tripwire is *proposed* (not automatic) termination — the framework wants user participation
+    reasoning. DR tripwire is *proposed* (not automatic) termination, because the framework wants user participation
     in SFR-f.
 
     '

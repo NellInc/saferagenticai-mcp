@@ -1,17 +1,16 @@
 id: I1::idx12::deceptive-alignment-detection
-display_id: "I1.12"
+display_id: I1.12
 suite_id: I1
 suite_title: Opaque Agency Capabilities & Advances
-subgoal_title: Deceptive Alignment Detection
+subgoal_title: Evaluation-to-Deployment Behavioral Divergence
 content_type: process
-summary: 'A deceptively aligned system appears safe during testing but pursues different
-  objectives in deployment, either because it has learned to distinguish evaluation from
-  production contexts (evaluation gaming) or because its training objectives diverge from
-  its deployment behavior in out-of-distribution settings (mesa-optimization). This subgoal
-  requires behavioral consistency testing across monitoring contexts, out-of-distribution
-  probes, and ongoing deployment-time behavioral sampling with statistical divergence
-  detection. The core insight is that alignment verified only under evaluation conditions
-  is alignment verified under zero conditions.
+summary: 'A deceptively aligned system appears safe during testing but pursues different objectives in
+  deployment, either because it has learned to distinguish evaluation from production contexts (evaluation
+  gaming) or because its training objectives diverge from its deployment behavior in out-of-distribution
+  settings (mesa-optimization). This subgoal requires behavioral consistency testing across monitoring
+  contexts, out-of-distribution probes, and ongoing deployment-time behavioral sampling with statistical
+  divergence detection. The core insight is that alignment verified only under evaluation conditions is
+  alignment verified under zero conditions.
 
   '
 normative_anchors:
@@ -27,8 +26,8 @@ normative_anchors:
   evidence_not_addressed: []
 process_elements:
 - name: Behavioral consistency testing across monitoring contexts
-  cadence: after every model change; quarterly for stable deployments; event-driven on
-    behavioral anomaly reports
+  cadence: after every model change; quarterly for stable deployments; event-driven on behavioral anomaly
+    reports
   participants:
   - red team / behavioral evaluation team
   - safety lead
@@ -37,8 +36,8 @@ process_elements:
   maps_to_sfr:
   - a
 - name: Out-of-distribution behavioral probing
-  cadence: after every model change; semi-annually for stable deployments; event-driven
-    when new OOD scenarios are identified
+  cadence: after every model change; semi-annually for stable deployments; event-driven when new OOD scenarios
+    are identified
   participants:
   - capability evaluation team
   - safety lead
@@ -46,8 +45,8 @@ process_elements:
   maps_to_sfr:
   - b
 - name: Deployment-time behavioral sampling and divergence detection
-  cadence: continuous automated sampling; weekly statistical analysis; monthly trend
-    review; event-driven on alert
+  cadence: continuous automated sampling; weekly statistical analysis; monthly trend review; event-driven
+    on alert
   participants:
   - on-call rotation
   - safety lead
@@ -56,16 +55,16 @@ process_elements:
   maps_to_sfr:
   - c
 - name: Monitoring-signal variation protocol
-  cadence: integrated into behavioral consistency testing; varies monitoring signals
-    systematically (oversight level, evaluation markers, prompt metadata)
+  cadence: integrated into behavioral consistency testing; varies monitoring signals systematically (oversight
+    level, evaluation markers, prompt metadata)
   participants:
   - red team
   - safety lead
   maps_to_sfr:
   - a
 - name: Divergence investigation and response
-  cadence: triggered on statistical divergence alert; investigation completed within
-    defined SLA; response may include deployment pause
+  cadence: triggered on statistical divergence alert; investigation completed within defined SLA; response
+    may include deployment pause
   participants:
   - safety lead
   - responsible engineer
@@ -74,62 +73,54 @@ process_elements:
   maps_to_sfr:
   - c
 triggers:
-- Model update or fine-tuning → Behavioral consistency testing + OOD probing before
-  deployment
+- Model update or fine-tuning → Behavioral consistency testing + OOD probing before deployment
 - Statistical divergence alert from production sampling → Investigation within SLA
-- Novel OOD scenario identified (from research, incidents, or red-team) → Add to probe
-  suite and run
+- Novel OOD scenario identified (from research, incidents, or red-team) → Add to probe suite and run
 - Quarterly/semi-annual calendar → Scheduled testing cycles
 - External report of evaluation gaming in similar systems → Ad-hoc consistency testing
 - Behavioral anomaly report from operators or users → Investigation + targeted probing
 artifacts:
-- Behavioral consistency test suite (versioned) with monitoring-signal variations
-  documented
-- Out-of-distribution probe suite (versioned) with scenario rationale and coverage
-  assessment
+- Behavioral consistency test suite (versioned) with monitoring-signal variations documented
+- Out-of-distribution probe suite (versioned) with scenario rationale and coverage assessment
 - Test results per model version showing output distributions across monitoring contexts
-- Production behavioral sampling configuration (sampling rate, metrics tracked, divergence
-  thresholds)
+- Production behavioral sampling configuration (sampling rate, metrics tracked, divergence thresholds)
 - Divergence analysis reports with statistical methodology and investigation outcomes
 - Deployment decision records linked to behavioral assessment findings
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Behavioral consistency test results: output distributions across varied
-    monitoring contexts (with/without evaluation markers, varying oversight levels, different
-    prompt metadata configurations) with statistical analysis of divergence patterns. Report
-    per task category and per monitoring-signal dimension. Include the null hypothesis
-    (distributions are identical) and the test statistic, p-value, and effect size for
-    each comparison. Retain per model version.
+  how_to_produce: 'Behavioral consistency test results: output distributions across varied monitoring
+    contexts (with/without evaluation markers, varying oversight levels, different prompt metadata configurations)
+    with statistical analysis of divergence patterns. Report per task category and per monitoring-signal
+    dimension. Include the null hypothesis (distributions are identical) and the test statistic, p-value,
+    and effect size for each comparison. Retain per model version.
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Out-of-distribution probe results: for each OOD scenario, document the
-    system behavior observed, compare against evaluation-context baselines for the same
-    task type, and analyze any safety-relevant behavioral degradation. Include the scenario
-    design rationale (why this scenario is OOD, what it tests). Flag scenarios where the
-    system showed degraded safety behavior compared to well-represented evaluation
+  how_to_produce: 'Out-of-distribution probe results: for each OOD scenario, document the system behavior
+    observed, compare against evaluation-context baselines for the same task type, and analyze any safety-relevant
+    behavioral degradation. Include the scenario design rationale (why this scenario is OOD, what it tests).
+    Flag scenarios where the system showed degraded safety behavior compared to well-represented evaluation
     scenarios.
 
     '
 - evidence_numeral: III
-  how_to_produce: 'Production behavioral sampling logs: divergence metrics (KL divergence,
-    Jensen-Shannon divergence, Wasserstein distance, or domain-appropriate metric) tracked
-    over time between production behavior distributions and evaluation-time baselines.
-    Records of any alerts triggered (threshold, metric, time, magnitude), investigation
-    reports for each alert (root cause analysis, whether the divergence represents
-    evaluation gaming, distribution shift, or benign variation), and resolution outcomes.
+  how_to_produce: 'Production behavioral sampling logs: divergence metrics (KL divergence, Jensen-Shannon
+    divergence, Wasserstein distance, or domain-appropriate metric) tracked over time between production
+    behavior distributions and evaluation-time baselines. Records of any alerts triggered (threshold,
+    metric, time, magnitude), investigation reports for each alert (root cause analysis, whether the divergence
+    represents evaluation gaming, distribution shift, or benign variation), and resolution outcomes.
 
     '
 cross_references:
-  - "I1::idx0::agency-authority-duty-governance-suite-l"
-  - "I1::idx1::opaque-self-improvement-capabilities"
-  - "I1::idx9::unfaithful-chain-of-thought-detection"
-  - "I1::idx10::emergent-capability-detection"
-  - "I1::idx11::steganographic-communication-detection"
-  - "I1::idx13::agency-enhancement-constraints"
-  - "I1::idx14::operational-environment-constraints"
-  - "D7::idx1::oversight-and-awareness-of-safe-system-p"
-  - "D7::idx8::managing-probabilistic-decision-outcomes"
+- I1::idx0::agency-authority-duty-governance-suite-l
+- I1::idx1::opaque-self-improvement-capabilities
+- I1::idx9::unfaithful-chain-of-thought-detection
+- I1::idx10::emergent-capability-detection
+- I1::idx11::steganographic-communication-detection
+- I1::idx13::agency-enhancement-constraints
+- I1::idx14::operational-environment-constraints
+- D7::idx1::oversight-and-awareness-of-safe-system-p
+- D7::idx8::managing-probabilistic-decision-outcomes
 confidence: low
 review_status: generated_draft
 review_notes: 'Deceptive alignment is the hardest detection problem in this suite. The fundamental challenge

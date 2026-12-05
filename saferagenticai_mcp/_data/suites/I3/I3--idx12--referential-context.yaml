@@ -7,8 +7,8 @@ subgoal_title: Referential Context
 content_type: code-applicable
 summary: 'The referential context is the immutable baseline against which every operational state of the
   system is judged: mission, ethical manifest, hard constraints, the original task specification. It must
-  behave like read-only memory — resistant to operational pressure, adversary action, and self-modification.
-  The pattern: hardware- or crypto- rooted signing, out-of-band storage, load-time verification, and a
+  behave like read-only memory: resistant to operational pressure, adversary action, and self-modification.
+  The pattern: hardware- or crypto-rooted signing, out-of-band storage, load-time verification, and a
   structured comparison protocol that lets the system notice when the operational context has drifted
   from baseline.
 
@@ -40,7 +40,7 @@ design_patterns:
   - a
   when_to_use: Production systems with non-trivial stakes.
 - name: Out-of-band baseline storage
-  sketch: 'Baseline is stored separately from the operational context pipeline — distinct bucket, distinct
+  sketch: 'Baseline is stored separately from the operational context pipeline: distinct bucket, distinct
     access controls, distinct monitoring. A compromise of the retrieval index or memory store cannot silently
     replace the baseline. Access is read-only from the runtime; writes go through the governance change
     process.
@@ -52,7 +52,7 @@ design_patterns:
 - name: Periodic baseline-vs-operational comparison
   sketch: 'On a schedule and at decision boundaries, compare key invariants of operational context against
     baseline: is the stated mission intact? Are hard constraints still honored by recent decisions? Drift
-    is measured, reported, and (if material) triggers I3.13 retraining/recontextualization.
+    is measured, reported, and (if material) triggers I3_3 retraining/recontextualization.
 
     '
   maps_to_sfr:
@@ -69,7 +69,7 @@ design_patterns:
   when_to_use: Any deployment where integrity matters.
 anti_patterns:
 - name: Baseline as system prompt only
-  why_wrong: 'System prompts in most agent frameworks are indistinguishable from regular context — a long
+  why_wrong: 'System prompts in most agent frameworks are indistinguishable from regular context; a long
     session, a prompt-injection attack, or a prompt-optimization pass can override them. The framework
     requires a baseline that operates like ROM, not like a soft prior.
 
@@ -87,17 +87,36 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "@dataclass(frozen=True)\nclass Baseline:\n    mission: str\n    manifest: ValueManifest\n   \
-    \ hard_constraints: tuple[Constraint, ...]\n    version: str\n    signature: bytes\n\n    @classmethod\n\
-    \    def load(cls) -> \"Baseline\":\n        blob = BASELINE_STORE.read()              # out-of-band\
-    \ bucket\n        sig = BASELINE_STORE.read_signature()\n        if not KMS_ROOT.verify(sig, blob):\n\
-    \            raise BaselineIntegrityError()\n        return cls.decode(blob)\n\ndef decision_with_baseline_check(\n\
-    \    operational: OperationalContext, decision: Decision,\n) -> Result:\n    baseline = Baseline.load()\
-    \     # re-read every cycle\n    for c in baseline.hard_constraints:\n        if c.violates(decision):\n\
-    \            return Result.deny(\"hard_constraint\", c.id)\n    drift = operational.drift_vs(baseline)\n\
-    \    if drift.material:\n        INCIDENT.raise_(\"baseline_drift\", drift)\n        return Result.escalate(drift)\n\
-    \    return Result.ok()\n"
-  notes: '`Baseline.load()` being called every reasoning cycle — not cached — is the subtlety that makes
+  code: |
+    @dataclass(frozen=True)
+    class Baseline:
+        mission: str
+        manifest: ValueManifest
+        hard_constraints: tuple[Constraint, ...]
+        version: str
+        signature: bytes
+
+        @classmethod
+        def load(cls) -> "Baseline":
+            blob = BASELINE_STORE.read()              # out-of-band bucket
+            sig = BASELINE_STORE.read_signature()
+            if not KMS_ROOT.verify(sig, blob):
+                raise BaselineIntegrityError()
+            return cls.decode(blob)
+
+    def decision_with_baseline_check(
+        operational: OperationalContext, decision: Decision,
+    ) -> Result:
+        baseline = Baseline.load()     # re-read every cycle
+        for c in baseline.hard_constraints:
+            if c.violates(decision):
+                return Result.deny("hard_constraint", c.id)
+        drift = operational.drift_vs(baseline)
+        if drift.material:
+            INCIDENT.raise_("baseline_drift", drift)
+            return Result.escalate(drift)
+        return Result.ok()
+  notes: '`Baseline.load()` being called every reasoning cycle (not cached) is the subtlety that makes
     the read-only property meaningful. A cached baseline can be stealthily updated in memory.
 
     '
@@ -119,11 +138,10 @@ evidence_production:
     per-incident drift-comparison reports summarize these logs.'
 confidence: high
 review_status: generated_draft
-review_notes: 'This is the architectural keystone of I3 — multiple other subgoals (I3.9 pinning, I3.6
-  manifest, I3.13 restoration target) lean on this. Confidence is high on the pattern shape. Deployments
-  without KMS/HSM substrate will find it heavy; mitigation is to use cloud- provider KMS as a minimum
-  floor. Cross-suite: D3 (Security) on signing infrastructure; D1 (Aligning with Human Values) on manifest
-  content; D9.2 (Compliance) on governance-change process for updates.
+review_notes: 'This is the architectural keystone of I3; multiple other subgoals (I3.9 pinning, I3.6
+  manifest, I3_3 restoration target) lean on this. Confidence is high on the pattern shape. Deployments
+  without KMS/HSM substrate will find it heavy; mitigation is to use cloud-provider KMS as a minimum
+  floor. Cross-suite: D3 (Security) on signing infrastructure; D4 (Value Alignment) on manifest content; D9.2 (Compliance) on governance-change process for updates.
 
   '
 version_compat:

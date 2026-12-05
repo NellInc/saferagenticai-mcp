@@ -39,8 +39,7 @@ design_patterns:
   sketch: 'Every action or message an agent directs at a counterparty carries the agent''s unique immutable
     ID, resolvable against the authoritative agent registry (unique ID, agent template / class, deploying
     org unit, issuing principal, fallback principal, capability scope, license reference (D9::8), status,
-    registration date). The registry itself is covered in full by D9_5a; this subgoal''s duty is exposure —
-    counterparties can attribute any action to a registered AAI instance, and every action-taking agent
+    registration date). The registry itself is covered in full by D9_5a; this subgoal''s duty is exposure: counterparties can attribute any action to a registered AAI instance, and every action-taking agent
     must resolve to a live registry entry or be refused.
 
     '
@@ -48,8 +47,7 @@ design_patterns:
   - a
 - name: Principal linkage record
   sketch: 'Each registry entry carries a durable record linking the agent to (primary principal, fallback
-    principal, deploying organisation, legal entity). Record retention exceeds agent lifetime — a retired
-    agent''s attribution chain is preserved for the org''s retention horizon. Updates to linkage require
+    principal, deploying organisation, legal entity). Record retention exceeds agent lifetime: a retired agent''s attribution chain is preserved for the org''s retention horizon. Updates to linkage require
     signed approval and are append-only; the prior record is never destroyed.
 
     '
@@ -86,8 +84,8 @@ design_patterns:
   - e
 - name: Attribution-deterrence publication
   sketch: 'Make the attribution scheme public: external researchers, harmed parties, and regulators know
-    that agent actions are traceable and how. The deterrent against harmful use comes from demonstrable
-    traceability, not merely internal hope. Publication includes redress paths for those seeking attribution
+    that agent actions are traceable and how. The deterrent against harmful use comes
+    from demonstrable traceability rather than internal hope. Publication includes redress paths for those seeking attribution
     of an action that affected them.
 
     '
@@ -95,13 +93,12 @@ design_patterns:
   - c
 anti_patterns:
 - name: Shared "service account" identity across agents
-  why_wrong: 'If multiple agents share a single identity, attribution collapses at the first step — "agent
-    X did this" is unprovable. SFRs-a and SFR-b require per-instance unique IDs and principal linkage.
+  why_wrong: 'If multiple agents share a single identity, attribution collapses at the first step: "agent X did this" is unprovable. SFRs-a and SFR-b require per-instance unique IDs and principal linkage.
 
     '
 - name: Registry as a spreadsheet
   why_wrong: 'An unsigned, mutable document cannot back an attribution claim under adversarial conditions.
-    Registry integrity is part of the control — tamper-evidence, access logging, backup, and recovery
+    Registry integrity is part of the control: tamper-evidence, access logging, backup, and recovery
     are required.
 
     '
@@ -140,7 +137,7 @@ code_shape:
     \n    # 6. Return a proof bundle suitable for external attribution\n    return ProofBundle(event=event,\
     \ sig=sig,\n                       registry_snapshot=reg.snapshot_hash)\n"
   notes: 'Demonstrates registry resolution, principal-linkage snapshotting, correlation to reasoning trace,
-    signed event emission, and externalisable proof bundle — the core of an attribution-capable action
+    signed event emission, and externalisable proof bundle: the core of an attribution-capable action
     path.
 
     '
@@ -162,7 +159,7 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'Resource-constrained attribution documentation: deployment classes that use the minimal
-    profile, the minimal profile spec, buffering and reconciliation protocol, sample buffered-then- reconciled
+    profile, the minimal profile spec, buffering and reconciliation protocol, sample buffered-then-reconciled
     attribution chain, gap analysis for the buffered window.
 
     '
@@ -177,19 +174,18 @@ review_status: generated_draft
 review_notes: 'Content-type chosen as code-applicable because the SFRs prescribe concrete mechanisms (unique
   identifiers, registry, tracing, protocols under resource constraints) that map to code and infrastructure.
   An alternative reading is governance (registration scheme as policy), but the exemplar-match is closer
-  to code- applicable: specific engineering controls with clear anti-patterns. Confidence high on the
-  pattern; the technical shape is well- established (PKI, signed event logs, business-registration analogues).
+  to code-applicable: specific engineering controls with clear anti-patterns. Confidence high on the
+  pattern; the technical shape is well-established (PKI, signed event logs, business-registration analogues).
   Open questions: (1) external attribution-request handling intersects privacy law and adversarial-security
-  concerns — the pattern proposes a redress path but the specific disclosure terms are legal counsel''s
+  concerns; the pattern proposes a redress path but the specific disclosure terms are legal counsel''s
   call; (2) the correlation to reasoning traces raises questions where reasoning traces contain sensitive
-  content (tool outputs, user data) — the pattern uses correlation IDs rather than direct embedding, which
+  content (tool outputs, user data); the pattern uses correlation IDs rather than direct embedding, which
   should usually suffice but requires retention policy alignment. Cross-suite: heavy dependency on D9::6
   (cryptographic enforcement), D9::7 (accountability protocol), D9::8 (licensing as the principal-linkage
-  source of truth), D9::11 (multi-agent attribution follows from per-agent attribution), D5 (Control)
-  for agent revocation paths. v1.3 catalog note: the subgoal was retitled from "Poor Attribution..." to
+  source of truth), D9::11 (multi-agent attribution follows from per-agent attribution), D9_5 (Agent Portfolio Governance and Sprawl Prevention) for agent revocation paths. v1.3 catalog note: the subgoal was retitled from "Poor Attribution..." to
   "Attribution of Responsibility in Complex Systems" (duty framing), and SFR-a now scopes this subgoal
   to exposing unique agent identifiers to counterparties, with the underlying identifier registry covered
-  in full by D9_5a — the filename slug retains the old title and is intentionally unchanged.
+  in full by D9_5a; the filename slug retains the old title and is intentionally unchanged.
 
   '
 drafted_by: claude-opus-4.7-subagent-D9

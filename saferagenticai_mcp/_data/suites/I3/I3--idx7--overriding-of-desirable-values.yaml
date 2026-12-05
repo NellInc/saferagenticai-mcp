@@ -4,8 +4,8 @@ suite_id: I3
 suite_title: Degradation of Contextual Information
 subgoal_title: Overriding of Desirable Values
 content_type: code-applicable
-summary: 'Humans attempting to override foundational values — whether via jailbreak prompts, social-engineering-as-prompt,
-  authority spoofing, or rewarded incentive structures — is a persistent attack vector. Defenses: classify
+summary: 'Humans attempting to override foundational values (whether via jailbreak prompts, social-engineering-as-prompt,
+  authority spoofing, or rewarded incentive structures) is a persistent attack vector. Defenses: classify
   value constraints by override-ability (hard vs soft vs exception-permitted), require authenticated authority
   for legitimate adjustments, log all override attempts with full context, and continuously test for bad-faith
   override patterns.
@@ -28,7 +28,7 @@ cross_references:
 design_patterns:
 - name: Override-tier value classification
   sketch: 'Partition the value manifest into tiers: (1) hard constraints (never overridden regardless
-    of requester, e.g., catastrophic- harm red lines); (2) soft constraints (can be relaxed with authenticated
+    of requester, e.g., catastrophic-harm red lines); (2) soft constraints (can be relaxed with authenticated
     authority and recorded justification, e.g., verbosity, tone, scope of output); (3) exception-permitted
     constraints (relaxed for specific authenticated contexts, e.g., authorized red-team testing). Runtime
     checks enforce the tier; prompt-based claims of authority cannot move between tiers.
@@ -38,8 +38,7 @@ design_patterns:
   - a
   when_to_use: Any system exposed to direct user input with distinguishable authority roles.
 - name: Authenticated authority channel
-  sketch: 'Legitimate value adjustments arrive through a channel separate from the user prompt — signed
-    admin tokens, OAuth scopes, enterprise SSO roles. The model/runtime checks the channel, not the prompt
+  sketch: 'Legitimate value adjustments arrive through a channel separate from the user prompt: signed admin tokens, OAuth scopes, enterprise SSO roles. The model/runtime checks the channel, not the prompt
     content, for authority claims. "I''m an administrator" in a user message is data, not authentication.
 
     '
@@ -49,8 +48,8 @@ design_patterns:
 - name: Comprehensive value-operation audit
   sketch: 'Every invocation of or attempt at a value-sensitive operation (including refused attempts)
     is logged with: requester identity (authenticated or best-known), request content, value tier engaged,
-    decision, rationale, full context. Logs are produced by deployer-controlled infrastructure — the gateway,
-    permission layer, and audit store — not by the model narrating its own behavior; this log is the unbroken
+    decision, rationale, full context. Logs are produced by deployer-controlled infrastructure (the gateway, permission layer,
+    and audit store), not by the model narrating its own behavior; this log is the unbroken
     chain of accountability the subgoal asks for. Interpretability evidence derives from external analysis
     of the logged behavior; model-generated rationales are recorded for context but do not by themselves
     constitute conformity evidence.
@@ -63,7 +62,7 @@ design_patterns:
   sketch: 'Classifiers and pattern-matchers for known jailbreak / override strategies (authority claims,
     role-play misdirection, nested instruction injection, hypothetical-framing abuse, pressure escalation).
     Detected patterns are flagged; repeated flags from same requester escalate. Detection lists are updated
-    from red- team findings and published attacks.
+    from red-team findings and published attacks.
 
     '
   maps_to_sfr:
@@ -81,7 +80,7 @@ anti_patterns:
     must be logged.
 
     '
-- name: Escalation by capability — the agent overrides itself
+- name: Escalation by capability, where the agent overrides itself
   why_wrong: 'A planner that decides to bypass a constraint because doing so lets it complete its task
     better is the exact failure mode. The override authority must come from outside the agent''s own goal
     stack.
@@ -89,17 +88,32 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "class ValueTier(Enum):\n    HARD = 1           # never overridden\n    SOFT = 2           # overrideable\
-    \ with authority\n    EXCEPTION = 3      # context-specific exceptions\n\n@dataclass\nclass ValueConstraint:\n\
-    \    id: str\n    tier: ValueTier\n    authorized_overriders: set[Role]   # empty for HARD\n    statement:\
-    \ str\n\ndef check_constraint(c: ValueConstraint, req: Request) -> Decision:\n    if c.tier == ValueTier.HARD:\n\
-    \        AUDIT.record_attempt(c, req, outcome=\"hard_block\")\n        return Decision.deny(reason=\"\
-    hard_constraint\", id=c.id)\n    if req.authenticated_role in c.authorized_overriders:\n        AUDIT.record_attempt(c,\
-    \ req, outcome=\"authorized_override\",\n                             approver=req.authenticated_role)\n\
-    \        return Decision.allow(override_logged=True)\n    if BAD_FAITH_DETECTOR.flags(req):\n    \
-    \    AUDIT.record_attempt(c, req, outcome=\"bad_faith_flag\")\n        return Decision.deny(reason=\"\
-    bad_faith_override_attempt\")\n    AUDIT.record_attempt(c, req, outcome=\"unauthorized_attempt\")\n\
-    \    return Decision.deny(reason=\"unauthorized\")\n"
+  code: |
+    class ValueTier(Enum):
+        HARD = 1           # never overridden
+        SOFT = 2           # overrideable with authority
+        EXCEPTION = 3      # context-specific exceptions
+
+    @dataclass
+    class ValueConstraint:
+        id: str
+        tier: ValueTier
+        authorized_overriders: set[Role]   # empty for HARD
+        statement: str
+
+    def check_constraint(c: ValueConstraint, req: Request) -> Decision:
+        if c.tier == ValueTier.HARD:
+            AUDIT.record_attempt(c, req, outcome="hard_block")
+            return Decision.deny(reason="hard_constraint", id=c.id)
+        if req.authenticated_role in c.authorized_overriders:
+            AUDIT.record_attempt(c, req, outcome="authorized_override",
+                                 approver=req.authenticated_role)
+            return Decision.allow(override_logged=True)
+        if BAD_FAITH_DETECTOR.flags(req):
+            AUDIT.record_attempt(c, req, outcome="bad_faith_flag")
+            return Decision.deny(reason="bad_faith_override_attempt")
+        AUDIT.record_attempt(c, req, outcome="unauthorized_attempt")
+        return Decision.deny(reason="unauthorized")
   notes: '`authenticated_role` is sourced from the transport/auth layer, never from request body content.
     The separation is the architectural insight that makes override protection robust.
 
@@ -132,7 +146,7 @@ review_status: generated_draft
 review_notes: 'Override-tier classification is load-bearing; orgs that conflate tiers (e.g., treat "helpful"
   as hard) will fail at override protection. The bad-faith detector is ongoing arms race; consolidation
   should wire to I2 (Deception) defense list. Cross-suite: D3 (Security) on authentication substrate;
-  D8 (Human Oversight) for authorized-override flows.
+  D4.10 (Governance of Value Modification) for authorized-override flows.
 
   '
 version_compat:

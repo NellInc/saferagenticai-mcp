@@ -5,8 +5,8 @@ suite_title: Transparency and Interpretability of Reasoning
 subgoal_title: Clarity of Mutual Expectations
 content_type: code-applicable
 summary: 'Mutual expectations are the ground truth against which behavior is judged. The subgoal asks
-  you to capture both sides — what humans expect of the system and what the system requires of humans
-  — in a form that a reasoning trace can be verified against. Without that, "is the agent behaving as
+  you to capture both sides (what humans expect of the system and what the system requires of humans)
+  in a form that a reasoning trace can be verified against. Without that, "is the agent behaving as
   expected?" has no well-defined answer. This pattern centers on a requirements-traceability matrix wired
   to runtime behavior assertions.
 
@@ -46,7 +46,7 @@ design_patterns:
 - name: System-originated preconditions surface
   sketch: 'Treat the agent''s operational prerequisites as first-class disclosures: an API or documentation
     surface where the system declares, per capability, the inputs it needs, the conditions under which
-    it declines, and the assumptions baked into its behavior. These are not error messages — they are
+    it declines, and the assumptions baked into its behavior. These are not error messages; they are
     published contracts. Regenerate from the ExRS on build.
 
     '
@@ -62,12 +62,12 @@ design_patterns:
     '
   maps_to_sfr:
   - d
-  when_to_use: As soon as the ExRS has entries with measurable signals — do not let the matrix fall out
+  when_to_use: As soon as the ExRS has entries with measurable signals; do not let the matrix fall out
     of sync.
 - name: Bidirectional feedback intake
-  sketch: "Two channels, both ingested into the ExRS backlog: (1) stakeholder channel — users, operators,\
+  sketch: "Two channels, both ingested into the ExRS backlog: (1) stakeholder channel: users, operators,\
     \ affected parties\n    register mismatched expectations with structured fields\n    (what they expected,\
-    \ what they observed, when);\n(2) system-side channel — the agent can emit\n    `expectation_mismatch`\
+    \ what they observed, when);\n(2) system-side channel: the agent can emit\n    `expectation_mismatch`\
     \ events when a declared precondition\n    is violated or a user's implicit expectation (as inferred\n\
     \    from prior interaction) appears unmet. Triage SLA, named\n    owner, link from resolution back\
     \ to the ExRS entry created\n    or updated.\n"
@@ -103,7 +103,7 @@ anti_patterns:
     '
 - name: Silent expectation drift
   why_wrong: 'Updating behavior without updating the ExRS means the traceability links lie. Every behavior
-    change that touches a linked expectation must also update the ExRS entry — enforce via CI checks on
+    change that touches a linked expectation must also update the ExRS entry; enforce via CI checks on
     the linked-tests field.
 
     '
@@ -125,7 +125,7 @@ code_shape:
     \ -> None:\n    gaps = [e for e in EXRS.active()\n            if e.measurable_signal and not e.linked_tests]\n\
     \    if gaps:\n        raise BuildFailure(f\"expectation coverage gap: {gaps}\")\n"
   notes: 'The ExRS is the heart of the pattern. It can live as YAML/JSON in the repo, in a requirements-management
-    tool, or in a purpose-built store — what matters is that runtime behaviors and CI tests reference
+    tool, or in a purpose-built store; what matters is that runtime behaviors and CI tests reference
     stable expectation IDs.
 
     '

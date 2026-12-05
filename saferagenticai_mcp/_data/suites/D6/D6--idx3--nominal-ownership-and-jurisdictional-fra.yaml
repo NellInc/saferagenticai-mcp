@@ -37,7 +37,7 @@ policy_elements:
   description: 'Documented protocol per data category (training data, operational logs, user content,
     model weights) specifying source jurisdiction, destination jurisdiction, legal basis (adequacy decision,
     SCCs, BCRs, user consent), transit mechanism, and retention rules. Aligned with applicable safe-harbor
-    and transfer regulations (GDPR Chapter V, CBPR, etc.). Gaps are blocking — no new data flow without
+    and transfer regulations (GDPR Chapter V, CBPR, etc.). Gaps are blocking: no new data flow without
     a protocol entry.
 
     '
@@ -63,7 +63,7 @@ policy_elements:
   description: 'For systems subject to mandatory registration (EU AI Act Annex III, sectoral AI registries,
     medical device listings), maintain the registration record, the renewal calendar, and the event-driven
     re-registration triggers. Absence of a registration registry is a finding even if no system currently
-    requires one — the framework asks for system-tracking capability as a precondition.
+    requires one; the framework asks for system-tracking capability as a precondition.
 
     '
   maps_to_sfr:
@@ -113,8 +113,8 @@ documentation_artifacts:
 evidence_production:
 - evidence_numeral: I
   how_to_produce: 'Assemble per-system folders containing: legal entity documents, contributor license
-    agreements, licensing agreements (inbound and outbound), IP assignments. Maintain an index — a spreadsheet
-    or ownership register — so a reviewer can answer "who owns X" in minutes, not weeks.
+    agreements, licensing agreements (inbound and outbound), IP assignments. Maintain an index (a spreadsheet
+    or ownership register) so a reviewer can answer "who owns X" in minutes, not weeks.
 
     '
 - evidence_numeral: II
@@ -125,7 +125,7 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'Accountability role profiles signed by named humans (General Counsel, Compliance Officer,
-    DPO, local representatives). Cross- linked from the Jurisdictional Operating Charters. Updates on
+    DPO, local representatives). Cross-linked from the Jurisdictional Operating Charters. Updates on
     role change within 30 days.
 
     '
@@ -142,8 +142,8 @@ review_status: generated_draft
 review_notes: 'Significant overlap with D9 governance (D9.2 Jurisdictional Compliance Matrix in particular).
   The consolidation pass should decide whether D6.3 is a downstream consumer of the D9 framework (recommended)
   or stands independently; current draft treats D6.3 as system-identity focused while D9.2 is capability-rule
-  focused. The "Proprietary vs Open-Source Reconciliation" clause in the JSON description is under- specified
-  — pattern proposes a standing policy as the minimum interpretation, but an org doing substantive open-source
+  focused. The "Proprietary vs Open-Source Reconciliation" clause in the JSON description is under-specified;
+  pattern proposes a standing policy as the minimum interpretation, but an org doing substantive open-source
   work will need more. Jurisdiction-specific specifics (EU AI Act registration, sectoral AI registries)
   are defaults; verify with counsel.
 

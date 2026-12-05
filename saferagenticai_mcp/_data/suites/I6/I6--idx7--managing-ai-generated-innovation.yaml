@@ -7,7 +7,7 @@ content_type: process
 summary: 'AI-generated ideation creates two pressure points: confabulation (the output is plausible but
   wrong) and IP race anxiety (someone else will file first). This subgoal expects a verification workflow
   that treats AI outputs as hypotheses requiring validation against sources external to the generating
-  model — established literature, data, or experiment — under human review (verification performed solely
+  model (established literature, data, or experiment) under human review (verification performed solely
   by another model does not by itself constitute conformity evidence), and an IP/attribution protocol
   that slows deployment enough to check the output is correct and correctly attributed. The operational
   artifact is a provenance-tracked ideation log: which tools, what prompts, what outputs, how verified,
@@ -90,8 +90,8 @@ artifacts:
 - AI Tool Usage Policy (controlled, versioned)
 - 'Ideation log per project: tools used, prompts or inputs, outputs retained, human modifications, verification
   trail'
-- 'Verification reports per material AI output: claim, external source checked (literature, data, or experiment
-  — not another model alone), finding, human sign-off'
+- 'Verification reports per material AI output: claim, external source checked (literature, data, or experiment,
+  not another model alone), finding, human sign-off'
 - Concurrent-development scan reports (pre-filing / pre-publication)
 - Attribution and provenance statements (in publications, product documentation, patent filings)
 - 'Annual audit sample: AI-generated outputs shipped vs verification completeness'
@@ -115,26 +115,32 @@ evidence_production:
     repository search, conference-proceeding scan) with date, scope, findings, and IP counsel sign-off
     on deployment timing. Multiple verification sources documented: primary literature, expert consultation,
     computational validation where applicable, reproduction of key claims. Cross-checking by another model
-    may supplement but never substitute for these external sources — model-only verification does not
+    may supplement but never substitute for these external sources; model-only verification does not
     by itself constitute conformity evidence.
 
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "The framework-specific sharpenings worth preserving:\n  (1) \"Ideation provenance\" as\
-  \ a standing artifact — many orgs use\n      AI tools casually without logging; the subgoal's teeth\
-  \ come\n      from the logging requirement.\n  (2) Confabulation-as-a-named-risk is newly relevant and\
-  \ the\n      pattern should not underweight it: AI outputs that look\n      authoritative but are wrong\
-  \ are the specific failure mode\n      this subgoal guards against, distinct from general quality\n\
-  \      control.\n  (3) \"Rushed deployments driven by IP concerns\" is subtle — the\n      pattern's\
-  \ response is the Concurrent-Development Awareness\n      Scan rather than forcing slowdown, because\
-  \ the real harm\n      is shipping unverified content, not being second-to-market.\nCross-suite:\n \
-  \ (1) D8 (Oversight/Evals) has heavy overlap on verification; I6.7\n      specializes to AI-generated\
-  \ content specifically.\n  (2) I2 Deception: verification vs confabulation frames are\n      related;\
-  \ consolidate references.\nSFR-a (v1.3) requires validation against sources external to the generating\
-  \ model — established literature, data, or experiment — under human review, and excludes model-only\
-  \ verification as conformity evidence; the pattern's \"human expert verifies against external sources\"\
-  \ default now matches the normative text directly.\n"
+review_notes: |
+  The framework-specific sharpenings worth preserving:
+    (1) "Ideation provenance" as a standing artifact: many orgs use
+        AI tools casually without logging; the subgoal's teeth come
+        from the logging requirement.
+    (2) Confabulation-as-a-named-risk is newly relevant and the
+        pattern should not underweight it: AI outputs that look
+        authoritative but are wrong are the specific failure mode
+        this subgoal guards against, distinct from general quality
+        control.
+    (3) "Rushed deployments driven by IP concerns" is subtle; the
+        pattern's response is the Concurrent-Development Awareness
+        Scan rather than forcing slowdown, because the real harm
+        is shipping unverified content, not being second-to-market.
+  Cross-suite:
+    (1) D2.1 (Information Cross-Referencing and Validation) has heavy overlap on verification; I6.7
+        specializes to AI-generated content specifically.
+    (2) I2 Deception: verification vs confabulation frames are
+        related; consolidate references.
+  SFR-a (v1.3) requires validation against sources external to the generating model (established literature, data, or experiment) under human review, and excludes model-only verification as conformity evidence; the pattern's "human expert verifies against external sources" default now matches the normative text directly.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

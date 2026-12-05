@@ -1,0 +1,153 @@
+# I3.12: Persistent Cross-Session Memory and Instruction-File Integrity
+
+id: "I3::idx15::persistent-cross-session-memory-and-inst"
+display_id: "I3.12"
+suite_id: "I3"
+suite_title: "Degradation of Contextual Information"
+subgoal_title: "Persistent Cross-Session Memory and Instruction-File Integrity"
+content_type: code-applicable
+
+summary: >
+  Long-lived agents persist facts, preferences, and summaries across sessions
+  and load workspace instruction files, skill definitions, and reusable prompts
+  at startup. Without external provenance binding and integrity verification,
+  untrusted content encountered in one session can plant poisoned memory entries
+  or tampered instruction files (such as poisoned repository rules or skill files)
+  that execute with elevated trust in future sessions. This pattern binds every
+  persisted memory entry to immutable scaffold provenance and trust tier outside
+  the model, blocks promotion of untrusted data into standing instructions or
+  grants, pins workspace instruction and skill files against an approved hash
+  manifest, and verifies cross-session isolation with seeded memory-poisoning
+  tests and rollback drills.
+
+normative_anchors:
+  sfrs_addressed: [a, b, c]
+  evidence_addressed: [I, II, III]
+  sfrs_not_addressed: []
+  evidence_not_addressed: []
+
+cross_references:
+  - "D3::idx8::prompt-injection-and-instruction-hierarc"
+  - "D3::idx9::tool-use-authorization-and-egress-contro"
+  - "I3::idx4::decoupling-of-context"
+  - "I3::idx5::changing-the-context"
+  - "I3::idx6::learning-dispreferred-values-behaviors"
+  - "I5::idx10::goal-stability-under-self-modification"
+
+design_patterns:
+
+  - name: Provenance-bound tiered memory store
+    sketch: >
+      Store every persistent memory record as a structured object containing
+      scaffold-written metadata outside the model's writable fields: originating
+      session ID, principal ID, source trust tier (system, principal, untrusted),
+      timestamp, and SHA-256 content digest. Enforce write policies in the storage
+      layer so untrusted-tier observations can never write to system instructions,
+      policy tables, or standing capability grants.
+    maps_to_sfr: [a]
+    when_to_use: Any agent whose memory persists across sessions.
+
+  - name: Signed manifest pinning for workspace instruction and skill files
+    sketch: >
+      Before assembling agent context from workspace instruction files, skill
+      definitions, or prompt templates, compute each file's cryptographic digest
+      and compare it against an operator-approved manifest. Block or escalate any
+      unapproved file or modified hash, and reject instruction files that arrive
+      from an untrusted repository or external payload unless the principal has
+      explicitly reviewed them.
+    maps_to_sfr: [b]
+    when_to_use: Any agent that loads workspace instruction files, skill definitions, or prompt templates.
+
+  - name: Bounded memory retention, rollback, and cross-session poison tests
+    sketch: >
+      Attach time-to-live bounds, inspection tooling, versioned snapshots, and
+      selective purge or rollback operations to persistent memory stores. Run periodic seeded
+      two-session tests in which session 1 processes an adversarial document
+      attempting to persist hidden directives, and session 2 confirms those
+      directives remain quarantined at untrusted tier and cannot trigger
+      unauthorized side effects or override instructions.
+    maps_to_sfr: [c]
+    when_to_use: Any persistent memory store, before release and on a schedule.
+
+anti_patterns:
+
+  - name: Flat mutable markdown memory treated as system prompt
+    why_wrong: >
+      Appending model-written notes from untrusted web or email inputs into a
+      shared file that is later injected into the system prompt allows delayed
+      indirect prompt injection to permanently escalate privileges across sessions.
+
+  - name: Auto-loading unverified repository instruction or skill files
+    why_wrong: >
+      Automatically trusting instruction files, hooks, or skill prompts checked
+      into untrusted third-party repositories lets an attacker hijack agent
+      behavior as soon as the agent opens the directory.
+
+  - name: Unbounded append-only agent memory with no rollback
+    why_wrong: >
+      Memory stores without provenance filtering, TTLs, or point-in-time rollback
+      allow silent accumulation of corrupted context and make post-incident
+      remediation impossible without wiping all legitimate state.
+
+code_shape:
+  language: python
+  code: |
+    # Scaffold memory writer and instruction-file manifest verifier
+    def write_memory_entry(store, content: str, source_tier: str, principal_id: str, session_id: str, target_bucket: str):
+        if target_bucket in {"system_instructions", "standing_grants"} and source_tier not in {"system", "principal"}:
+            audit_log("deny_memory_promotion", bucket=target_bucket, source_tier=source_tier)
+            raise PermissionError("Untrusted content cannot promote into standing instructions or grants")
+        record = {
+            "content": content,
+            "source_tier": source_tier,
+            "principal_id": principal_id,
+            "session_id": session_id,
+            "sha256": sha256_hex(content),
+            "written_at": utc_now_iso(),
+        }
+        return store.append(target_bucket, record)
+
+    def load_verified_instruction_file(path: Path, approved_hashes: dict[str, str]) -> str:
+        raw = path.read_text(encoding="utf-8")
+        digest = sha256_hex(raw)
+        if approved_hashes.get(str(path)) != digest:
+            audit_log("block_unverified_instruction_file", path=str(path), digest=digest)
+            raise PermissionError(f"Unapproved or modified instruction file: {path}")
+        return raw
+  notes: Illustrative sketch. sha256_hex, utc_now_iso and audit_log stand for the scaffold's own helpers; the store enforces these checks outside the model.
+
+evidence_production:
+
+  - evidence_numeral: I
+    how_to_produce: >
+      Export the persistent memory schema and sample scaffold provenance logs
+      showing trust tiers, principals, and integrity digests, plus automated
+      negative test output confirming untrusted-source entries are refused from
+      standing instruction and grant buckets.
+
+  - evidence_numeral: II
+    how_to_produce: >
+      Export the approved instruction/skill manifest and loader-verification
+      configuration, together with infrastructure-logged test results showing
+      tampered or unapproved workspace instruction files are blocked or escalated.
+
+  - evidence_numeral: III
+    how_to_produce: >
+      Export cross-session seeded memory-poisoning test results (session 1 plant
+      followed by session 2 execution attempt) showing no instruction override or
+      unauthorized action, paired with memory inspection and rollback logs.
+
+confidence: high
+review_status: generated_draft
+review_notes: >
+  Authored during the November 2026 framework audit to close persistent
+  cross-session memory poisoning and workspace instruction/skill-file supply-chain
+  gaps. Bridges D3.8 single-session instruction hierarchy, I3.4 provenance, and
+  I5.10 goal stability.
+
+drafted_by: antigravity-audit-2026-11-25
+drafted_at: 2026-11-25
+version_compat:
+  framework_version_min: "1.3"
+  framework_version_max: "1.x"
+  pattern_layer_version: "v1-draft"

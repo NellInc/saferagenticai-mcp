@@ -35,7 +35,8 @@ normative_anchors:
   - X
   - XI
   sfrs_not_addressed: []
-  evidence_not_addressed: [XII]
+  evidence_not_addressed:
+  - XII
 cross_references:
 - D9::idx2::compliance-with-applicable-laws-standard
 - D9::idx5::building-trust-through-independent-verif
@@ -47,8 +48,8 @@ policy_elements:
     AAI risk posture, major deployment authorizations, incident review, resource adequacy for safety functions,
     and authority to pause or revoke deployments. Meets at minimum quarterly with written minutes. Includes
     at least one independent member without executive responsibility for AI products. Stakeholder-facing
-    safety communications are logged in a disclosure-record register; those records — not narrative claims
-    of openness — are the primary conformity evidence for transparent communication (SFR-a).
+    safety communications are logged in a disclosure-record register; those records (not narrative claims
+    of openness) are the primary conformity evidence for transparent communication (SFR-a).
 
     '
   maps_to_sfr:
@@ -58,8 +59,7 @@ policy_elements:
   description: 'A documented framework that enumerates AAI risk categories (distinct from generic AI risk),
     assessment methodology, quantified tolerance thresholds, escalation triggers, and emergency-response
     protocols including explicitly named "kill switch" conditions. Differentiates AAI-specific risk (agentic
-    autonomy, multi-step action, tool/compute access) from narrow-AI risk. The three elements — (i) risk
-    assessment, (ii) risk management, (iii) emergency response — are separately documented so each is
+    autonomy, multi-step action, tool/compute access) from narrow-AI risk. The three elements (i) risk assessment, (ii) risk management and (iii) emergency response are separately documented so each is
     independently assessable, per SFR-b. Reviewed annually.
 
     '
@@ -81,8 +81,8 @@ policy_elements:
     cover input/output behavior, internals where permissible, and in-deployment monitoring. Paired with
     a whistleblower channel (anonymous intake, anti-retaliation policy, independent investigator) with
     privacy protections, and a documented assignment of AAI-safety accountability to named roles (role
-    register with named holders). Each of the three mechanisms — audit, whistleblower protection, named-role
-    accountability — is separately documented and separately assessable, per SFR-e. Board committee receives
+    register with named holders). Each of the three mechanisms (audit, whistleblower protection, named-role
+    accountability) is separately documented and separately assessable, per SFR-e. Board committee receives
     audit report and whistleblower case statistics directly, without executive filter.
 
     '
@@ -207,8 +207,8 @@ evidence_production:
     '
 - evidence_numeral: VI
   how_to_produce: 'Emergency-response plan document enumerating kill-switch triggers, responsible role-holders,
-    communication protocol, and drill records (date, scenario, participants, gaps, remediations). Drills
-    exercise the kill switch, not just the paperwork.
+    communication protocol, and drill records (date, scenario, participants, gaps, remediations). Drills exercise the actual kill
+    switch rather than only the paperwork.
 
     '
 - evidence_numeral: VII
@@ -244,19 +244,18 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'This is the umbrella subgoal; many elements here reappear in more specific D9.x subgoals
-  (compliance in D9.2, verification in D9.5, culture in D9.9, regulatory gaps in D9.10). The pattern deliberately
+  (compliance in D9.2, verification in D9.5, culture in D9.9, regulatory gaps in D9_1). The pattern deliberately
   anchors parent-level structures (board committee, RMF, resource floor, whistleblower regime) and defers
   specifics to the child subgoals via cross_references. Two open points: (1) the "resource allocation
-  floor" is framework-suggested but not uniformly quantified — the specific form (staffing ratio vs. compute
+  floor" is framework-suggested but not uniformly quantified: the specific form (staffing ratio vs. compute
   ratio) should adapt to org scale; (2) SFR-c''s "politically independent" clause is ambiguous for orgs
-  with sovereign customers or national-security contracts — implementers in that position should resolve
+  with sovereign customers or national-security contracts; implementers in that position should resolve
   it with their own counsel. Cross-suite dependencies: I6 (Competitive Pressures) anchors the non-adversarial
   charter, I7 (Imbalance) anchors the international cooperation leg, D4 (Value Alignment) anchors ethics
   review, D7 (Sustained Safety) anchors the assurance-case layer underneath the RMF, D8 (Termination)
   anchors the sunset/kill-switch governance. v1.3 catalog note: safety-culture and resource allocation
   moved to D9.9 (SFR-a now centers on disclosure records), and evidence XII (independent adversarial testing
-  of governance effectiveness, with proof that governance imposed costs) was added — this pattern does
-  not yet produce XII, so it stays in evidence_not_addressed.
+  of governance effectiveness, with proof that governance imposed costs) was added. This pattern does not yet produce XII, so it stays in evidence_not_addressed.
 
   '
 drafted_by: claude-opus-4.7-subagent-D9

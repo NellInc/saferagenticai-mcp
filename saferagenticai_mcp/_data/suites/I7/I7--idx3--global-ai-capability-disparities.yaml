@@ -7,8 +7,8 @@ content_type: ecosystem
 summary: 'This subgoal targets the national- and organizational-scale capability gap: developing nations
   and smaller entities have limited access to compute, frontier models, and AI talent. An org cannot solve
   global inequity, but it can either compound or mitigate it through how it prices, licenses, collaborates,
-  and participates in cooperation frameworks. Evidence is external — resources actually flowed, partnerships
-  actually active, capabilities actually transferred — not internal commitment statements.
+  and participates in cooperation frameworks. Evidence is external (resources actually flowed, partnerships
+  actually active, capabilities actually transferred), not internal commitment statements.
 
   '
 normative_anchors:
@@ -70,7 +70,7 @@ stakeholders:
 - name: Internal capability-gap assessment function
   engagement_channel: 'Named team publishes an annual capability-equity assessment: where the org''s pricing, licensing,
     and partnership posture narrowed or widened access gaps in the preceding year, with forward-looking
-    adjustments. Not marketing — reviewed by an external panel including representatives from receiving
+    adjustments. Not marketing: reviewed by an external panel including representatives from receiving
     regions. Cross-ref D9.2 accountability framework for the accountable human.
 
     '
@@ -78,7 +78,7 @@ stakeholders:
   - c
 engagement_modes:
 - mode: UN AI Advisory Body and Global Digital Compact capacity-building work
-- mode: UNESCO Recommendation on the Ethics of AI — implementation tracking
+- mode: UNESCO Recommendation on the Ethics of AI (implementation tracking)
 - mode: 'World Bank and regional development banks (AfDB, ADB, IADB) AI capacity-building initiatives'
 - mode: 'African Union Continental AI Strategy and regional AI bodies (Smart Africa, ASEAN AI Governance, CAF)'
 - mode: OECD.AI Policy Observatory (expert network contribution)
@@ -112,7 +112,7 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'This subgoal strongly overlaps with I7.3-underlined (idx10) — both target global capability
+review_notes: 'This subgoal strongly overlaps with I7_3 (idx10, the underlined variant), both target global capability
   equity and international partnership. The difference the JSON implies: idx3 emphasizes national-scale
   disparities and technology transfer; idx10 emphasizes balanced-alliance governance and preventing dominant-entity
   exploitation. I''ve tried to keep idx3 oriented to transfer/access and leave alliance-governance shape
@@ -123,8 +123,8 @@ review_notes: 'This subgoal strongly overlaps with I7.3-underlined (idx10) — b
   are excluded on purpose.
 
   Cross-suite: D9 (governance) is the compliance backbone for export-control engagement. I6 (Competitive
-  Pressures / Monopolistic Practices) is the adversarial counterpart. I1 (Race Dynamics) tension: capability
-  transfer can accelerate race dynamics if structured carelessly — flag this in consolidation.
+  Pressures; I6_3, Avoiding Monopolistic Practices) is the adversarial counterpart. I1.3 (Race Dynamics and Competition) tension: capability
+  transfer can accelerate race dynamics if structured carelessly; flag this in consolidation.
 
   "Technology transfer" has historical baggage (development economics, colonial patterns). Some language
   could be reframed toward "capability sharing" or "co-development" rather than "transfer," which implies

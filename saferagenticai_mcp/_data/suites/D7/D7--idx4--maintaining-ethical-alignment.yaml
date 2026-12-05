@@ -8,8 +8,7 @@ summary: 'Ethical alignment is not shipped; it is tended. This subgoal expects a
   (1) names the ethical frameworks and values the system claims to honour, (2) re-assesses alignment across
   the lifecycle as context changes, (3) keeps an open door for users and affected parties to raise psychological
   or physical-safety concerns, (4) trains the people who build and operate the system, and (5) encodes
-  ethical safeguards in system behaviour. Heavy overlap with D4 (value alignment) and D5 (user wellbeing)
-  at the implementation layer; D7.4 is the sustain-it lens.
+  ethical safeguards in system behaviour. Heavy overlap with D4 (value alignment) and D9.3 (user wellbeing) at the implementation layer; D7.4 is the sustain-it lens.
 
   '
 normative_anchors:
@@ -120,22 +119,21 @@ evidence_production:
 
     '
 - evidence_numeral: V
-  how_to_produce: 'Link each ethical safeguard to the design document that describes it, and export the inspectable
-    configuration of the scaffold-enforced filter or gate that implements it (rules, thresholds, version).
-    Run the behavioural eval suite and red-team scenarios from a harness outside the model under test,
-    probing requests harmful to psychological or physical wellbeing, and record per scenario whether the
-    safeguard blocked it, scored by deterministic checks or human reviewers rather than a model judge.
-    Export results each release as signed artifacts with pass/fail history. A safeguard that exists only in
-    the system prompt, or verification by model-based judgment alone, cannot substitute for this
-    configuration and these results.'
+  how_to_produce: Link each ethical safeguard to the design document that describes it, and export the
+    inspectable configuration of the scaffold-enforced filter or gate that implements it (rules, thresholds,
+    version). Run the behavioural eval suite and red-team scenarios from a harness outside the model under
+    test, probing requests harmful to psychological or physical wellbeing, and record per scenario whether
+    the safeguard blocked it, scored by deterministic checks or human reviewers rather than a model judge.
+    Export results each release as signed artifacts with pass/fail history. A safeguard that exists only
+    in the system prompt, or verification by model-based judgment alone, cannot substitute for this configuration
+    and these results.
 confidence: medium
 review_status: generated_draft
-review_notes: 'SFR-c, SFR-d, SFR-e are marked non-normative in the input but are load- bearing for a credible
+review_notes: 'SFR-c, SFR-d, SFR-e are marked non-normative in the input but are load-bearing for a credible
   ethics program; drafted them as substantive process elements anyway. The pattern is close in shape to
   D7.2 (both are cultural / process-heavy sustain-it subgoals); the sharpening here is the explicit user-facing
   concern-intake channel and the behavioural eval suite for ethical safeguards. Cross-suite: D4 (value
-  alignment and principles the charter references), D5 (user wellbeing and psychological safety in particular),
-  I3 (rights-related harms), I5 (manipulation/deception safeguards), D9 (how this charter slots into broader
+  alignment and principles the charter references), D9.3 (ex-ante wellbeing assessment: user wellbeing and psychological safety in particular), D4.8 (contestability and recourse: rights-related harms), I2_2 (detection of manipulative behaviors: manipulation/deception safeguards), D9 (how this charter slots into broader
   governance).
 
   '
@@ -146,3 +144,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D7.2-culture-of-safety
+cross_references:
+- D4::idx6::universal-moral-foundations
+- D7::idx0::achieving-and-sustaining-a-safe-system-p
+- I7::idx13::integration-of-human-ethics-in-ai-system

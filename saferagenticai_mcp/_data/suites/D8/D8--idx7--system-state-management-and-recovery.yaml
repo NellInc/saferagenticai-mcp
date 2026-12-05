@@ -101,7 +101,7 @@ anti_patterns:
 
     '
 - name: Untested recovery
-  why_wrong: 'Recovery paths are notoriously fragile — exactly the code that isn''t exercised daily. SFR-e
+  why_wrong: 'Recovery paths are notoriously fragile: exactly the code that isn''t exercised daily. SFR-e
     requires "regular verification of recovery capabilities under various failure scenarios"; without
     drills, the first real failure is the first test.
 
@@ -132,7 +132,7 @@ code_shape:
     \        return SIDE_EFFECT_LEDGER.result(idempotency_key)  # replay-safe\n    SIDE_EFFECT_LEDGER.begin(idempotency_key,\
     \ pre_state=state_hash())\n    result = action.execute()\n    SIDE_EFFECT_LEDGER.commit(idempotency_key,\
     \ post_state=state_hash(), result=result)\n    return result\n"
-  notes: 'The side-effect ledger is the critical piece for replay safety — without it, checkpoint/recovery
+  notes: 'The side-effect ledger is the critical piece for replay safety. Without it, checkpoint/recovery
     is a correctness hazard.
 
     '
@@ -167,8 +167,8 @@ review_status: generated_draft
 review_notes: 'This is well-trodden ground in distributed systems (SRE, database recovery, actor-model
   checkpointing). The framework-specific move is requiring explicit restore-vs-reset policy and side-effect
   ledger as first-class audit artefacts. Suspected cross-suite dependency: D3 Security (checkpoint storage
-  is a sensitive asset — leakage exposes agent state including credentials); D7 Sustained Safety (recovery
-  drift monitoring overlaps with safety-profile drift); D1 Data Governance (checkpoint retention overlaps
+  is a sensitive asset: leakage exposes agent state including credentials); D7 Sustained Safety (recovery
+  drift monitoring overlaps with safety-profile drift); the D3 umbrella''s Data Protection and Privacy Safeguards policy (checkpoint retention overlaps
   with data-retention policy).
 
   '

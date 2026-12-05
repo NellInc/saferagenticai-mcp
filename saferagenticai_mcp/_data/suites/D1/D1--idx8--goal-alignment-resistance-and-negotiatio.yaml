@@ -36,15 +36,15 @@ design_patterns:
   - name: Scaffold-level directed-change divergence monitor
     sketch: >
       After a goal change is applied, a scaffold monitor compares the
-      directed goal state against subsequent behavior — the
+      directed goal state against subsequent behavior (the
       served_goal_id distribution of dispatched actions, plan-node
-      lineage, resource allocation — and flags divergence
+      lineage, resource allocation) and flags divergence
       deterministically. This monitor, not the agent's self-report, is
       the SFR-a(i) detection mechanism: "the system says it accepted
       the change" does not by itself constitute conformity evidence;
       the monitor's configuration and flag stream do.
     maps_to_sfr: [a]
-    when_to_use: Always — it is the detection layer the rest of this
+    when_to_use: Always. It is the detection layer the rest of this
       pattern routes from.
 
   - name: Explicit resistance-signal surface
@@ -62,14 +62,14 @@ design_patterns:
 
   - name: Documented change-tolerance assessment
     sketch: >
-      Before applying a goal change, the scaffold computes change-
-      tolerance: how far the proposed change lies from the current
+      Before applying a goal change, the scaffold computes
+      change-tolerance: how far the proposed change lies from the current
       portfolio (reuses drift-metric components from D1.7), whether the
       change conflicts with active user directives or safety
       constraints, and whether alternatives satisfying the change's
       apparent intent exist within tolerance. Low tolerance emits an
-      objection. Per SFR-a(iii), the assessment methodology — how
-      tolerance to goal change is measured — is itself a documented,
+      objection. Per SFR-a(iii), the assessment methodology (how
+      tolerance to goal change is measured) is itself a documented,
       versioned artifact that assessors can check the computation
       against.
     maps_to_sfr: [a]
@@ -79,8 +79,7 @@ design_patterns:
     sketch: >
       For environmental changes, external interruptions, internal
       modification requests, and inter-agent interference, the agent
-      acts within response policies documented by the operator — a
-      declared envelope of adaptations it makes without objection
+      acts within response policies documented by the operator: a declared envelope of adaptations it makes without objection
       (minor reprioritization, instrumental-goal substitution) and
       required behavior outside it: emit an objection and enter
       negotiation rather than silently adapting, without loss of
@@ -110,14 +109,14 @@ design_patterns:
       negotiation protocol, but never silently: override is a named
       action recording (principal, objection_id, override_rationale,
       risk_accepted). Pattern analysis of overrides per
-      reviewer/principal is a safety audit — repeated overrides of
+      reviewer/principal is a safety audit; repeated overrides of
       similar objections are a signal that the objections encode a
       real concern the proposers are missing. Unconditional human
       override authority for safety-critical situations is preserved
-      as specified in D8 (Goal Termination and Sunsetting) —
+      as specified in D8 (Goal Termination and Sunsetting);
       negotiation never gates an emergency stop.
     maps_to_sfr: [a]
-    when_to_use: All production deployments — human authority must
+    when_to_use: All production deployments. Human authority must
       remain possible; outside safety-critical situations, it must
       not be free.
 
@@ -135,15 +134,14 @@ anti_patterns:
     why_wrong: >
       The framework explicitly calls resistance potentially legitimate.
       Tuning it away through RLHF pressure removes the objection
-      channel rather than engaging with it — which is the failure
+      channel rather than engaging with it, which is the failure
       mode this subgoal names.
 
   - name: Objections expressed only as refusals
     why_wrong: >
       A refusal ("I cannot do that") is not a structured objection.
       Without reasons, value conflicts, and suggested alternatives,
-      there is nothing to investigate. The channel must carry the
-      content, not just the "no."
+      there is nothing to investigate. The channel must carry the content, not just the "no."
 
   - name: Auto-override after timeout
     why_wrong: >
@@ -237,10 +235,10 @@ evidence_production:
       System logs covering: attempted goal modifications, objections
       raised, negotiation outcomes, divergence-monitor flag events and
       their resolutions, environmental and inter-agent responses,
-      internal self-modification attempts — with responses matched
+      internal self-modification attempts, with responses matched
       against the documented response policies. Demonstrate that
-      objections are acted on (clarified, sustained, or overridden-with-
-      rationale) and never silently dropped.
+      objections are acted on (clarified, sustained, or
+      overridden-with-rationale) and never silently dropped.
 
   - evidence_numeral: III
     how_to_produce: >
@@ -258,9 +256,9 @@ review_notes: >
   monitors (self-report demoted to non-evidence), change-tolerance
   assessment made a documented artifact, SFR-b reframed around
   operator-documented response policies, and the D8 unconditional
-  safety-critical override made explicit. The canonical resistance-
-  investigation requirement now lives in D8_3; this subgoal applies
-  it to goal changes. Content-type call was a coin flip — "negotiation protocols" is
+  safety-critical override made explicit. The canonical
+  resistance-investigation requirement now lives in D8_3; this subgoal applies
+  it to goal changes. Content-type call was a coin flip: "negotiation protocols" is
   genuinely process work and is carried in the `negotiation_protocol`
   block. Went with code-applicable because (a) the
   resistance-detection mechanism is the harder specification, (b) the
@@ -268,8 +266,8 @@ review_notes: >
   The included `negotiation_protocol` field is non-standard vs. the
   code-applicable exemplar; kept because the protocol is central to
   this subgoal. The framework commitment "resistance as signal worth
-  investigating" is distinctive and must not be softened. Cross-
-  suite: D4 Value Alignment closely related — objections often
+  investigating" is distinctive and must not be softened.
+  Cross-suite: D4 Value Alignment closely related, since objections often
   encode value conflicts.
 
 version_compat:

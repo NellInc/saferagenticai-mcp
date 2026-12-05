@@ -6,7 +6,7 @@ subgoal_title: Sandboxing
 content_type: code-applicable
 summary: 'Sandboxing is the containment boundary around an agent''s ability to act on the world. Without
   defense-in-depth, a single misconfiguration leaks capability. This subgoal is where the framework expects
-  you to prove — with logs, test results, and failed-access records — that the boundary holds.
+  you to prove (with logs, test results, and failed-access records) that the boundary holds.
 
   '
 normative_anchors:
@@ -121,7 +121,7 @@ review_status: generated_draft
 review_notes: 'Defense-in-depth framing is non-controversial, but the framework''s specific prescription
   (pre-validation, staging parity) is worth emphasizing over the generic security wisdom. The "prompt-only
   sandboxing" anti-pattern is newly relevant to agentic AI and worth highlighting even though it feels
-  obvious — many early agent frameworks shipped with only this.
+  obvious; many early agent frameworks shipped with only this.
 
   '
 drafted_by: claude-opus-4.7-author

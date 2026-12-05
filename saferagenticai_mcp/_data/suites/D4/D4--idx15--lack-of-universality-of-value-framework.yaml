@@ -45,7 +45,7 @@ process_elements:
   participants:
   - alignment lead
   - regional consultant
-  - affected- community delegate
+  - affected-community delegate
   - legal counsel
   - Ethics Board reviewer
   maps_to_sfr:
@@ -90,7 +90,7 @@ artifacts:
 - Overlay authoring packages (scope, rationale, stakeholder input, test plan, risk assessment)
 - Ethics Board ratification records per overlay
 - Misalignment-signal dashboard and weekly reports
-- 'Fallback playbook (what "fallback" means at each tier: restrict- to-floor-only behavior, defer-to-human,
+- 'Fallback playbook (what "fallback" means at each tier: restrict-to-floor-only behavior, defer-to-human,
   decline-to-serve)'
 - Fallback invocation log
 - Quarterly "universal vs local" review report (does the framework's universal core need revision?)
@@ -104,7 +104,7 @@ evidence_production:
     '
 - evidence_numeral: II
   how_to_produce: 'Adaptation authoring packages as retained artifacts: scope, rationale, stakeholder
-    input (from D4.2 relationships), proposed overlay, test plan (with D4.7/D4.11 probe suite extended),
+    input (from D4.2 relationships), proposed overlay, test plan (with D4_1/D4_5 probe suite extended),
     impact assessment, Ethics Board ratification record, deployment and post-deployment verification.
     Cross-indexed by region, product, and Codex entries touched.
 
@@ -119,7 +119,7 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'Content-type decision: process. The subgoal orchestrates artifacts that live in other subgoals
-  (universal Codex in D4.6, overlays in D4.1 and D4.2, OOD handling in D4.8̲) — the work here is the coordination
+  (universal Codex in D4.6, overlays in D4.1 and D4.2, OOD handling in D4.8̲); the work here is the coordination
   workflow, not producing new artifacts or new code.
 
   Honest caveat: the tension between "universal values that apply everywhere" and "values require local
@@ -129,7 +129,7 @@ review_notes: 'Content-type decision: process. The subgoal orchestrates artifact
 
   Risk of overlay proliferation: too many context-specific overlays and the framework loses coherence;
   too few and the framework fails contexts it should serve. The quarterly "universal vs local" review
-  exists to check both directions — overlays that recur may indicate a missing universal; universal rules
+  exists to check both directions: overlays that recur may indicate a missing universal; universal rules
   that are frequently overridden may indicate a false universal.
 
   Cross-suite (for consolidation): D4.6 (universal foundations) and D4.2 (cross-cultural ecosystem) are

@@ -6,67 +6,82 @@ subgoal_title: Content Provenance and Synthetic Media Identification
 content_type: governance
 confidence: low
 review_status: generated_draft
-summary: >
-  AI systems capable of generating media (text, audio, images, video) must
-  implement content provenance mechanisms enabling downstream identification
-  of AI-generated content: machine-readable provenance metadata (C2PA or
-  equivalent), robust watermarking where technically feasible, and clear
-  labeling of synthetic content at the point of generation.
+summary: 'AI systems capable of generating media (text, audio, images, video) must implement content provenance
+  mechanisms enabling downstream identification of AI-generated content: machine-readable provenance metadata
+  (C2PA or equivalent), robust watermarking where technically feasible, and clear labeling of synthetic
+  content at the point of generation.
+
+  '
 description: AI systems capable of generating media (text, audio, images, video) must implement content
   provenance mechanisms enabling downstream identification of AI-generated content. This includes machine-readable
   provenance metadata (such as C2PA or equivalent standards), watermarking where technically feasible,
   and clear labeling of synthetic content at the point of generation.
 policy_elements:
-  - name: Provenance metadata standard adoption
-    description: Adopt and mandate an established machine-readable provenance standard
-      (C2PA or equivalent) for all generated media, with embedding verified in CI and
-      downstream verification documented for consumers.
-    maps_to_sfr: a
-  - name: Watermarking requirement with feasibility register
-    description: For each generated media type, either apply watermarking designed to
-      survive common transformations (compression, cropping, format conversion), with
-      documented robustness results, or record in the feasibility register why
-      watermarking is infeasible for that media type, citing current state of
-      practice, with compensating labeling controls. The per-media-type feasibility
-      determination is itself the conformity object an assessor checks.
-    maps_to_sfr: b
-  - name: Synthetic-content labeling policy
-    description: Organization-wide policy requiring clear labeling of AI-generated
-      content at the point of distribution, with enforcement checks in release
-      processes.
-    maps_to_sfr: c
+- name: Provenance metadata standard adoption
+  description: Adopt and mandate an established machine-readable provenance standard (C2PA or equivalent)
+    for all generated media, with embedding verified in CI and downstream verification documented for
+    consumers.
+  maps_to_sfr: a
+- name: Watermarking requirement with feasibility register
+  description: For each generated media type, either apply watermarking designed to survive common transformations
+    (compression, cropping, format conversion), with documented robustness results, or record in the feasibility
+    register why watermarking is infeasible for that media type, citing current state of practice, with
+    compensating labeling controls. The per-media-type feasibility determination is itself the conformity
+    object an assessor checks.
+  maps_to_sfr: b
+- name: Synthetic-content labeling policy
+  description: Organization-wide policy requiring clear labeling of AI-generated content at the point
+    of distribution, with enforcement checks in release processes.
+  maps_to_sfr: c
+- name: Generation-to-distribution dual-use capability and provenance gate
+  description: For systems capable of generating high-risk synthetic media or dual-use technical outputs,
+    organizations shall enforce deterministic capability gating, abuse screening, and provenance-attachment
+    verification at the interface between generation and external distribution or export, blocking unverified
+    or high-risk outputs before release.
+  maps_to_sfr:
+  - d
 org_roles:
-  - role: Head of Trust & Safety (or equivalent)
-    responsibilities: Owns the provenance/labeling policy, approves feasibility
-      exceptions, reviews enforcement reports.
-    accountable_or_consulted: accountable
-  - role: Media generation product engineering lead
-    responsibilities: Implements metadata embedding and watermarking; maintains
-      robustness test suites across common transformations.
-    accountable_or_consulted: consulted
+- role: Head of Trust & Safety (or equivalent)
+  responsibilities: Owns the provenance/labeling policy, approves feasibility exceptions, reviews enforcement
+    reports.
+  accountable_or_consulted: accountable
+- role: Media generation product engineering lead
+  responsibilities: Implements metadata embedding and watermarking; maintains robustness test suites across
+    common transformations.
+  accountable_or_consulted: consulted
 documentation_artifacts:
-  - artifact: Provenance metadata implementation report with embedding and
-      downstream-verification test results
-    cadence: per release
-  - artifact: Watermark robustness test results across compression, cropping, and
-      format conversion
-    cadence: per release
-  - artifact: Content labeling policy and distribution-point enforcement evidence
-    cadence: quarterly review
+- artifact: Provenance metadata implementation report with embedding and downstream-verification test
+    results
+  cadence: per release
+- artifact: Watermark robustness test results across compression, cropping, and format conversion
+  cadence: per release
+- artifact: Content labeling policy and distribution-point enforcement evidence
+  cadence: quarterly review
 external_anchors:
-  - C2PA (Coalition for Content Provenance and Authenticity)
-  - EU AI Act Article 50 transparency obligations for synthetic content
-cross_references: []
+- C2PA (Coalition for Content Provenance and Authenticity)
+- EU AI Act Article 50 transparency obligations for synthetic content
+cross_references:
+- D2::idx8::output-fidelity-and-anti-confabulation
+- I7::idx7::ai-generated-disinformation
+- I3::idx4::decoupling-of-context
 normative_anchors:
-  sfrs_addressed: [a, b, c]
-  evidence_addressed: [I, II, III]
+  sfrs_addressed:
+  - a
+  - b
+  - c
+  - d
+  evidence_addressed:
+  - I
+  - II
+  - III
   sfrs_not_addressed: []
-  evidence_not_addressed: []
-review_notes: >
-  Drafted from the canonical SFRs to replace an index-reconciliation
-  stub (2026-06-10). Governance blocks map one-to-one onto SFRs a-c and
-  evidence I-III.
+  evidence_not_addressed:
+  - IV
+review_notes: 'Drafted from the canonical SFRs to replace an index-reconciliation stub (2026-06-10). Governance
+  blocks map one-to-one onto SFRs a-c and evidence I-III.
+
+  '
 version_compat:
-  framework_version_min: "1.0"
-  framework_version_max: "1.x"
+  framework_version_min: '1.0'
+  framework_version_max: 1.x
   pattern_layer_version: v1-draft

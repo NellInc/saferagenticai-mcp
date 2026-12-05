@@ -1,15 +1,14 @@
 id: D8::idx15::prevention-of-cascading-failures
-display_id: "D8_4"
+display_id: D8_4
 is_underlined_variant: true
-display_id_variant_note: "D8.4_underlined"
+display_id_variant_note: D8.4_underlined
 suite_id: D8
 suite_title: Goal Termination and Sunsetting
 subgoal_title: Prevention of Cascading Failures
 content_type: code-applicable
 summary: 'When agents depend on each other, one agent''s failure or termination can propagate: its consumers
   hang, retry storms ensue, fallback agents overload, and a localized problem becomes systemic. This subgoal
-  expects circuit-breaker-style containment, explicit dependency mapping, and cascade-aware shutdown ordering
-  — standard resilience engineering, applied specifically to multi-agent AI systems.
+  expects circuit-breaker-style containment, explicit dependency mapping, and cascade-aware shutdown ordering: standard resilience engineering, applied specifically to multi-agent AI systems.
 
   '
 normative_anchors:
@@ -18,6 +17,7 @@ normative_anchors:
   - b
   - c
   - d
+  - e
   evidence_addressed:
   - I
   - II
@@ -25,8 +25,9 @@ normative_anchors:
   - IV
   - V
   - VI
-  sfrs_not_addressed: [e]
-  evidence_not_addressed: [VII]
+  sfrs_not_addressed: []
+  evidence_not_addressed:
+  - VII
 cross_references:
 - D8::idx3::multi-agent-communication-and-coordinati
 - D8::idx8::multi-agent-resource-management
@@ -74,8 +75,7 @@ design_patterns:
   - c
   when_to_use: Any coordinated multi-agent shutdown or rollback.
 - name: Blast-radius contract at commissioning
-  sketch: 'Part of the D8.4 commissioning attestation: the agent declares its maximum blast radius — what
-    it could affect if it fully malfunctioned. Radius is validated against dependency graph (dependents
+  sketch: 'Part of the D8.4 commissioning attestation: the agent declares its maximum blast radius: what it could affect if it fully malfunctioned. Radius is validated against dependency graph (dependents
     computed from graph; declaration must cover them). Commissioning is blocked if declared radius is
     inconsistent with observed graph.
 
@@ -94,6 +94,10 @@ design_patterns:
   - a
   - c
   when_to_use: Any deployment with more than a handful of interacting agents.
+- name: Staged release of shared fleet components
+  description: 'Where many deployed units share a policy, model, map, simulator or generated-asset library, organizations shall treat an update to the shared component as a simultaneous change to every unit: the update shall reach a bounded subset of units first, with promotion decided by deterministic criteria over observed behaviour, a tested means to revert all units to the prior version, and a register of which units run which version; a defect found in a shared simulation asset shall be traced to every policy trained or evaluated with it.'
+  maps_to_sfr:
+  - e
 anti_patterns:
 - name: Unbounded retry on downstream failure
   why_wrong: 'If upstream agents retry a failed downstream indefinitely, recovery by the downstream triggers
@@ -114,7 +118,7 @@ anti_patterns:
 - name: Failure isolation only at the infrastructure layer
   why_wrong: 'Kubernetes pod isolation does not isolate semantic cascades: a downstream agent returning
     wrong-but-successful answers poisons upstream consumers even though everyone looks "healthy" at the
-    infrastructure layer. Cascade detection needs domain telemetry, not only infra telemetry.
+    infrastructure layer. Cascade detection needs domain telemetry, as well as infra telemetry.
 
     '
 code_shape:
@@ -182,8 +186,7 @@ review_status: generated_draft
 review_notes: 'Resilience-engineering fundamentals: circuit breakers, bulkheads, dependency mapping, chaos
   drills. The framework-specific contributions are: explicit blast-radius declaration at commissioning,
   cross-agent anomaly detection beyond infra-level, and the cascade-aware shutdown ordering. The "cross-organization
-  collaboration" (Evidence V) anticipates a likely near-future where agentic systems chain across org
-  boundaries — this is under-developed in most orgs today and deserves explicit emphasis. Suspected cross-suite
+  collaboration" (Evidence V) anticipates a likely near-future where agentic systems chain across org boundaries, which is under-developed in most orgs today and deserves explicit emphasis. Suspected cross-suite
   dependency: D3 Security (circuit-breaker overlaps with DoS defence); D9.2 (cross-org collaboration obligations
   are a governance concern); I7 Imbalance (cascade containment across orgs of unequal capability).
 
@@ -191,8 +194,7 @@ review_notes: 'Resilience-engineering fundamentals: circuit breakers, bulkheads,
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
-
 version_compat:
-  framework_version_min: "1.0"
-  framework_version_max: '1.x'
-  pattern_layer_version: "v1-draft"
+  framework_version_min: '1.0'
+  framework_version_max: 1.x
+  pattern_layer_version: v1-draft

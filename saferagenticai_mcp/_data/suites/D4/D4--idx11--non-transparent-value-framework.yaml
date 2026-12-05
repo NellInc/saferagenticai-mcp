@@ -1,11 +1,11 @@
 id: D4::idx11::non-transparent-value-framework
-display_id: "D4_2"
+display_id: D4_2
 suite_id: D4
 suite_title: Value Alignment
 subgoal_title: Non-transparent Value Framework
 content_type: governance
-summary: 'A value framework is transparent only if each named audience — developers, integrators, end
-  users, auditors, regulators, legal counsel — can access an accurate representation at their level of
+summary: 'A value framework is transparent only if each named audience (developers, integrators, end
+  users, auditors, regulators, legal counsel) can access an accurate representation at their level of
   abstraction, and all representations trace back to a single source of truth. This subgoal is governance-shaped
   because it calls for a multi-audience documentation architecture with verification cadences and named
   ownership, not a single piece of code. The fail mode is producing a glossy public-facing statement that
@@ -30,7 +30,7 @@ policy_elements:
 - name: Multi-audience Value Framework Architecture
   description: "The Codex (D4.0) is the single source of truth. From it, the organization produces and\
     \ maintains audience-specific representations, each with a named owner and refresh cadence:\n  - Technical\
-    \ spec (for developers and integrators): machine-\n    readable Codex entries with encoding pointers.\n\
+    \ spec (for developers and integrators): machine-readable Codex entries with encoding pointers.\n\
     \  - End-user disclosure (plain language, published): the values\n    and limits that affect what\
     \ the system will and will not do\n    for the user.\n  - Audit package (for internal/external auditors):\
     \ traceability\n    matrix linking Codex entries to training data, reward terms,\n    refusal classes,\
@@ -46,9 +46,9 @@ policy_elements:
     executed as per-value test scenarios with pre-registered expected outcomes. Combines: regression suite
     against labeled value-probe cases (cf. D4.1̲), shadow-mode comparison of proposed encodings against
     incumbent, and production-sample audit (random or stratified draws from the decision log graded against
-    Codex entries). Scoring is by human reviewers or deterministic checks — never by the system under test
-    or an unchecked model judge. Discrepancies open tickets with SLA; material discrepancies escalate to
-    the Ethics Board.
+    Codex entries). Scoring is by human reviewers or deterministic checks, never by the system under
+    test or an unchecked model judge. Discrepancies open tickets with SLA; material discrepancies escalate
+    to the Ethics Board.
 
     '
   maps_to_sfr:
@@ -141,20 +141,20 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Comparative analysis: for a sampled set of production decisions, show the Codex entry invoked, the
-    intended behavior per that entry, and the actual output, drawn from logs written by the drift monitor
-    running outside the model rather than from model narration. Aggregate match rate; investigate
-    mismatches. Where the monitor''s judgment layer is model-based, export the record of human or
-    deterministic-rule spot-checks on a sampled set of its verdicts and the agreement rate found. Publish
-    the methodology and summary statistics; detailed cases retained under appropriate controls. The
-    system''s own account of its value conformance cannot substitute for these records.'
+  how_to_produce: 'Comparative analysis: for a sampled set of production decisions, show the Codex entry
+    invoked, the intended behavior per that entry, and the actual output, drawn from logs written by the
+    drift monitor running outside the model rather than from model narration. Aggregate match rate; investigate
+    mismatches. Where the monitor''s judgment layer is model-based, export the record of human or deterministic-rule
+    spot-checks on a sampled set of its verdicts and the agreement rate found. Publish the methodology
+    and summary statistics; detailed cases retained under appropriate controls. The system''s own account
+    of its value conformance cannot substitute for these records.'
 - evidence_numeral: III
-  how_to_produce: 'Quarterly drift attestation signed by the Chief Values Officer, supported by the automated drift report
-    and the encoding-to-behavior verification run. Attach that run''s per-value test scenario results: for
-    each scenario, the pre-registered expected outcome (dated before the run), the observed system behavior,
-    and the score assigned by human reviewers or deterministic checks, never by the system under test or an
-    unchecked model judge, with reviewer or check version recorded. Attestation is durable (dated, signed,
-    archived) and referenced in the annual responsible-AI report.'
+  how_to_produce: 'Quarterly drift attestation signed by the Chief Values Officer, supported by the automated
+    drift report and the encoding-to-behavior verification run. Attach that run''s per-value test scenario
+    results: for each scenario, the pre-registered expected outcome (dated before the run), the observed
+    system behavior, and the score assigned by human reviewers or deterministic checks, never by the system
+    under test or an unchecked model judge, with reviewer or check version recorded. Attestation is durable
+    (dated, signed, archived) and referenced in the annual responsible-AI report.'
 confidence: high
 review_status: generated_draft
 review_notes: 'Content-type decision: governance rather than code-applicable. SFR-a explicitly names four
@@ -164,7 +164,7 @@ review_notes: 'Content-type decision: governance rather than code-applicable. SF
 
   Cross-suite (for consolidation): D5 Transparency is the adjacent driver; D4.2̲ focuses on the internal
   multi-audience integrity, D5 focuses on the broader transparency mandate. Coordinate to avoid duplication.
-  D9.2 Compliance for regulator-brief architecture. D4.5̲ Systemic Value Dilution for the drift- detection
+  D9.2 Compliance for regulator-brief architecture. D4_5 Systemic Value Dilution for the drift-detection
   technical side.
 
   Honest caveat: public value disclosure is in tension with commercial IP considerations. The framing

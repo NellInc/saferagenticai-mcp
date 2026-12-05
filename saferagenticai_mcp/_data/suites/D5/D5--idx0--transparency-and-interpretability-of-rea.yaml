@@ -6,7 +6,7 @@ subgoal_title: Transparency and Interpretability of Reasoning
 content_type: governance
 summary: 'The D5 umbrella is the organization''s published stance on what it reveals about its AAI systems,
   to whom, at what depth, and how those disclosures are kept honest over time. The specific mechanisms
-  (reasoning-trace logging, interpretability tooling, audit interfaces) live in the child subgoals — this
+  (reasoning-trace logging, interpretability tooling, audit interfaces) live in the child subgoals; this
   pattern governs the outer policy that makes them coherent. The test is not whether you publish a transparency
   page; it is whether an outside party with legitimate interest can reconstruct how a specific decision
   was made and verify it against your claims.
@@ -30,7 +30,9 @@ normative_anchors:
   - IX
   - X
   sfrs_not_addressed: []
-  evidence_not_addressed: [XI, XII]
+  evidence_not_addressed:
+  - XI
+  - XII
 cross_references:
 - D5::idx1::logging-of-internal-goals
 - D5::idx4::interpretability-and-traceability-of-rea
@@ -49,10 +51,10 @@ policy_elements:
   - a
   - b
 - name: Audience-Scoped Explanation Tiers
-  description: "At least three tiers of explanation per material decision type: (1) lay-user tier — plain-language\
-    \ outcome + reasons + recourse; (2) expert tier — features consulted, policy branches taken,\n   \
-    \ confidence and caveats;\n(3) auditor tier — full reasoning trace, inputs considered, prompts\n \
-    \   or policy versions in force, model/policy identifiers.\nTiering is structural — the same underlying\
+  description: "At least three tiers of explanation per material decision type: (1) lay-user tier: plain-language\
+    \ outcome + reasons + recourse; (2) expert tier: features consulted, policy branches taken,\n   \
+    \ confidence and caveats;\n(3) auditor tier: full reasoning trace, inputs considered, prompts\n \
+    \   or policy versions in force, model/policy identifiers.\nTiering is structural: the same underlying\
     \ evidence reshaped, not contradictory narratives.\n"
   maps_to_sfr:
   - a
@@ -68,8 +70,8 @@ policy_elements:
   - b
 - name: Explainability Audit Cadence
   description: 'At least annual internal audit and at least biennial external audit of the explanation
-    pipeline. Audits test faithfulness (does the explanation reflect computation?) not just plausibility
-    (does it read well?). Findings and responses published or shared with disclosed auditor class.
+    pipeline. Audits test faithfulness (does the explanation reflect computation?)
+    rather than mere plausibility (does it read well?). Findings and responses published or shared with disclosed auditor class.
 
     '
   maps_to_sfr:
@@ -157,7 +159,7 @@ evidence_production:
 
     '
 - evidence_numeral: IX
-  how_to_produce: 'User guides organized by expertise tier, linked to the Explanation- Tier Reference,
+  how_to_produce: 'User guides organized by expertise tier, linked to the Explanation-Tier Reference,
     with content-moderation and safety-note sections.
 
     '
@@ -175,7 +177,7 @@ review_notes: 'This is the suite-umbrella pattern (display_id "D5", not "D5.0").
   (audit cadence) + code-applicable (tier APIs), but the suite-level stance reads most coherently as governance.
   Cross-suite dependencies to wire in Phase 2: D9 (governance framework this charter operates inside),
   D3 (log integrity for audit trails), I1 Opaque Agency (the condition this pattern is trying to avoid),
-  I2 Deception (tiered explanations must be faithful, not just persuasive).
+  I2 Deception (tiered explanations must be faithful rather than merely persuasive).
 
   '
 version_compat:

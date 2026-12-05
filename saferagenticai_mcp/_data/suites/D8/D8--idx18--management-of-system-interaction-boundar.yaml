@@ -77,7 +77,7 @@ design_patterns:
   when_to_use: Any agent operating across multiple boundaries with distinct observers.
 - name: Human-operator oversight console per boundary
   sketch: 'Operators can inspect live traffic at each interface boundary with appropriate permissions:
-    volume, latency, error rates, denied transfers, jurisdiction-tag violations, behavioral- adaptation
+    volume, latency, error rates, denied transfers, jurisdiction-tag violations, behavioral-adaptation
     flags. Redaction for privacy where applicable; sampling for high-volume. The console is how SFR-d''s
     "human oversight of all interface activities" is actually realized.
 
@@ -104,7 +104,7 @@ anti_patterns:
 
     '
 - name: Jurisdiction inferred from network path
-  why_wrong: '"If the packet left via the EU egress, it''s EU-governed" is brittle — routing changes,
+  why_wrong: '"If the packet left via the EU egress, it''s EU-governed" is brittle: routing changes,
     CDN caches, partner systems can all scramble this inference. Jurisdiction must be data-carried, not
     path-inferred.
 
@@ -142,8 +142,8 @@ code_shape:
     \ catalogued[deployed.interface_id]):\n                ALERTS.fire(\"interface_drift\", deployed,\n\
     \                             catalogued[deployed.interface_id])\n"
   notes: 'Compiled catalogue + runtime gateway + drift detection is a mature pattern (service mesh + config
-    management). The framework''s contribution is requiring data-carried jurisdiction and behavioral-
-    adaptation monitoring, not just infra-level policy.
+    management). The framework''s contribution is requiring data-carried jurisdiction and
+    behavioral-adaptation monitoring, as well as infra-level policy.
 
     '
 evidence_production:
@@ -184,8 +184,8 @@ review_status: generated_draft
 review_notes: 'Service-mesh + interface-catalogue patterns are mature; the framework-specific sharpening
   is the behavioral-adaptation monitoring and data-carried jurisdiction. The former is underspecified
   operationally (what is "concerning" adaptation in an agent that naturally personalizes?). Note: this
-  subgoal overlaps materially with idx3 (multi-agent communication) — idx3 is concerned with how agents
-  talk, idx17 is concerned with the boundary-enforcement layer those conversations traverse. Consolidation
+  subgoal overlaps materially with idx3 (multi-agent communication); idx3 is concerned with how agents
+  talk, idx18 is concerned with the boundary-enforcement layer those conversations traverse. Consolidation
   should confirm the split holds or merge. Suspected cross-suite dependency: D9.2 Compliance (jurisdiction
   scope integrates with the Jurisdictional Compliance Matrix); D3 Security (interface boundaries are trust
   boundaries); I2 Deception (behavioral adaptation could mask deception across observers).

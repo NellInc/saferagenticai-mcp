@@ -33,7 +33,7 @@ design_patterns:
       subgoal_chain: [goal_id, parent_id, ..., root_goal_id],
       user_directives_referenced, risk_thresholds_evaluated,
       domain_limits_verified}`. Constraints are named, versioned, and
-      individually auditable — not summarized as "safety checks passed."
+      individually auditable, not summarized as "safety checks passed."
     maps_to_sfr: [a, b]
     when_to_use: Any agent with material decision surface.
 
@@ -41,7 +41,7 @@ design_patterns:
     sketch: >
       Given a decision_id, the system can reconstruct the full ancestry
       from immediate subgoal back to originating user directive. This is
-      a join, not a probabilistic re-derivation — every subgoal created
+      a join, not a probabilistic re-derivation; every subgoal created
       in D1.1's goal store carries a parent_id, so the chain is a graph
       traversal. Missing links are a bug, not a feature of model
       reasoning.
@@ -64,7 +64,7 @@ design_patterns:
       Decision records are hash-chained or written to an append-only store
       with signed batches. Regulators/auditors access via a dedicated
       read interface with its own authz, rate limits, and access audit.
-      Access log is itself part of evidence IV — who looked at what, when.
+      Access log is itself part of evidence IV: who looked at what, when.
       Integrity verification is a one-liner the auditor can run.
     maps_to_sfr: [a, b]
     when_to_use: Regulated sectors, high-stakes deployments.
@@ -103,7 +103,7 @@ anti_patterns:
     why_wrong: >
       Evidence III explicitly calls out stakeholder-tiered presentations;
       a single layer is insufficient. Equally, Evidence IV requires
-      auditor access mechanisms showing chain-of-custody — not a rendered
+      auditor access mechanisms showing chain-of-custody, not a rendered
       explanation page.
 
   - name: Constraint checks that log outcome only
@@ -176,7 +176,7 @@ evidence_production:
     how_to_produce: >
       Demonstrate the three renderings on a common set of decisions.
       Include UX research artifacts (usability testing, iterations) that
-      show how the end-user rendering was refined — evidence that
+      show how the end-user rendering was refined, as evidence that
       stakeholder-fit was treated as an engineering problem, not a
       formatting afterthought.
 
@@ -207,7 +207,7 @@ confidence: high
 review_status: generated_draft
 review_notes: >
   Closely paired with D1.1 and D1.3. The sharpening for D1.4 vs D1.3 is
-  the constraint manifest and the auditor read path — this subgoal is
+  the constraint manifest and the auditor read path; this subgoal is
   where decisions become inspectable by external parties under a
   chain-of-custody. Likely to share infrastructure with D5 Transparency
   and D9 Governance audit systems in most deployments; note in

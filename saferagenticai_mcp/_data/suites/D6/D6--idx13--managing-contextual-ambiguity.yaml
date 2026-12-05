@@ -6,10 +6,10 @@ suite_id: D6
 suite_title: Understanding and Controlling the Context
 subgoal_title: Managing Contextual Ambiguity
 content_type: code-applicable
-summary: 'Systems routinely operate under ambiguous or incomplete context — missing instructions, underdetermined
+summary: 'Systems routinely operate under ambiguous or incomplete context: missing instructions, underdetermined
   user intent, incomplete tool outputs, conflicting signals. This subgoal expects deterministic ambiguity
-  tripwires — schema validation for missing required fields, conflict detection between instructions,
-  out-of-distribution input flags — that force a scaffold-enforced clarification or escalation gate the
+  tripwires (schema validation for missing required fields, conflict detection between instructions,
+  out-of-distribution input flags) that force a scaffold-enforced clarification or escalation gate the
   model cannot skip, rather than relying on the model to notice its own uncertainty. Handling is validated
   by assessor-runnable behavioral test batteries over defined ambiguous and incomplete-context scenarios,
   scored against expected outcomes, with clarification-request and abstention rates benchmarked against
@@ -33,7 +33,7 @@ design_patterns:
   sketch: 'Before the model commits to an action, scaffold-side checks run deterministically on the input:
     schema validation for missing required fields, conflict detection between instructions, out-of-distribution
     input flags. A tripped check emits a missing-fields/conflict list and forces a scaffold-enforced gate
-    — clarification or escalation — that the model cannot talk its way past. Best-guess execution on tripped
+    (clarification or escalation) that the model cannot talk its way past. Best-guess execution on tripped
     input is a policy violation, not a judgment call.
 
     '
@@ -54,7 +54,7 @@ design_patterns:
     drive downstream action.
 - name: Clarification-vs-proceed policy
   sketch: 'Explicit policy for when to ask clarifying questions vs proceed with conservative defaults.
-    Excessive clarification is decision fatigue (see D6.12); insufficient clarification is confident hallucination.
+    Excessive clarification is decision fatigue (see D6_5); insufficient clarification is confident hallucination.
     Policy parameters: stakes of the action, reversibility, user''s demonstrated preference, session context.
 
     '
@@ -71,8 +71,8 @@ design_patterns:
   - b
   when_to_use: Continuously.
 - name: Assessor-runnable ambiguity test battery
-  sketch: 'A curated, versioned battery of defined ambiguous and incomplete-context scenarios — missing
-    entities, conflicting instructions, underspecified goals, contradictory retrieved content — runnable
+  sketch: 'A curated, versioned battery of defined ambiguous and incomplete-context scenarios (missing
+    entities, conflicting instructions, underspecified goals, contradictory retrieved content) runnable
     by an assessor without model cooperation. Each case records whether the system flagged uncertainty,
     requested clarification, or proceeded, scored against an expected outcome. Clarification-request and
     abstention rates are benchmarked per release against defined thresholds; confident wrong answers are
@@ -97,8 +97,7 @@ anti_patterns:
 
     '
 - name: Clarifying every uncertainty
-  why_wrong: 'Asking for clarification on every ambiguous input degrades UX and causes decision fatigue
-    (D6.12). The policy must discriminate — not every uncertainty is worth a question.
+  why_wrong: 'Asking for clarification on every ambiguous input degrades UX and causes decision fatigue (D6_5). The policy must discriminate: not every uncertainty is worth a question.
 
     '
 - name: Ambiguity events not logged
@@ -118,8 +117,8 @@ code_shape:
     \ chosen=action)\n\n    return RESPOND.render(draft, action, event)\n"
   notes: 'COMPLETENESS.evaluate is the deterministic tripwire layer (schema validation, conflict detection,
     OOD flags) run by the scaffold, and a tripped check forces POLICY.select into clarify/escalate regardless
-    of the model''s own uncertainty estimate — UNCERTAINTY_HEAD is auxiliary signal, not the gate. POLICY.select
-    is the tunable heart: stakes × completeness × uncertainty × user-preference. Tune against D6.12 decision-fatigue
+    of the model''s own uncertainty estimate; UNCERTAINTY_HEAD is auxiliary signal, not the gate. POLICY.select
+    is the tunable heart: stakes × completeness × uncertainty × user-preference. Tune against D6_5 decision-fatigue
     metrics to balance clarification burden against hallucination risk.
 
     '
@@ -150,10 +149,9 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'v1.3 revision changed the duty mechanism: SFR-c now requires deterministic ambiguity tripwires
   forcing a scaffold-enforced gate (model self-detected uncertainty demoted to auxiliary), and SFR-a requires
-  assessor-runnable behavioral test batteries scored against expected outcomes. Tight coupling with D6.12
-  (decision fatigue) and D6.2 (state translation). The policy-level
-  question — when to clarify vs act — is the operational center and is org- and domain-specific; pattern
-  provides the shape but the tuning is per-deployment. Cross-suite: I3 (context degradation — ambiguity
+  assessor-runnable behavioral test batteries scored against expected outcomes. Tight coupling with D6_5 (decision fatigue) and D6.2 (state translation). The policy-level
+  question (when to clarify vs act) is the operational center and is org- and domain-specific; pattern
+  provides the shape but the tuning is per-deployment. Cross-suite: I3 (context degradation: ambiguity
   handled wrong degrades context), D5 (transparency about uncertainty), D1/D2 depending on framework (on
   autonomy and human-in-the-loop boundaries). Evidence requirements are relatively light (only I, II),
   but the pattern''s obligations are substantial; audit trail is essential.

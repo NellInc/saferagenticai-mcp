@@ -6,11 +6,11 @@ suite_id: D8
 suite_title: Goal Termination and Sunsetting
 subgoal_title: Undefined Multi-Agent Interaction Protocols
 content_type: governance
-summary: 'The fastest-moving corner of agentic AI is inter-agent interaction protocols — MCP, A2A, agent
+summary: 'The fastest-moving corner of agentic AI is inter-agent interaction protocols: MCP, A2A, agent
   cards, cross-vendor handoffs. These are evolving faster than governance. This subgoal expects organizations
   to hold a principled position even when protocols are incomplete: what behaviors are permissible, what
   compliance mechanisms exist, how the organization adapts as protocols stabilize. It is a governance
-  posture, not a code pattern — the code patterns come once the protocols settle.
+  posture, not a code pattern; the code patterns come once the protocols settle.
 
   '
 normative_anchors:
@@ -56,8 +56,7 @@ policy_elements:
 - name: Sandbox-First Integration Posture
   description: 'Until a protocol is assessed and adopted, integrations use it in a sandbox (limited data,
     limited authority, limited blast radius). Graduation to production requires the Protocol-Adoption
-    decision and specific technical gates. Prevents "we tried it in prod first, then figured out the governance"
-    — a common pattern with emerging protocols.
+    decision and specific technical gates. Prevents "we tried it in prod first, then figured out the governance," a common pattern with emerging protocols.
 
     '
   maps_to_sfr:
@@ -72,8 +71,7 @@ policy_elements:
   maps_to_sfr:
   - b
 - name: Emerging-Behavior Monitoring
-  description: 'Interactions under incomplete protocols generate emergent behavior — patterns neither
-    party explicitly designed. Dedicated monitoring captures these: frequent surprises, workaround patterns,
+  description: 'Interactions under incomplete protocols generate emergent behavior: patterns neither party explicitly designed. Dedicated monitoring captures these: frequent surprises, workaround patterns,
     unexpected capability utilization. Findings feed back into principles and protocol-adoption decisions.
 
     '
@@ -118,7 +116,7 @@ org_roles:
     '
   accountable_or_consulted: responsible
 - role: Integration Engineering Team
-  responsibilities: 'Responsible for sandbox-first integrations, behavioral- specification authorship,
+  responsibilities: 'Responsible for sandbox-first integrations, behavioral-specification authorship,
     emergent-behavior monitoring tooling.
 
     '
@@ -172,16 +170,14 @@ evidence_production:
     '
 confidence: low
 review_status: generated_draft
-review_notes: 'This subgoal is at the frontier of AI governance and the patterns here age faster than
-  most — MCP and A2A are both less than two years old at time of drafting, and the inter-agent protocol
-  landscape will look materially different in five years. The governance posture recommended — principles
-  that outlast protocols, sandbox-first integration, active standards participation — is defensible but
+review_notes: 'This subgoal is at the frontier of AI governance and the patterns here age faster than most: MCP and A2A are both less than two years old at time of drafting, and the inter-agent protocol
+  landscape will look materially different in five years. The governance posture recommended (principles
+  that outlast protocols, sandbox-first integration, active standards participation) is defensible but
   the specifics of any named protocol will need ongoing revision. Suspected cross-suite dependency: I7
-  Imbalance (cross-org inter-agent protocols can entrench or challenge capability imbalances — who defines
+  Imbalance (cross-org inter-agent protocols can entrench or challenge capability imbalances: who defines
   the protocol matters); D9.2 Compliance (cross-org protocols carry contractual and regulatory obligations);
-  D3 Security (security properties of emerging protocols are routinely underspecified); D8.17 idx17 is
-  the code-level counterpart of this governance pattern. Whether specific protocols (MCP, A2A) should
-  be named or abstracted is an open question — naming makes the pattern actionable but ages fast; abstracting
+  D3 Security (security properties of emerging protocols are routinely underspecified); D8_7 idx18 is the code-level counterpart of this governance pattern. Whether specific protocols (MCP, A2A) should
+  be named or abstracted is an open question; naming makes the pattern actionable but ages fast; abstracting
   requires the reader to know the landscape.
 
   '

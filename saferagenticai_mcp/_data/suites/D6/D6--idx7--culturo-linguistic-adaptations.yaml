@@ -6,10 +6,10 @@ subgoal_title: Culturo-Linguistic Adaptations
 content_type: process
 summary: 'This subgoal asks the organization to take seriously that languages are not interchangeable
   string encodings and cultures are not localization targets. Practical evidence requires native-speaker
-  and in-culture participation in data curation, evaluation, and release decisions — not a translation
+  and in-culture participation in data curation, evaluation, and release decisions, not a translation
   vendor after the fact. Training data needs a documented coverage analysis per supported language (linguistic,
   cultural, historical, emotional contexts), with identified gaps and mitigations. Meaning integrity across
-  language pairs must be verified through human-rater protocols or reproducible standard benchmarks —
+  language pairs must be verified through human-rater protocols or reproducible standard benchmarks;
   LLM-judge scoring alone does not constitute conformity evidence. The framework expects provisional,
   evolving solutions; the failure mode is a one-time localization sprint followed by neglect.
 
@@ -110,8 +110,7 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'Real-world testing records: in-country user testing, partnerships with local universities
-    or civil society organizations, logged outcomes (what worked, what failed, what was changed). Not
-    lab testing with translated prompts — testing with native speakers in their own usage contexts.
+    or civil society organizations, logged outcomes (what worked, what failed, what was changed). This means testing with native speakers in their own usage contexts, not lab testing with translated prompts.
 
     '
 - evidence_numeral: IV
@@ -144,7 +143,7 @@ review_notes: 'v1.3 revision made all four SFRs normative and tightened SFR-a (d
   with gaps and mitigations) and SFR-b (human-rater protocols or reproducible standard benchmarks required;
   LLM-judge scoring alone excluded as conformity evidence). Area of highest uncertainty: community-co-governance
   arrangements vary by jurisdiction and community; CARE/OCAP are defaults worth naming but are not universal.
-  Cross-suite: I7 (global partnership — low-resource language partnerships fit there), D5 (transparency
+  Cross-suite: I7 (global partnership: low-resource language partnerships fit there), D5 (transparency
   to users about language coverage), I4 or similar on harm prevention (cultural harm is a distinct harm
   category). The subgoal excludes stakeholder letter "R" on SFRs, which suggests regulator involvement
   is not centered here; verify this is intended.

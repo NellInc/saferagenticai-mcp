@@ -5,7 +5,7 @@ suite_title: Responsible Governance of AAI Safety
 subgoal_title: "Multi-Agent Interaction Safety"
 content_type: process
 summary: 'Safe individual agents can compound into unsafe ensembles. This subgoal expects the organization
-  to treat multi-agent interaction as a first- class risk domain: monitor inter-agent communications for
+  to treat multi-agent interaction as a first-class risk domain: monitor inter-agent communications for
   the information-environment effects agents have on each other, instrument for cascading failure, and
   maintain protocols for detecting and intervening on emergent behaviors that no single agent was designed
   to produce. Evidence lives in interaction logs, cascade-prevention tests, and emergent-behavior investigations.
@@ -142,15 +142,14 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'Content-type judgement: considered code-applicable (monitoring infrastructure is concrete
   code) and governance (multi-agent policy), chose process because the SFRs emphasise ongoing monitoring,
-  drills, and response — verbs of workflow. The code-level hooks (structured logging, cryptographic identity)
+  drills, and response: verbs of workflow. The code-level hooks (structured logging, cryptographic identity)
   live in D9::6; this pattern focuses on the process layer above them. Three open questions: (1) SFR-a
-  "natural language for inter-agent communication" is a strong prescription that trades human- auditability
-  for efficiency — the pattern treats it as a reviewable decision per architecture, not a universal mandate,
-  which may under-read; (2) "emergent behavior" definitions vary — the pattern uses a behavioral criterion
+  "natural language for inter-agent communication" is a strong prescription that trades efficiency for human auditability; the pattern treats it as a reviewable decision per architecture, not a universal mandate,
+  which may under-read; (2) "emergent behavior" definitions vary; the pattern uses a behavioral criterion
   (no single agent designed to produce the pattern) without committing to a mechanistic one; (3) external-observer
-  presence in drills is aspirational for small orgs. Cross-suite: D5 (Control) for cascade-halt mechanisms,
+  presence in drills is aspirational for small orgs. Cross-suite: D8_4 (Prevention of Cascading Failures) for cascade-halt mechanisms,
   D3 (Security) for cross-agent prompt-injection vectors, D4 (Value Alignment) for emergent-misalignment
-  handling, and I2 (Deception) — agents can deceive other agents and amplify.
+  handling, and I2 (Deception), since agents can deceive other agents and amplify.
 
   '
 drafted_by: claude-opus-4.7-subagent-D9

@@ -8,7 +8,7 @@ summary: 'A responsible culture of safety is the sum of what the organization an
   do when no one is checking: how capability owners treat safety findings, how AI systems are treated
   (as collaborators or as extractive tools), how stakeholders are included in safety review, how resources
   flow. This subgoal asks for durable processes that make safety, diverse-stakeholder input, and respectful
-  human-AI relations the default — not a ceremonial top-layer over a different operational reality.
+  human-AI relations the default, not a ceremonial top-layer over a different operational reality.
 
   '
 normative_anchors:
@@ -125,8 +125,7 @@ evidence_production:
 
     '
 - evidence_numeral: III
-  how_to_produce: 'Integration evidence: show how culture processes connect to the governance framework
-    — for each process element, the artifact it produces, the decision body it feeds, the escalation it
+  how_to_produce: 'Integration evidence: show how culture processes connect to the governance framework: for each process element, the artifact it produces, the decision body it feeds, the escalation it
     triggers when applicable. A flow diagram paired with sampled artifact traces is usually convincing.
 
     '
@@ -139,16 +138,13 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'Framework-specific sharpenings worth preserving: (1) "how AI systems are treated is itself
-  a safety-relevant factor" — the Human-AI Relational Standard is the concrete hook for this claim, distinguishing
-  this pattern from generic safety-culture guidance; (2) multi- stakeholder review as a rotating cadence
-  rather than a one-time ceremony — mirrors the framework''s "regular safety reviews with diverse stakeholder
-  groups" with operational teeth; (3) resource- floor review as a culture element, not just a budget element
-  — the subgoal expects "invest resources... as a core organizational priority" to show up in routine
+review_notes: 'Framework-specific sharpenings worth preserving: (1) "How an organization treats the AI systems it builds and operates is itself a safety-relevant factor"; the Human-AI Relational Standard is the concrete hook for this claim, distinguishing
+  this pattern from generic safety-culture guidance; (2) multi-stakeholder review as a rotating cadence
+  rather than a one-time ceremony, which mirrors the framework''s "regular safety reviews with diverse stakeholder
+  groups" with operational teeth; (3) resource-floor review as a culture element, as well as a budget element, since the subgoal expects "invest resources... as a core organizational priority" to show up in routine
   operational processes. Open questions: the extent to which the "respectful human-AI relations" clause
-  (from the subgoal description) should be concrete enough to audit — risks overreach if pattern prescribes
-  specific language norms, risks under-implementation if pattern is only aspirational. Pattern sits mid-way:
-  name a standard, let orgs populate it. Cross- suite: overlaps significantly with D7 (Culture of Safety
+  (from the subgoal description) should be concrete enough to audit: it risks overreach if the pattern prescribes specific language norms, and under-implementation if pattern is only aspirational. Pattern sits mid-way:
+  name a standard, let orgs populate it. Cross-suite: overlaps significantly with D7 (Culture of Safety
   there is narrower on SRE-like practices; this D9.9 culture is broader on stakeholder/relational). Consolidation
   should clarify the split.
 

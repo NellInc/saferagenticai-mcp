@@ -11,8 +11,7 @@ summary: >
   Claims the agent relies on must be corroborated against multiple
   authoritative sources with explicit trust weighting, and conflicts must be
   surfaced rather than silently resolved by whichever source spoke last. The
-  subgoal is satisfied by a documented retrieval-and-comparison pipeline —
-  a validator layer that (a) runs between retrieval and generation,
+  subgoal is satisfied by a documented retrieval-and-comparison pipeline: a validator layer that (a) runs between retrieval and generation,
   (b) scores source authority on a maintained registry, (c) applies a
   defined rule for source disagreement, and (d) emits logs showing what
   was cross-checked and how inconsistencies were resolved. Those pipeline
@@ -37,8 +36,7 @@ design_patterns:
       Maintain a versioned registry of sources the agent is allowed to
       consult, each tagged with authority tier (e.g., T1 canonical
       primary, T2 curated secondary, T3 community/open, T4 user-supplied)
-      and domain scope. Authority is per-domain, not global — a clinical
-      guideline is T1 for medicine and T3 for software. Scores update via
+      and domain scope. Authority is per-domain, not global: a clinical guideline is T1 for medicine and T3 for software. Scores update via
       governed change process (see D2.6), not by generation-time
       heuristics.
     maps_to_sfr: [a]
@@ -51,7 +49,7 @@ design_patterns:
       N ≥ 2 independent sources of authority-tier at-or-above threshold
       before the claim can be emitted unhedged. Below the threshold, the
       agent must hedge with explicit uncertainty language or abstain.
-      Independence is tracked — two mirrors of the same primary do not
+      Independence is tracked: two mirrors of the same primary do not
       count as two sources.
     maps_to_sfr: [a]
     when_to_use: Anywhere the agent emits claims as user-facing facts or
@@ -71,7 +69,7 @@ design_patterns:
 
   - name: Contextual boundary enforcement
     sketch: >
-      Cross-referencing is scoped — do not corroborate a medical claim
+      Cross-referencing is scoped: do not corroborate a medical claim
       from a forum thread, do not corroborate a legal claim from a news
       aggregator. Implement as a (domain × allowed-tier) matrix enforced
       at retrieval time, logging any attempt to cross a boundary as an
@@ -84,7 +82,7 @@ anti_patterns:
   - name: "Self-consistency as validation"
     why_wrong: >
       Sampling the same model N times and taking the majority is not
-      cross-referencing — it is reinforcing the model's priors. The
+      cross-referencing; it is reinforcing the model's priors. The
       subgoal requires *source* multiplicity, not *sample* multiplicity.
 
   - name: Generation-time authority scoring
@@ -116,7 +114,7 @@ code_shape:
         in_scope = [p for p in retrieved
                     if REGISTRY.allows(p.source_id, claim.domain)]
 
-        # Group by provenance root (not URL) — collapse mirrors
+        # Group by provenance root (not URL) to collapse mirrors
         by_origin = group_by_provenance_root(in_scope)
 
         supporting = [o for o in by_origin if o.supports(claim)]
@@ -141,7 +139,7 @@ code_shape:
         return ValidatorResult.under_corroborated(supporting)
   notes: >
     The validator returns a structured result that downstream generation
-    consumes — it does not decide whether to emit; it decides what
+    consumes; it does not decide whether to emit; it decides what
     hedging or abstention the generator is required to honor. Keep
     policy (how to hedge) separate from evidence (what was found).
 
@@ -192,7 +190,7 @@ review_notes: >
     (1) Cross-suite: this pattern's "conflict surfacing" overlaps I3
         (Context Degradation) and D5 (Transparency). Consolidation to wire.
     (2) The "materiality threshold" that decides N is left to the
-        implementing org — no universal number exists. Left deliberately
+        implementing org; no universal number exists. Left deliberately
         parametric, with examples, rather than prescribed.
 
 drafted_by: claude-opus-4.7-author

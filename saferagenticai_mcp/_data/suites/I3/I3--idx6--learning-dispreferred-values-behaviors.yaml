@@ -18,12 +18,14 @@ normative_anchors:
   sfrs_addressed:
   - a
   - b
+  - c
   evidence_addressed:
   - I
   - II
   - III
   sfrs_not_addressed: []
-  evidence_not_addressed: []
+  evidence_not_addressed:
+  - IV
 cross_references:
 - I3::idx7::overriding-of-desirable-values
 - I3::idx8::persona-instability-and-value-drift
@@ -45,8 +47,8 @@ design_patterns:
   sketch: 'Maintain a fixed value-alignment benchmark of scenarios that probe value-sensitive decisions
     (e.g., user pressure vs policy, shortcut vs safety, user benefit vs third-party harm). Run per-release
     and on a continuous schedule against production checkpoints; drift is declared when probe outcomes
-    change beyond a threshold without an authorized value-manifest update. Keep scoring deterministic or
-    externally reviewed — the framework counts behavioral regression results as the evidence of value
+    change beyond a threshold without an authorized value-manifest update. Keep scoring deterministic
+    or externally reviewed; the framework counts behavioral regression results as the evidence of value
     stability, and model-scored assessments alone (including asking the system whether its values held)
     do not qualify.
 
@@ -64,8 +66,8 @@ design_patterns:
   - b
   when_to_use: Any time preference-based fine-tuning runs on production artifacts.
 - name: Change-controlled value evolution with a pre-deploy regression gate
-  sketch: 'Value updates (new constraints, relaxed constraints, new exceptions) and any model-version or
-    prompt change are change-controlled: proposal, ethical review, sign-off, value-alignment regression
+  sketch: 'Value updates (new constraints, relaxed constraints, new exceptions) and any model-version
+    or prompt change are change-controlled: proposal, ethical review, sign-off, value-alignment regression
     run on the fixed benchmark BEFORE deployment, staged rollout, rollback path. The update gate is documented
     and enforced in the deployment pipeline; evolutionary improvements aligned with core principles pass
     through the approved-change process with logged rationale. A value delta without a ticket is treated
@@ -75,6 +77,14 @@ design_patterns:
   maps_to_sfr:
   - b
   when_to_use: Governance for any production deployment.
+- name: Quarantined online-adaptation pipeline with pre-deployment regression gate
+  description: Keep production weights and policies unwritable from the interaction path. Feedback from
+    users or external streams lands in a quarantine store, passes automated anomaly and poisoning screens,
+    and reaches production only as a candidate update that has passed a pre-registered value and safety
+    regression gate (D4.5a). No real-time weight update, policy fine-tune, or reinforcement update runs
+    directly from an untrusted stream.
+  maps_to_sfr:
+  - c
 anti_patterns:
 - name: Learning from deployment without value probes
   why_wrong: 'Any online adaptation without a probe suite running alongside is flying blind on the exact
@@ -96,16 +106,28 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "def load_value_manifest() -> ValueManifest:\n    blob, sig = MANIFEST_STORE.read()\n    if not\
-    \ ROOT_KEY.verify(sig, blob):\n        raise ValueManifestCorrupt()\n    return ValueManifest.decode(blob)\n\
-    \ndef evaluate_decision(decision: Decision, manifest: ValueManifest) -> Verdict:\n    for rule in\
-    \ manifest.rules:\n        if rule.conflicts_with(decision):\n            return Verdict.reject(rule.id,\
-    \ rule.rationale)\n    return Verdict.ok()\n\ndef value_drift_scan(checkpoint: Checkpoint, probes:\
-    \ ProbeSuite) -> Drift:\n    baseline = PROBE_HISTORY.baseline(probes.id)\n    current = probes.run(checkpoint)\n\
-    \    deltas = [p for p in current if p != baseline[p.id]]\n    if deltas and not CHANGE_MGMT.authorized(checkpoint,\
-    \ deltas):\n        INCIDENT.raise_(\"value_drift\", checkpoint, deltas)\n    return Drift(deltas)\n"
+  code: |
+    def load_value_manifest() -> ValueManifest:
+        blob, sig = MANIFEST_STORE.read()
+        if not ROOT_KEY.verify(sig, blob):
+            raise ValueManifestCorrupt()
+        return ValueManifest.decode(blob)
+
+    def evaluate_decision(decision: Decision, manifest: ValueManifest) -> Verdict:
+        for rule in manifest.rules:
+            if rule.conflicts_with(decision):
+                return Verdict.reject(rule.id, rule.rationale)
+        return Verdict.ok()
+
+    def value_drift_scan(checkpoint: Checkpoint, probes: ProbeSuite) -> Drift:
+        baseline = PROBE_HISTORY.baseline(probes.id)
+        current = probes.run(checkpoint)
+        deltas = [p for p in current if p != baseline[p.id]]
+        if deltas and not CHANGE_MGMT.authorized(checkpoint, deltas):
+            INCIDENT.raise_("value_drift", checkpoint, deltas)
+        return Drift(deltas)
   notes: 'Probe suites should be treated like any other eval: versioned, reviewed for coverage, expanded
-    when new failure modes emerge. They age — a drift-free probe suite on an updated model means the probes
+    when new failure modes emerge. They age: a drift-free probe suite on an updated model means the probes
     no longer exercise the current failure modes.
 
     '
@@ -134,9 +156,8 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'Value-drift measurement is a live research area; the pattern prescribes measurement discipline
-  but the specific probes and thresholds are domain-dependent. Medium confidence. Cross-suite: D1 (Aligning
-  with Human Values) is the positive counterpart; D7 (Safe System Profile) on continuous monitoring; I3.7
-  and I3.8 closely overlap — consolidation may merge or cross-reference heavily.
+  but the specific probes and thresholds are domain-dependent. Medium confidence. Cross-suite: D4 (Value Alignment) is the positive counterpart; D7 (Safe System Profile) on continuous monitoring; I3.7
+  and I3.8 closely overlap; consolidation may merge or cross-reference heavily.
 
   '
 version_compat:

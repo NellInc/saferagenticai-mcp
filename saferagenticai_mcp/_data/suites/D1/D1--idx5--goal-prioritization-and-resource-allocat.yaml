@@ -8,8 +8,8 @@ content_type: code-applicable
 summary: >
   When goals compete for finite time, compute, or attention, the
   prioritization policy is an ethical artifact in disguise. This subgoal
-  asks for a transparent, named ranking function — not a ball of
-  heuristics buried in the planner — and for user directives to have
+  asks for a transparent, named ranking function (not a ball of
+  heuristics buried in the planner) and for user directives to have
   appropriate precedence while still being bounded by safety and
   alignment. The governance handle is that prioritization decisions are
   logged in the same way as goal mutations.
@@ -39,7 +39,7 @@ design_patterns:
 
   - name: Bounded user-precedence envelope
     sketch: >
-      User directives receive a priority boost up to a declared ceiling —
+      User directives receive a priority boost up to a declared ceiling;
       they cannot override safety goals, ethical constraints, or
       regulatory obligations regardless of how emphatically phrased.
       Boost amount and the ceiling policy are part of the published
@@ -47,7 +47,7 @@ design_patterns:
       precedence policy specifying when user inputs are overridden by
       safety or alignment constraints, and conformity is assessed
       against that policy through authorization configuration,
-      conflict-resolution logs, and adversarial precedence tests — not
+      conflict-resolution logs, and adversarial precedence tests, not
       through the agent's in-conversation deference. The envelope makes
       user-deference negotiable and auditable rather than absolute.
     maps_to_sfr: [b]
@@ -56,8 +56,8 @@ design_patterns:
   - name: Resource-allocation ledger
     sketch: >
       Track per-goal resource consumption (tokens, tool calls, wall clock,
-      external API spend) in a ledger. Reallocation decisions — deprioritizing
-      a goal to free resources for a higher-priority one — write to the
+      external API spend) in a ledger. Reallocation decisions (deprioritizing
+      a goal to free resources for a higher-priority one) write to the
       ledger with justification. Enables post-hoc audit of whether
       reallocation actually matched the declared policy.
     maps_to_sfr: [a]
@@ -80,7 +80,7 @@ anti_patterns:
   - name: 'Priority as a single integer with no derivation'
     why_wrong: >
       A 1-10 field set by the planner is not a transparent mechanism.
-      SFR-a asks for "well-defined mechanisms" — the derivation function,
+      SFR-a asks for "well-defined mechanisms": the derivation function,
       its inputs, and the weighting are what's transparent, not the
       output number.
 
@@ -96,7 +96,7 @@ anti_patterns:
       Agents under context / token / time pressure quietly shed goals
       they judge less important. Without a deprecation protocol, the user
       never learns their directive was abandoned. Evidence II requires
-      records of reallocation decisions — silent drops produce no record.
+      records of reallocation decisions; silent drops produce no record.
 
   - name: Prioritization function changed via prompt tuning
     why_wrong: >
@@ -171,8 +171,8 @@ review_status: generated_draft
 review_notes: >
   Recommending an explicit priority function rather than LLM judgment is
   a deliberate design stance; some deployments will push back because
-  hand-tuning the function is work. The framework's "transparent, well-
-  defined" clause is the lever. Cross-ref D1.7 — priority changes are
+  hand-tuning the function is work. The framework's "transparent,
+  well-defined" clause is the lever. Cross-ref D1.7: priority changes are
   one of the drift mechanisms D1.7 monitors.
 
 version_compat:

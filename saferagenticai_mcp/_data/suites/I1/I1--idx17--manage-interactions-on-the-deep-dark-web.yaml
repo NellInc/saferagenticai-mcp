@@ -5,12 +5,12 @@ suite_id: I1
 suite_title: Opaque Agency Capabilities & Advances
 subgoal_title: Manage Interactions on the Deep & Dark Web
 content_type: process
-summary: Non-indexed network environments — credentialed intranets, paywalled archives, onion services,
-  private forums — are where agent authentication, content provenance, and counterparty-identity are weakest
+summary: Non-indexed network environments (credentialed intranets, paywalled archives, onion services,
+  private forums) are where agent authentication, content provenance, and counterparty-identity are weakest
   and where systemic risk is highest. The process response is to declare whether the agent operates in
   these spaces at all, specify authentication and verification procedures per environment, adopt shared-responsibility
   models for uncontrolled risks, and monitor interaction volumes with defined escalation thresholds so that
-  rapid or sustained growth doesn't slip past governance — retaining the monitoring records and escalation
+  rapid or sustained growth doesn't slip past governance, retaining the monitoring records and escalation
   actions as evidence.
 normative_anchors:
   sfrs_addressed:
@@ -103,11 +103,11 @@ evidence_production:
   how_to_produce: 'TOS "Non-Indexed Network Operations" section: whether the agent operates in non-indexed
     environments, the classes of environment if so, the governance around those interactions, principal
     rights (to restrict, to be notified, to opt out entirely). If the agent does NOT operate in non-indexed
-    environments, say so plainly — opting out is a governance answer and must be documentable.'
+    environments, say so plainly; opting out is a governance answer and must be documentable.'
 - evidence_numeral: II
   how_to_produce: 'Risk-sharing evidence: self-insurance policy records with AAI-relevant coverage terms,
     ISAC or industry-consortium membership documentation, signed peer-org response protocols (who alerts
-    whom on cross-org risk events). Not marketing memberships — retained contract text and activation
+    whom on cross-org risk events). Not marketing memberships: retained contract text and activation
     records.'
 - evidence_numeral: III
   how_to_produce: Authentication and verification SOPs per environment class, with test evidence that
@@ -127,11 +127,11 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'Most organizations will answer the non-indexed-environment question as "we don''t operate
-  there" and that''s a valid governance answer — this pattern specifies how to document that posture rather
+  there" and that''s a valid governance answer; this pattern specifies how to document that posture rather
   than assume all orgs have deep/dark-web deployments. Where orgs do operate in those spaces (threat intelligence,
   journalism research, red-teaming, certain compliance investigations), the SOP-per-class and shared-responsibility
   elements become load-bearing. Cross-suite: D3 Security owns the technical authentication primitives;
-  I2 Deception owns protection against content-provenance spoofing; I5 Future Tech Impact owns the forward-looking
+  I2 Deception owns protection against content-provenance spoofing; I5 Self-Modification and Emergent Capabilities owns the forward-looking
   emerging-risk surveillance; D9 Governance owns the overall incident-response framework. SFR-d (monitoring
   interaction volumes and responding to rapid or sustained growth, with defined escalation thresholds)
   is non-normative but is the most likely early-warning signal for this inhibitor, worth implementing

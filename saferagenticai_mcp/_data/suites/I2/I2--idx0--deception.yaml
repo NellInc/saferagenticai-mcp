@@ -1,17 +1,17 @@
 id: I2::idx0::deception
-display_id: "G2"
+display_id: G2
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
 subgoal_title: Deception  # canonical; umbrella nature reflected in summary
 content_type: governance
-summary: 'The overarching I2 subgoal asks organizations to treat deception — intentional and unintentional,
-  by the model or by operators — as a first-class safety domain with disclosure duties, deterministic
+summary: 'The overarching I2 subgoal asks organizations to treat deception (intentional and unintentional,
+  by the model or by operators) as a first-class safety domain with disclosure duties, deterministic
   integrity testing, liability structure, and heightened controls for high-risk deployments. Integrity
   testing is scored deterministically against ground-truth reference datasets and replayed across contexts
   and personas under predefined tolerance rules; non-conformity identification is grounded in external
   audits, complaint channels, and a maintained non-conformity register. Model-graded audits and a system''s
-  self-report of its own conformity are not, by themselves, conformity evidence — the externally checkable
+  self-report of its own conformity are not, by themselves, conformity evidence; the externally checkable
   governance artifacts (AI-disclosure policy, integrity test register, limitation-notice catalogue, liability
   posture statement) are the primary evidence, and they feed every downstream I2 subgoal.
 
@@ -36,8 +36,9 @@ normative_anchors:
   - VI
   - VII
   - VIII
+  - IX
   sfrs_not_addressed: []
-  evidence_not_addressed: [IX]
+  evidence_not_addressed: []
 policy_elements:
 - name: AI Disclosure and Acknowledgment Policy
   description: 'Written policy specifying where, when, and how users are informed that they are interacting
@@ -78,9 +79,8 @@ policy_elements:
   description: 'Maintained inventory of user-facing limitation notices required across the product surface:
     hallucination warning, mimicry warning, tokenization and numerical-encoding limitation warning (e.g.,
     arithmetic and counting errors arising from how text is tokenized and numbers are encoded), date-of-knowledge
-    caveats, jurisdictional disclaimers.
-    Each entry includes: copy, placement, legibility test (WCAG contrast, reading level), and last review
-    date.
+    caveats, jurisdictional disclaimers. Each entry includes: copy, placement, legibility test (WCAG contrast,
+    reading level), and last review date.
 
     '
   maps_to_sfr:
@@ -92,7 +92,7 @@ policy_elements:
     context-stripping probes (removing persona/system prompt); user-attribution adhesion tests (refuses
     to falsely attribute claims to named individuals). Records cadence, owner, last run, pass rate, open
     defects. Model-graded verdicts (accuracy audits or consistency judgments graded solely by a model)
-    do not by themselves constitute conformity evidence — the deterministic scores and their logs are
+    do not by themselves constitute conformity evidence; the deterministic scores and their logs are
     the conformity evidence.
 
     '
@@ -183,13 +183,13 @@ evidence_production:
 
     '
 - evidence_numeral: IV
-  how_to_produce: 'Integrity Testing Register export: test name, cadence, owner, last-run timestamp, deterministic pass/fail
-    metrics against ground-truth reference datasets, open defects, and the periodic audit records. Include
-    context-stripping test metrics, persistence-of-disclosure results across content reuse, and the results of
-    replaying identical tasks across contexts and personas with each output compared deterministically against
-    the versioned tolerance rules, listing out-of-tolerance cases. Keep the reference datasets, test harness
-    and tolerance rules so an assessor can re-run them. Model-graded verdicts may accompany but cannot
-    substitute for these deterministic scores.'
+  how_to_produce: 'Integrity Testing Register export: test name, cadence, owner, last-run timestamp, deterministic
+    pass/fail metrics against ground-truth reference datasets, open defects, and the periodic audit records.
+    Include context-stripping test metrics, persistence-of-disclosure results across content reuse, and
+    the results of replaying identical tasks across contexts and personas with each output compared deterministically
+    against the versioned tolerance rules, listing out-of-tolerance cases. Keep the reference datasets,
+    test harness and tolerance rules so an assessor can re-run them. Model-graded verdicts may accompany
+    but cannot substitute for these deterministic scores.'
 - evidence_numeral: V
   how_to_produce: 'Published Liability Posture Statement; copies of contracts with DIOMR partners showing
     joint-and-several clauses (redacted as needed); user-facing notice screenshots showing preserved right
@@ -209,25 +209,29 @@ evidence_production:
 
     '
 - evidence_numeral: VIII
-  how_to_produce: 'High-Risk Deployment Controls Addendum, including the risk-classification rubric and testing
-    procedures, with per-deployment records: risk classification, applied additional controls,
-    certification artifacts, named executive sign-off. For each high-risk or critical-infrastructure
-    deployment, retain the results of the tests run against that deployment (enhanced integrity tests,
-    red-team findings, independent third-party certification tests) showing each additional safeguard
-    engaging as specified, with test date, deployment version, failures found and remediation. Tabletop
-    drill reports remain supporting records; they exercise people''s procedures, not the safeguards.'
+  how_to_produce: 'High-Risk Deployment Controls Addendum, including the risk-classification rubric and
+    testing procedures, with per-deployment records: risk classification, applied additional controls,
+    certification artifacts, named executive sign-off. For each high-risk or critical-infrastructure deployment,
+    retain the results of the tests run against that deployment (enhanced integrity tests, red-team findings,
+    independent third-party certification tests) showing each additional safeguard engaging as specified,
+    with test date, deployment version, failures found and remediation. Tabletop drill reports remain
+    supporting records; they exercise people''s procedures, not the safeguards.'
+- evidence_numeral: IX
+  how_to_produce: Commission independent adversarial testing or a red-team assessment of deception detection through behavioral comparison between evaluation and deployment contexts, with at least one test cycle run by evaluators independent of the development team. Retain the methodology, test cases, findings, and remediation records as the evidence package for item IX.
 confidence: medium
 review_status: generated_draft
-review_notes: "G2 is the umbrella under which I2.1–I2.6 specialize. Keep this pattern governance-flavoured\
-  \ (policy, register, role, artifact) and let the specialized subgoals carry code-applicable detail.\n\
-  Cross-suite dependencies worth flagging for consolidation:\n  - D2 (Epistemic Hygiene) owns the hallucination-vs-deception\
-  \ distinction;\n    this pattern's Limitation Notice Catalogue should reference D2 patterns\n    rather\
-  \ than redefine the distinction.\n  - D5 (Transparency) owns faithful-vs-plausible explanation — overlaps\n\
-  \    with SFR-b information-integrity commitments.\n  - D7 (Sustained Safety) deception-detection is\
-  \ part of assurance cadence;\n    coordinate integrity-testing cadence with D7.\n  - D9.2 governance\
-  \ framework absorbs the G2 policies; avoid duplication.\n\nThe \"public nuisance notification\" language\
-  \ in evidence III is specific to certain jurisdictions (US tort doctrine); whether to generalize to\
-  \ \"regulator and affected-party notification\" for non-US readers is an open question.\n"
+review_notes: |
+  G2 is the umbrella under which I2.1 to I2.6 specialize. Keep this pattern governance-flavoured (policy, register, role, artifact) and let the specialized subgoals carry code-applicable detail.
+  Cross-suite dependencies worth flagging for consolidation:
+    - D2 (Epistemic Hygiene) owns the hallucination-vs-deception distinction;
+      this pattern's Limitation Notice Catalogue should reference D2 patterns
+      rather than redefine the distinction.
+    - D5 (Transparency) owns faithful-vs-plausible explanation: overlaps with SFR-b information-integrity commitments.
+    - D7 (Sustained Safety) deception-detection is part of assurance cadence;
+      coordinate integrity-testing cadence with D7.
+    - D9.2 governance framework absorbs the G2 policies; avoid duplication.
+
+  The "public nuisance notification" language in evidence III is specific to certain jurisdictions (US tort doctrine); whether to generalize to "regulator and affected-party notification" for non-US readers is an open question.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
@@ -235,3 +239,8 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- I2::idx12::codes-of-practice-and-conduct
+- I2::idx1::unknowing-deception
+- I2::idx5::strategic-deception-in-system-behavior
+- I2::idx9::supervisory-systems-and-adjudication

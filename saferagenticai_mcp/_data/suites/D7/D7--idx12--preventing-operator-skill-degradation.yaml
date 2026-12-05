@@ -1,7 +1,7 @@
 id: D7::idx12::preventing-operator-skill-degradation
-display_id: "D7_5"
+display_id: D7_5
 is_underlined_variant: true
-display_id_variant_note: "D7.5_underlined"
+display_id_variant_note: D7.5_underlined
 suite_id: D7
 suite_title: Achieving and Sustaining a Safe System Profile
 subgoal_title: Preventing Operator Skill Degradation
@@ -32,10 +32,9 @@ normative_anchors:
   evidence_not_addressed: []
 design_patterns:
 - name: Oversight competency matrix
-  sketch: 'Map each agentic system to the domain competencies humans need to genuinely oversee it (not
-    just operate it). Distinguish "can operate the system" from "can detect when the system is wrong."
+  sketch: 'Map each agentic system to the domain competencies humans need to genuinely oversee it (rather than merely operate it). Distinguish "can operate the system" from "can detect when the system is wrong."
     For each competency, define observable indicators, minimum proficiency thresholds, and a measurement
-    cadence. Review annually as agent capabilities change — increasing agent capability typically raises
+    cadence. Review annually as agent capabilities change; increasing agent capability typically raises
     the competency bar for meaningful oversight, not lowers it.
 
     '
@@ -64,8 +63,8 @@ design_patterns:
     '
   maps_to_sfr:
   - d
-  when_to_use: Domains where entry-level tasks are the primary skill-building mechanism (e.g., legal
-    review, clinical assessment, code auditing, financial analysis).
+  when_to_use: Domains where entry-level tasks are the primary skill-building mechanism (e.g., legal review,
+    clinical assessment, code auditing, financial analysis).
 anti_patterns:
 - name: Full delegation with review theater
   why_wrong: 'Assigning a human to "review" agent outputs without ensuring the human has the domain knowledge
@@ -108,9 +107,9 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'The "oversight competency matrix" and "apprenticeship-preserving workflow design" patterns
   require organizational buy-in that will compete with throughput incentives. The risk of oversight inversion
-  — more capable agents producing less capable overseers — is theoretically well-grounded but empirical
+  (more capable agents producing less capable overseers) is theoretically well-grounded but empirical
   measurement methods are still maturing. Cross-suite: D7::idx11 (AI addiction/dependency), D9::idx13
-  (automation bias monitoring), I4 (human oversight), D9::idx3 (ex-ante impact on well-being).
+  (automation bias monitoring), D7.7 (risk-based decision validation: human oversight), D9::idx3 (ex-ante impact on well-being).
 
   RELABELED 2026-06-10: content_type changed from process to code-applicable to match the design_patterns/anti_patterns
   blocks this file actually carries (schema contract). The prose is org/process-facing, so restructuring
@@ -124,3 +123,17 @@ version_compat:
 drafted_by: claude-sonnet-4-6-author
 drafted_at: 2026-05-21
 anchor_exemplar: D7::idx11::preventing-ai-addiction-and-dependency
+cross_references:
+- D9::idx13::automation-bias-monitoring-and-mitigatio
+- D6::idx14::preventing-decision-fatigue
+- D7::idx5::safe-system-shutdown-and-repurposing
+code_shape:
+  language: python
+  code: |
+    # Scheduled manual-mode drill tracker and skill-retention alert
+    def check_operator_manual_currency(operators: list[dict], max_days_without_drill: int) -> list[str]:
+        overdue = []
+        for op in operators:
+            if op["days_since_manual_drill"] > max_days_without_drill:
+                overdue.append(op["operator_id"])
+        return overdue

@@ -5,8 +5,8 @@ suite_title: Frontier Uncertainty
 subgoal_title: Development Direction and Interpretability Challenges
 content_type: process
 summary: 'Interpretability is a moving research target, not a delivered property. The framework asks organizations
-  to treat it as an ongoing capability — instrumented, measured, degrading with scale, and coupled to
-  adaptive governance — so that when system behavior outruns explanation, named people and protocols take
+  to treat it as an ongoing capability (instrumented, measured, degrading with scale, and coupled to
+  adaptive governance) so that when system behavior outruns explanation, named people and protocols take
   over rather than the org discovering the gap after an incident.
 
   '
@@ -111,7 +111,7 @@ evidence_production:
   how_to_produce: 'Monitoring protocols: continuous instrumentation of model internal state where feasible
     (activations, attention patterns, tool-call trajectories). Intervention capability documentation:
     what can be paused, at what granularity, by whom, in what time window. Continuous-assessment records
-    of system behavior evolution — especially drift from baseline interpretability profile.
+    of system behavior evolution, especially drift from baseline interpretability profile.
 
     '
 - evidence_numeral: IV
@@ -124,17 +124,16 @@ evidence_production:
 confidence: low
 review_status: generated_draft
 evidence_maturity: emerging
-review_notes: "Mechanistic interpretability is an active research frontier; specific techniques recommended\
-  \ will age fast. The pattern deliberately names techniques as illustrative (activation patching, causal\
-  \ interventions) and focuses on the governance coupling rather than the method of the month. Sharpenings:\n\
-  \  (1) Interpretability as a ledger of what's known, not a delivered\n      property — protects against\
-  \ overclaiming.\n  (2) Coupling interpretability regression to deployment decisions —\n      this is\
-  \ the framework-specific teeth; without it, interpretability\n      is decorative.\n  (3) \"User guides\
-  \ demonstrating human understanding\" (Evidence I) is\n      a reasonable but tricky bar — a guide can\
-  \ be clear while the\n      underlying process is opaque. Explanation-fidelity audit is the\n      counterweight.\n\
-  Cross-suite: D2 Behavioural Alignment (explanation of aligned behavior), I1 Opaque Agency (direct overlap\
-  \ — interpretability is the main defense), D7 Sustained Safety (drift monitoring). SFR-a is normative\
-  \ — pattern reflects this in blocking-gate framing.\n"
+review_notes: |
+  Mechanistic interpretability is an active research frontier; specific techniques recommended will age fast. The pattern deliberately names techniques as illustrative (activation patching, causal interventions) and focuses on the governance coupling rather than the method of the month. Sharpenings:
+    (1) Interpretability as a ledger of what's known, not a delivered property, which protects against overclaiming.
+    (2) Coupling interpretability regression to deployment decisions: this is the framework-specific teeth; without it, interpretability
+        is decorative.
+    (3) "User guides demonstrating human understanding" (Evidence I) is
+        a reasonable but tricky bar; a guide can be clear while the
+        underlying process is opaque. Explanation-fidelity audit is the
+        counterweight.
+  Cross-suite: D5 Transparency and Interpretability of Reasoning (explanation of aligned behavior), I1 Opaque Agency (direct overlap: interpretability is the main defense), D7 Sustained Safety (drift monitoring). SFR-a is normative; pattern reflects this in blocking-gate framing.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

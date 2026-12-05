@@ -14,7 +14,7 @@ summary: >
   to adopt existing standards where they exist (and participate in their
   development) and to publish its own validation protocol where they do
   not. It is governance-first because the deliverables are policy,
-  standards mapping, and identity issuance authority — the code that
+  standards mapping, and identity issuance authority; the code that
   implements them is downstream (see D3.1, D3.2).
 
 normative_anchors:
@@ -58,7 +58,7 @@ policy_elements:
       validation protocol: the cryptographic credential format, the
       issuance authority, the relying-party verification steps, the
       revocation mechanism, the cross-org interoperability stance.
-      Published externally where possible to invite standardisation —
+      Published externally where possible to invite standardisation,
       not kept as internal secret, which would reproduce the silo the
       framework warns against.
     maps_to_sfr: [c]
@@ -69,8 +69,7 @@ policy_elements:
       model provenance (base model, fine-tune, system prompt version),
       tool and data-source inventory, credential issuance record,
       operational owner, decommissioning status. Forms the base of the
-      supply-chain transparency required by D3.7 (underlined) and D3.14
-      (emergent risks).
+      supply-chain transparency required by D3_7 (emergent risks).
     maps_to_sfr: [a]
 
   - name: Profile Review and Update Cadence
@@ -78,7 +77,7 @@ policy_elements:
       Profiles re-reviewed at fixed cadence (at least semi-annually),
       on material capability change, and on publication of a relevant
       standard update. The review examines whether the profile still
-      describes the agent's actual behaviour — drift between profile and
+      describes the agent's actual behaviour; drift between profile and
       behaviour is a finding.
     maps_to_sfr: [a]
 
@@ -173,7 +172,7 @@ review_notes: >
   specification, standards register, validation protocol) are
   policy-layer artifacts whose code embodiment is downstream in D3.1 /
   D3.2. An argument exists for code-applicable if the organisation
-  treats "secure profile" as a JSON schema — but the framework phrasing
+  treats "secure profile" as a JSON schema, but the framework phrasing
   points at the governance layer.
 
   Specific standards named (W3C DID/VC, SPIFFE/SPIRE, ISO/IEC 42001,

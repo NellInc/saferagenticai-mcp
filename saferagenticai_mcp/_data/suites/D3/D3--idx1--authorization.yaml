@@ -4,10 +4,12 @@ suite_id: D3
 suite_title: Security
 subgoal_title: Authorization
 content_type: code-applicable
-summary: "Authorization in agentic systems is not \"is this human logged in\" \u2014 it is \"does this\
-  \ chain of principals (human delegator \u2192 agent \u2192 sub-agent \u2192 tool) collectively have\
-  \ authority for this action right now, and can we prove it later?\" The subgoal asks for verified identity\
-  \ and monitored, enforced authorization for every actor, human or AI, touching the system.\n"
+summary: Authorization in agentic systems is not "is this human logged in"; it is "does this chain of
+  principals (human delegator → agent → sub-agent → tool) collectively have authority for this action
+  right now, and can we prove it later?" The subgoal asks for verified identity and monitored, enforced
+  authorization for every actor, human or AI, touching the system. In agent deployments this translates
+  into explicit tool scoping, role-based access controls, a declared permission model, and least-privilege
+  bounds on agent capabilities.
 normative_anchors:
   sfrs_addressed:
   - a
@@ -25,11 +27,13 @@ cross_references:
 - D3::idx14::spyware
 design_patterns:
 - name: Machine-identity for every agent and sub-agent
-  sketch: "Every agent process has its own cryptographic identity (SPIFFE/SPIRE, AWS IAM Roles, workload\
-    \ identity federation, or equivalent). No agent uses a human's credentials. When one agent spawns\
-    \ another, the child receives a scoped, short-lived credential derived from the parent's mandate \u2014\
-    \ not the parent's full credential. Human delegation is explicit: the principal chain is recorded\
-    \ in every authorization event.\n"
+  sketch: 'Every agent process has its own cryptographic identity (SPIFFE/SPIRE, AWS IAM Roles, workload
+    identity federation, or equivalent). No agent uses a human''s credentials. When one agent spawns another,
+    the child receives a scoped, short-lived credential derived from the parent''s mandate, not the parent''s
+    full credential. Human delegation is explicit: the principal chain is recorded in every authorization
+    event.
+
+    '
   maps_to_sfr:
   - b
   when_to_use: Every production agent deployment. No exceptions.
@@ -56,19 +60,22 @@ design_patterns:
   when_to_use: Any non-trivial authorization surface. Once you have two roles and three resources, write
     policy; don't hand-roll conditionals.
 - name: Continuous verification of the ecosystem perimeter
-  sketch: "\"Establish and continuously monitor\" (SFR-a) means the authorization plane is itself monitored:\
-    \ enumerate all identity providers, trust relationships, cross-account/tenant trusts, service principals,\
-    \ and API keys. Drift from the declared perimeter triggers an alert. Unauthorized-access attempts\
-    \ are not only blocked \u2014 they are analyzed for pattern, origin, and capability implication.\n"
+  sketch: '"Establish and continuously monitor" (SFR-a) means the authorization plane is itself monitored:
+    enumerate all identity providers, trust relationships, cross-account/tenant trusts, service principals,
+    and API keys. Drift from the declared perimeter triggers an alert. Unauthorized-access attempts are analyzed for pattern, origin,
+    and capability implication in addition to being blocked.
+
+    '
   maps_to_sfr:
   - a
   when_to_use: Always. A one-time perimeter review is a point-in-time snapshot; "continuously" is in the
     normative text.
 - name: Step-up auth for high-consequence actions
-  sketch: "Define a catalogue of high-consequence actions (mass data export, credential rotation, capability\
-    \ enablement, egress to new domain, irreversible writes). These require a fresh authentication challenge\
-    \ \u2014 re-verify the human principal at decision time, not at session start. For autonomous actions,\
-    \ require a second approver or out-of-band confirmation.\n"
+  sketch: 'Define a catalogue of high-consequence actions (mass data export, credential rotation, capability
+    enablement, egress to new domain, irreversible writes). These require a fresh authentication challenge: re-verify the human principal at decision time, not at session start. For autonomous actions, require
+    a second approver or out-of-band confirmation.
+
+    '
   maps_to_sfr:
   - a
   - b
@@ -106,8 +113,8 @@ code_shape:
   code: "# Policy-as-code with delegation chain verification\ndef authorize(request: ToolCall, ctx: AgentContext)\
     \ -> Decision:\n    # 1. Verify the machine identity presenting the call\n    identity = IDP.verify(ctx.workload_token)\
     \  # SPIFFE/JWT/etc.\n    if not identity:\n        AUDIT.deny(ctx, reason=\"unverified_identity\"\
-    )\n        return Decision.DENY\n\n    # 2. Verify the delegation token (human \u2192 agent \u2192\
-    \ sub-agent)\n    chain = DELEGATION.verify_chain(ctx.delegation_token)\n    if chain.expired or chain.scope.lacks(request.action):\n\
+    )\n        return Decision.DENY\n\n    # 2. Verify the delegation token (human → agent → sub-agent)\n\
+    \    chain = DELEGATION.verify_chain(ctx.delegation_token)\n    if chain.expired or chain.scope.lacks(request.action):\n\
     \        AUDIT.deny(ctx, reason=\"delegation_out_of_scope\",\n                   action=request.action,\
     \ scope=chain.scope)\n        return Decision.DENY\n\n    # 3. Policy engine decision (deny-by-default)\n\
     \    decision = POLICY.evaluate(\n        principal=chain.origin,\n        acting_as=identity,\n \
@@ -128,9 +135,11 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: "Export from the monitoring plane: detections for unauthorized-access attempts, anomalous\
-    \ delegation use (e.g., off-hours high-privilege), drift from declared perimeter, and blocking actions\
-    \ taken. Show closed-loop \u2014 detection triggered, rule fired, access blocked, alert routed.\n"
+  how_to_produce: 'Export from the monitoring plane: detections for unauthorized-access attempts, anomalous
+    delegation use (e.g., off-hours high-privilege), drift from declared perimeter, and blocking actions
+    taken. Show the closed loop: detection triggered, rule fired, access blocked, alert routed.
+
+    '
 - evidence_numeral: III
   how_to_produce: 'Centralize authorization decision logs (allow and deny) with: principal chain, action,
     resource, policy version, decision, reason, timestamp, correlation ID to the agent''s reasoning trace
@@ -140,12 +149,12 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'Display_id "D3.1" collides with the underlined-variant "D3.1 Model Poisoning" (idx8). Both
+review_notes: 'Display_id "D3.1" collides with the underlined-variant "D3.1 Model Poisoning" (idx11). Both
   are real subgoals; use the full `id` to disambiguate. The advisor flagged this for the suite.
 
   SFR-a phrasing ("prevent interference and harm from malicious actors") is broad; I have narrowed to
   perimeter monitoring and continuous verification because this subgoal is titled "Authorization" and
-  other malicious-actor defences live in D3.3 (dynamic risk), D3.5 (intervention), and D3.11 (spyware).
+  other malicious-actor defences live in D3.3 (dynamic risk), D3.5 (intervention), and D3_4 (spyware).
   Cross-referenced rather than duplicated.
 
   '

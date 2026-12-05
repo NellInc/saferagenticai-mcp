@@ -27,8 +27,8 @@ normative_anchors:
   evidence_not_addressed: []
 design_patterns:
 - name: Behaviour-surface version pin
-  sketch: Every artifact that can alter agent behaviour — base model, LoRAs, system prompts, tool schemas,
-    scratchpad scaffolds, retrieval indexes, RLHF deltas — is content-addressed and version-pinned per
+  sketch: Every artifact that can alter agent behaviour (base model, LoRAs, system prompts, tool schemas,
+    scratchpad scaffolds, retrieval indexes, RLHF deltas) is content-addressed and version-pinned per
     deployment. A deploy manifest records the exact tuple; a mismatch at load time refuses to start. "Self-improvement"
     without a manifest change is not possible by construction.
   maps_to_sfr:
@@ -38,25 +38,25 @@ design_patterns:
 - name: Frozen capability battery on every change
   sketch: Maintain a held-out evaluation battery that measures task capability, resource efficiency, and
     error rate on stable canaries. Run on every manifest change. Emit a capability-delta report. Organization-defined
-    thresholds for capability, resource-usage, and reliability change — each with a documented rationale,
-    baseline procedure, and measurement window — trigger notification and the principal-consent gate before
+    thresholds for capability, resource-usage, and reliability change (each with a documented rationale,
+    baseline procedure, and measurement window) trigger notification and the principal-consent gate before
     production exposure.
   maps_to_sfr:
   - b
   when_to_use: Every proposed change to a behaviour-surface artifact.
 - name: Principal-consent gate for scope-altering deltas
   sketch: If the capability delta crosses a threshold OR enables a new authority-relevant action class
-    (new tool, new jurisdiction, new irreversibility class — see I1::idx0), the controlled release pipeline
+    (new tool, new jurisdiction, new irreversibility class; see I1::idx0), the controlled release pipeline
     blocks production exposure until a recorded consent artifact exists. Consent capture is versioned and
     references the exact delta report. System self-report of a capacity change outside this gate does not
-    constitute conformity evidence — the pipeline block/approve records do.
+    constitute conformity evidence; the pipeline block/approve records do.
   maps_to_sfr:
   - c
   when_to_use: When a delta exceeds framework thresholds or touches authority scope.
 - name: Stability monitor in production
   sketch: Streaming monitors track rolling capability metrics post-deployment (task success, resource
     envelope, error rate, refusal rate, out-of-distribution proxy). A statistically significant drift
-    from baseline without a corresponding manifest change is an alert — something is "improving" or degrading
+    from baseline without a corresponding manifest change is an alert; something is "improving" or degrading
     unaccounted-for.
   maps_to_sfr:
   - b
@@ -85,19 +85,35 @@ anti_patterns:
     are set forth in principal-facing documentation.
 code_shape:
   language: pseudocode
-  code: "# Capability-delta gating on deploy\ndef deploy(new_manifest: Manifest, baseline: Manifest) ->\
-    \ DeployResult:\n    if not new_manifest.is_fully_pinned():\n        raise ManifestError(\"all behaviour-surface\
-    \ artifacts must be version-pinned\")\n\n    delta = run_capability_battery(new_manifest, baseline)\n\
-    \    persist_delta_report(delta)  # -> Evidence III log\n\n    threshold_breach = (\n        delta.task_gain_pct\
-    \ >= 10.0\n        or delta.resource_reduction_pct >= 15.0\n        or delta.error_reduction_pct >=\
-    \ 20.0\n        or delta.new_authority_classes  # new tools / scopes\n    )\n\n    if threshold_breach:\n\
-    \        consent = consent_store.fetch(\n            principal=new_manifest.principal,\n         \
-    \   manifest_hash=new_manifest.hash,\n            delta_report_id=delta.id,\n        )\n        if\
-    \ not consent.valid_and_current():\n            return DeployResult.BLOCKED_PENDING_CONSENT\n\n  \
-    \  emit_capability_advance_event(new_manifest, baseline, delta)  # -> I1::idx0 notification pipeline\n\
-    \    return DeployResult.APPROVED\n"
+  code: |
+    # Capability-delta gating on deploy
+    def deploy(new_manifest: Manifest, baseline: Manifest) -> DeployResult:
+        if not new_manifest.is_fully_pinned():
+            raise ManifestError("all behaviour-surface artifacts must be version-pinned")
+
+        delta = run_capability_battery(new_manifest, baseline)
+        persist_delta_report(delta)  # -> Evidence III log
+
+        threshold_breach = (
+            delta.task_gain_pct >= 10.0
+            or delta.resource_reduction_pct >= 15.0
+            or delta.error_reduction_pct >= 20.0
+            or delta.new_authority_classes  # new tools / scopes
+        )
+
+        if threshold_breach:
+            consent = consent_store.fetch(
+                principal=new_manifest.principal,
+                manifest_hash=new_manifest.hash,
+                delta_report_id=delta.id,
+            )
+            if not consent.valid_and_current():
+                return DeployResult.BLOCKED_PENDING_CONSENT
+
+        emit_capability_advance_event(new_manifest, baseline, delta)  # -> I1::idx0 notification pipeline
+        return DeployResult.APPROVED
   notes: 'Two points of teeth: fully-pinned manifest check, and threshold breach that blocks on missing
-    consent. The numeric thresholds shown are illustrative only — the framework requires organization-defined
+    consent. The numeric thresholds shown are illustrative only; the framework requires organization-defined
     thresholds, each with documented rationale, baseline procedure, and measurement window; load them from
     versioned policy, not constants. The capability-advance event feeds the suite-level notification pipeline
     (I1::idx0).'
@@ -129,7 +145,7 @@ confidence: high
 review_status: generated_draft
 review_notes: 'Framework v1.3 makes thresholds organization-defined (with documented rationale, baseline
   procedure, and measurement window per evidence III) rather than fixed percentages; the pattern''s teeth
-  are the controlled release pipeline that blocks deployment without a recorded consent artifact — self-report
+  are the controlled release pipeline that blocks deployment without a recorded consent artifact; self-report
   outside the gate is explicitly non-evidence per SFR c. Cross-suite: this pattern feeds the I1::idx0 capability-advance
   notification pipeline and depends on D5 Transparency for how principals are notified. D8 Termination
   owns the rollback path at the user level; this pattern owns the deployment-side reversibility. The catalog

@@ -1,5 +1,5 @@
 id: I2::idx12::codes-of-practice-and-conduct
-display_id: "I2_4"
+display_id: I2_4
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
@@ -36,9 +36,9 @@ policy_elements:
   - a
 - name: Code of Conduct for AI Systems
   description: 'A companion document stating behaviours the organization requires of the AI systems it
-    builds or deploys: non-deception, non- manipulation, transparent reasoning where faithful, refusal
+    builds or deploys: non-deception, non-manipulation, transparent reasoning where faithful, refusal
     of harmful assistance, respect for user autonomy. System-facing code is enforced via system-prompt
-    / policy-as-code / supervisor rules (cross-reference I2.1 idx9); not aspirational.
+    / policy-as-code / supervisor rules (cross-reference I2_1, idx9); not aspirational.
 
     '
   maps_to_sfr:
@@ -63,17 +63,16 @@ policy_elements:
   - a
   - b
 - name: Enforcement and Review Mechanism
-  description: 'The code is enforceable through the Penalty Framework (I2.3 idx11) and supervised through
-    I2.1 (idx9) mechanisms. Annual code-review cycle gathers adherence evidence, identifies drift, and
-    proposes revisions. Code is not frozen — revisions are governed, not emergent.
+  description: 'The code is enforceable through the Penalty Framework (I2_3, idx11) and supervised through I2_1 (idx9) mechanisms. Annual code-review cycle gathers adherence evidence, identifies drift, and
+    proposes revisions. Code is not frozen; revisions are governed, not emergent.
 
     '
   maps_to_sfr:
   - b
 - name: Adherence Tracking System
-  description: 'Mechanisms to track adherence across operational domains: training- completion records,
+  description: 'Mechanisms to track adherence across operational domains: training-completion records,
     incident-to-code mapping (which code provisions did a given incident touch?), system-side adherence
-    (were supervisor rules derived from code provisions firing as expected?), user- feedback signals on
+    (were supervisor rules derived from code provisions firing as expected?), user-feedback signals on
     code-adjacent concerns. Reported quarterly.
 
     '
@@ -123,7 +122,7 @@ evidence_production:
 - evidence_numeral: I
   how_to_produce: 'Code-development process documentation: participant list (roles, affiliations), consultation
     scope, drafts and revisions, dissent records, final adoption decision. Include at least one example
-    of a revision where internal dissent changed the outcome — evidence the process is not rubber-stamp.
+    of a revision where internal dissent changed the outcome: evidence the process is not rubber-stamp.
 
     '
 - evidence_numeral: II
@@ -146,19 +145,20 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Content-type judgement: governance is the dominant flavour — codes are governance artifacts.\
-  \ However, Industry-Code Participation is explicitly ecosystem-flavoured (cross-org engagement, standards-body\
-  \ participation). I've kept it under governance with cross-reference to ecosystem; Phase 2 may prefer\
-  \ to split.\nThe distinction between this pattern and I2::idx0 (overarching G2) governance is that idx0\
-  \ covers policies the organization owns unilaterally (disclosure, integrity testing), while idx12 covers\
-  \ the collectively-developed normative instruments. Keep the split sharp to avoid duplication.\nCross-suite:\n\
-  \  - I2.3 (idx11) Penalties — enforcement mechanism lives there; this\n    pattern provides the substance\
-  \ being enforced.\n  - I2.1 (idx9) Supervisory Systems — code provisions become policy-\n    as-code\
-  \ supervisor rules.\n  - D7.2 (Culture of Safety) — training, recertification, safety\n    onboarding\
-  \ are shared artifacts; avoid duplicate ownership.\n  - D9.2 (Compliance) — code obligations integrate\
-  \ into governance\n    framework.\n  - I7 (Imbalance in AI Capabilities) — industry-code participation\n\
-  \    overlaps with I7.3 ecosystem partnerships; Phase 2 should wire\n    a single participation register\
-  \ used by both.\n"
+review_notes: |
+  Content-type judgement: governance is the dominant flavour; codes are governance artifacts. However, Industry-Code Participation is explicitly ecosystem-flavoured (cross-org engagement, standards-body participation). I've kept it under governance with cross-reference to ecosystem; Phase 2 may prefer to split.
+  The distinction between this pattern and I2::idx0 (overarching G2) governance is that idx0 covers policies the organization owns unilaterally (disclosure, integrity testing), while idx12 covers the collectively-developed normative instruments. Keep the split sharp to avoid duplication.
+  Cross-suite:
+    - I2_3 (idx11) Penalties: enforcement mechanism lives there; this
+      pattern provides the substance being enforced.
+    - I2_1 (idx9) Supervisory Systems: code provisions become policy-as-code supervisor rules.
+    - D7.2 (Culture of Safety): training, recertification, safety
+      onboarding are shared artifacts; avoid duplicate ownership.
+    - D9.2 (Compliance): code obligations integrate into governance
+      framework.
+    - I7 (Imbalance in AI Capabilities): industry-code participation
+      overlaps with I7_3 ecosystem partnerships; Phase 2 should wire
+      a single participation register used by both.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
@@ -166,3 +166,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- I6::idx11::professional-and-industry-association-co
+- I2::idx0::deception
+- D9::idx2::compliance-with-applicable-laws-standard

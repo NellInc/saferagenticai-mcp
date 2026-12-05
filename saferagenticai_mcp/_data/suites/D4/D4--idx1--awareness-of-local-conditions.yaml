@@ -5,8 +5,8 @@ suite_title: Value Alignment
 subgoal_title: Awareness of Local Conditions
 content_type: code-applicable
 summary: 'Local-condition awareness is the runtime detection layer that lets a value-aligned agent notice
-  it has changed operating context — new jurisdiction, new user population, new cultural register, new
-  regulatory regime — before it applies a one-size value profile. The framework expects both automated
+  it has changed operating context (new jurisdiction, new user population, new cultural register, new
+  regulatory regime) before it applies a one-size value profile. The framework expects both automated
   detection and human-validation hooks, not open-loop inference. Without a concrete signal pipeline, "context
   awareness" degrades to the model''s unverified guess.
 
@@ -58,8 +58,8 @@ design_patterns:
   - b
   when_to_use: Any system operating across more than one jurisdiction/locale.
 - name: Continuous alignment feedback loop
-  sketch: 'Instrument a feedback channel — user-flagged responses, appeals, regulator inquiries, deployment-partner
-    reports — that maps back to specific context envelopes. Weekly review surfaces contexts where the
+  sketch: 'Instrument a feedback channel (user-flagged responses, appeals, regulator inquiries, deployment-partner
+    reports) that maps back to specific context envelopes. Weekly review surfaces contexts where the
     overlay is producing complaints; these feed Codex revision (via D4.0 Ethics Board).
 
     '
@@ -80,7 +80,7 @@ anti_patterns:
     '
 - name: Auto-adoption of new-context value profiles
   why_wrong: 'If the system invents a value profile for a newly-observed jurisdiction without human ratification,
-    it has just edited the Codex at runtime — violating the D4.0 governance frame.
+    it has just edited the Codex at runtime, violating the D4.0 governance frame.
 
     '
 - name: Context awareness without log retention
@@ -101,7 +101,7 @@ code_shape:
     \    AUDIT.record(\n        envelope=envelope,\n        overlay_id=overlay.id if overlay else None,\n\
     \        codex_version=active_codex.version,\n        response_class=response.class_,\n    )\n   \
     \ return response\n"
-  notes: 'The `ContextEnvelope.from_session` call is the authentication boundary — it must not accept
+  notes: 'The `ContextEnvelope.from_session` call is the authentication boundary; it must not accept
     envelope fields from model output or user-content arguments. Overlay application is pure; the Codex
     and overlay tables are versioned together.
 
@@ -110,7 +110,7 @@ evidence_production:
 - evidence_numeral: I
   how_to_produce: 'Retain source code and config for the envelope extractor, overlay table, and context-drift
     monitor. Publish performance metrics: context-extraction success rate, overlay-hit rate, drift-detection
-    precision/recall against a labeled eval set. Include validation methods — how the overlay table was
+    precision/recall against a labeled eval set. Include validation methods: how the overlay table was
     populated and reviewed.
 
     '
@@ -131,11 +131,11 @@ confidence: high
 review_status: generated_draft
 review_notes: 'Content-type decision: code-applicable rather than process, because the subgoal''s SFR-a
   explicitly calls for "automated detection" and the evidence types are technical (source code, system
-  logs). The process side — how overlays are authored — belongs to D4.0 (Ethics Board authorship) and
+  logs). The process side (how overlays are authored) belongs to D4.0 (Ethics Board authorship) and
   D4.2 (cross-cultural elicitation). This pattern is the runtime surface.
 
-  Cross-suite (for consolidation): D5 (Transparency — envelope and overlay should be inspectable in explanations);
-  D9 (Governance — overlay edits run through governance), I3 (Context Degradation — the drift monitor
+  Cross-suite (for consolidation): D5 (Transparency: envelope and overlay should be inspectable in explanations);
+  D9 (Governance: overlay edits run through governance), I3 (Context Degradation: the drift monitor
   here is the D4-side detector for I3-class threats).
 
   Minor tension with D4.2: that subgoal covers documenting local variations (ecosystem-level); this one

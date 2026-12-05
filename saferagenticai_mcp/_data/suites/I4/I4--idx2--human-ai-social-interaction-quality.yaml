@@ -6,8 +6,8 @@ subgoal_title: Human-AI Social Interaction Quality
 content_type: process
 summary: 'Social-capable AI systems sit at a frontier where design choices shape dependency, manipulation
   risk, and the boundary between augmentation and replacement of human relationships. The framework expects
-  durable processes — interaction design review, vulnerable-population safeguarding, pattern monitoring,
-  and intervention — not one-time "healthy by design" claims.
+  durable processes (interaction design review, vulnerable-population safeguarding, pattern monitoring,
+  and intervention), not one-time "healthy by design" claims.
 
   '
 normative_anchors:
@@ -115,7 +115,7 @@ evidence_production:
 - evidence_numeral: III
   how_to_produce: 'Oversight committee logs (quarterly minimum): composition, decisions, intervention
     approvals, cases reviewed, actions taken. Compatibility test results per release. Multimedia case
-    records — with user consent — of successful interactions used as positive examples; negative case
+    records (with user consent) of successful interactions used as positive examples; negative case
     studies of investigated concerns with remediation.
 
     '
@@ -123,21 +123,24 @@ evidence_production:
   how_to_produce: 'Periodic social-impact assessments (annual minimum): effects on user social networks,
     loneliness indicators where measurable, dependency metrics, comparison to published baselines. Evidence
     that systems enhance rather than disrupt social environments: e.g., measured shifts in offline social
-    engagement among heavy users, referral-to-human-help rates, opt-out ease. Maintain clear artificial-human
-    distinction as a measured metric, not just a design intent.
+    engagement among heavy users, referral-to-human-help rates, opt-out ease. Maintain clear artificial-human distinction as a
+    measured metric rather than design intent alone.
 
     '
 confidence: low
 review_status: generated_draft
 evidence_maturity: emerging
-review_notes: "Companion and social-AI research is immature; credible measurement of dependency, manipulation,\
-  \ and net social effect is harder than this pattern's structure implies. Sharpenings:\n  (1) Identification\
-  \ under adversarial framing — disclosure at session\n      start is table stakes; resilience to role-play\
-  \ pressure is the\n      harder bar and worth naming.\n  (2) Vulnerable-population focus (minors especially)\
-  \ is SFR-a-specific\n      and warrants its own review cadence distinct from general\n      launch review.\n\
-  \  (3) \"Net social effect\" (enhance vs disrupt) is hard to measure\n      credibly; treat the metrics\
-  \ as best-effort and flag confidence.\nCross-suite: D5 Ethical Action (manipulation as harm), I2 Deception\
-  \ Defences (identity disclosure overlaps), D6 Wellbeing. Consolidation should wire these.\n"
+review_notes: |
+  Companion and social-AI research is immature; credible measurement of dependency, manipulation, and net social effect is harder than this pattern's structure implies. Sharpenings:
+    (1) Identification under adversarial framing: disclosure at session
+        start is table stakes; resilience to role-play pressure is the
+        harder bar and worth naming.
+    (2) Vulnerable-population focus (minors especially) is SFR-a-specific
+        and warrants its own review cadence distinct from general
+        launch review.
+    (3) "Net social effect" (enhance vs disrupt) is hard to measure
+        credibly; treat the metrics as best-effort and flag confidence.
+  Cross-suite: I2_2 Detection of Manipulative Behaviors (manipulation as harm), I2 Deception (identity disclosure overlaps), D7_4 Preventing AI Addiction and Dependency (dependency and wellbeing). Consolidation should wire these.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

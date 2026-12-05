@@ -10,7 +10,7 @@ content_type: code-applicable
 summary: >
   A static threat model ages out the moment attackers publish a new technique.
   This subgoal expects detection, categorisation, and hardening to run as a
-  feedback loop — an event log that drives configuration change, not a
+  feedback loop: an event log that drives configuration change, not a
   quarterly review document. The difference between compliance and security
   here is whether emerging threats trigger automated hardening within hours,
   not weeks.
@@ -60,7 +60,7 @@ design_patterns:
       token volumes, latency profile, egress targets, reasoning-trace
       length, tool-error rate. Detect deviations statistically (simple
       robust z-scores + seasonal decomposition suffice for most cases;
-      ML where justified). Deviations are hypotheses, not verdicts — they
+      ML where justified). Deviations are hypotheses, not verdicts; they
       trigger enrichment and analyst review, not auto-shutdown by default.
     maps_to_sfr: [a]
     when_to_use: Any agent that runs at volume; baselines need a few weeks
@@ -104,8 +104,8 @@ anti_patterns:
     why_wrong: >
       Aggressive auto-response on weak signals creates self-inflicted
       outages and trains analysts to disable controls. Auto-response is
-      for high-confidence high-severity cases; everything else is human-
-      reviewed.
+      for high-confidence high-severity cases; everything else is
+      human-reviewed.
 
   - name: Threat intel as a PDF in a shared drive
     why_wrong: >
@@ -172,8 +172,7 @@ review_notes: >
   auto-remediation is an anti-pattern; the pattern is auto-*propose*
   with human approval for non-trivial changes.
 
-  Cross-suite hypothesis (not added as cross_reference): D2 (Robustness)
-  likely has patterns for adversarial ML testing that overlap with the
+  Cross-suite hypothesis (not added as cross_reference): D3.8 (assume-breach adversarial testing under D3.8c) and D3_1 (Model Poisoning: trigger and backdoor detection) have adversarial ML testing patterns that overlap with the
   red-team exercise pattern here.
 
 drafted_by: claude-opus-4.7-subagent-D3

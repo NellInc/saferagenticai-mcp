@@ -152,12 +152,11 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'Heavy overlap with D9.3 (regulatory compliance within the governance suite) — the D7.3
-  slice is the "keep it running over time" lens; D9.3 tends to be the structural governance lens. Consolidation
+review_notes: 'Heavy overlap with D9.2 (regulatory compliance within the governance suite): the D7.3 slice is the "keep it running over time" lens; D9.2 tends to be the structural governance lens. Consolidation
   should cross-reference, not duplicate. Specific jurisdictions (EU AI Act, GDPR, sector regulators) would
-  sharpen this further but age fast — named the program mechanics rather than the specific bodies. SFR-e''s
+  sharpen this further but age fast, so the pattern names the program mechanics rather than the specific bodies. SFR-e''s
   "collaborative relationships with regulatory bodies" is non-normative in the input but is exactly the
-  kind of thing regulators increasingly expect — whether to upgrade it to a stronger ask is an open question.
+  kind of thing regulators increasingly expect. Whether to upgrade it to a stronger ask is an open question.
   Cross-suite: D9 governance, I7 (international coordination).
 
   '
@@ -168,3 +167,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D9.2-compliance
+cross_references:
+- D9::idx2::compliance-with-applicable-laws-standard
+- D7::idx0::achieving-and-sustaining-a-safe-system-p
+- I1::idx16::development-legal-constraints

@@ -2,7 +2,7 @@
   "manifest_version": "0.3",
   "name": "saferagenticai-mcp",
   "display_name": "Safer Agentic AI",
-  "version": "0.4.3",
+  "version": "0.4.5",
   "description": "Read-only tools over the Safer Agentic AI framework: 239 patterns + 15 heuristics.",
   "author": {
     "name": "Nell Watson",

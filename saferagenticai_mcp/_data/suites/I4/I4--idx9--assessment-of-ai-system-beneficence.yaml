@@ -65,9 +65,7 @@ process_elements:
 - name: Interdisciplinary dialogue cycle
   cadence: quarterly structured convening; continuous informal
   participants:
-  - cross-disciplinary panel (sociology
-  - development economics
-  - medical ethics as relevant to deployments)
+  - cross-disciplinary panel (sociology, development economics, medical ethics as relevant to deployments)
   - community representatives
   - evaluation lead
   maps_to_sfr:
@@ -100,7 +98,7 @@ evidence_production:
 - evidence_numeral: I
   how_to_produce: 'Publish the Beneficence Evaluation Framework: assessment criteria (direct outcomes,
     indirect and second-order effects, distributional analysis), metrics with limitations documented,
-    case studies including failures and null results, evidence- weighting procedure. Explicit rejection
+    case studies including failures and null results, evidence-weighting procedure. Explicit rejection
     of proxies that confuse adoption or engagement with benefit.
 
     '
@@ -122,16 +120,18 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 evidence_maturity: emerging
-review_notes: "Beneficence assessment is an honesty test — methodology that captures harm is harder to\
-  \ build than methodology that captures benefit, and the incentive gradient pushes toward the latter.\
-  \ Sharpenings:\n  (1) \"Without assuming inherent benevolence\" (SFR-a) — the Claims\n      audit is\
-  \ the concrete mechanism that embodies this.\n  (2) Multicultural outcome review — the SFR's multicultural\
-  \ language\n      is often acknowledged and then operationalized via a single\n      committee. Pattern\
-  \ requires regional partners, not just\n      representatives-at-HQ.\n  (3) External critic-in-residence\
-  \ — a deliberate role to resist the\n      gravity of self-congratulation. The framework does not name\n\
-  \      this role explicitly but the SFR text (\"avoiding assumptions\n      about inherent AI benevolence\"\
-  ) invites it.\nCross-suite: D6 Wellbeing (direct outcome overlap), I7 Imbalance (distributional analysis),\
-  \ D9 Governance (responsibility chains).\n"
+review_notes: |
+  Beneficence assessment is an honesty test: methodology that captures harm is harder to build than methodology that captures benefit, and the incentive gradient pushes toward the latter. Sharpenings:
+    (1) "Without assuming inherent benevolence" (SFR-a); the Claims
+        audit is the concrete mechanism that embodies this.
+    (2) Multicultural outcome review: the SFR's multicultural language
+        is often acknowledged and then operationalized via a single
+        committee. Pattern requires regional partners, not just representatives-at-HQ.
+    (3) External critic-in-residence: a deliberate role to resist the
+        gravity of self-congratulation. The framework does not name
+        this role explicitly but the SFR text ("avoiding assumptions
+        about inherent AI benevolence") invites it.
+  Cross-suite: D9.3 Ex-ante Assessment of Impact on Wellbeing (direct outcome overlap), I7 Imbalance (distributional analysis), D9 Governance (responsibility chains).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

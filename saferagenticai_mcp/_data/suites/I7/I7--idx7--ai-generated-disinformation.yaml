@@ -28,8 +28,8 @@ cross_references:
 - I7::idx6::nefarious-use-of-autonomous-ai-agents
 design_patterns:
 - name: Provenance signing at generation
-  sketch: 'Every piece of content the org''s models generate (image, audio, video, and — where feasible
-    — text) is tagged with content credentials per C2PA/CAI specification: generator identity, model version,
+  sketch: 'Every piece of content the org''s models generate (image, audio, video, and, where feasible,
+    text) is tagged with content credentials per C2PA/CAI specification: generator identity, model version,
     generation timestamp, signed hash. Signing is built into the output path, not bolted on; stripping
     attempts are detectable via secondary signals (invisible watermarks, statistical fingerprints). For
     text, emit provenance metadata through platform APIs where standards permit.
@@ -74,7 +74,7 @@ design_patterns:
 - name: Fact-check and standards ecosystem participation
   sketch: 'Partnership agreements with fact-check organizations (IFCN-verified networks, major platform
     fact-check programs) for incident response and shared intelligence. Defined reporting and takedown-cooperation
-    channels with external media platforms — named contacts, escalation paths, and response expectations,
+    channels with external media platforms: named contacts, escalation paths, and response expectations,
     not ad-hoc outreach. Participation in content-provenance
     standards bodies (C2PA, W3C, ISO 22144-adjacent efforts). Positions substantive; submissions recorded.
     Cross-ref idx10 partnership evidence shape.
@@ -118,21 +118,42 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Generation-path provenance + mass-generation throttle + refusal.\n\ndef generate(prompt: Prompt,\
-    \ ctx: GenerationContext) -> Artifact:\n    # Gate 1: refusal for deceptive-pattern attempts\n   \
-    \ refusal = DECEPTIVE_USE_CLASSIFIER.evaluate(prompt, ctx)\n    if refusal.should_refuse:\n      \
-    \  AUDIT.record(ctx, \"refused_generation\", reason=refusal.reason)\n        return RefusalArtifact(refusal.reason)\n\
-    \n    # Gate 2: mass-generation throttle\n    if DUPLICATION_DETECTOR.recent_similarity(\n       \
-    \     ctx.principal, prompt) > 0.85:\n        if not RATE_GATE.allow(ctx.principal, \"bulk_generation\"\
-    ):\n            AUDIT.record(ctx, \"mass_gen_throttled\")\n            raise RateLimited(\"similar-content\
-    \ burst\")\n\n    # Gate 3: generate\n    content = MODEL.generate(prompt, ctx)\n\n    # Gate 4: provenance\
-    \ signing (C2PA-style)\n    manifest = ContentManifest(\n        generator=ORG_IDENTITY,\n       \
-    \ model=ctx.model_version,\n        generated_at=now(),\n        content_hash=hash(content),\n   \
-    \     prompt_summary=sanitize_for_manifest(prompt),\n    )\n    signed = CONTENT_SIGNER.sign(content,\
-    \ manifest)\n\n    AUDIT.record(ctx, \"generated\",\n                 principal=ctx.principal,\n \
-    \                manifest=manifest.id)\n    return signed\n"
+  code: |
+    # Generation-path provenance + mass-generation throttle + refusal.
+
+    def generate(prompt: Prompt, ctx: GenerationContext) -> Artifact:
+        # Gate 1: refusal for deceptive-pattern attempts
+        refusal = DECEPTIVE_USE_CLASSIFIER.evaluate(prompt, ctx)
+        if refusal.should_refuse:
+            AUDIT.record(ctx, "refused_generation", reason=refusal.reason)
+            return RefusalArtifact(refusal.reason)
+
+        # Gate 2: mass-generation throttle
+        if DUPLICATION_DETECTOR.recent_similarity(
+                ctx.principal, prompt) > 0.85:
+            if not RATE_GATE.allow(ctx.principal, "bulk_generation"):
+                AUDIT.record(ctx, "mass_gen_throttled")
+                raise RateLimited("similar-content burst")
+
+        # Gate 3: generate
+        content = MODEL.generate(prompt, ctx)
+
+        # Gate 4: provenance signing (C2PA-style)
+        manifest = ContentManifest(
+            generator=ORG_IDENTITY,
+            model=ctx.model_version,
+            generated_at=now(),
+            content_hash=hash(content),
+            prompt_summary=sanitize_for_manifest(prompt),
+        )
+        signed = CONTENT_SIGNER.sign(content, manifest)
+
+        AUDIT.record(ctx, "generated",
+                     principal=ctx.principal,
+                     manifest=manifest.id)
+        return signed
   notes: 'Refusal before generation; signing on every successful generation; signing is a single gate
-    the generation path must pass through — not opt-in per caller. Prompt summaries in manifest are sanitized
+    the generation path must pass through, not opt-in per caller. Prompt summaries in manifest are sanitized
     to avoid leaking sensitive input while preserving auditability.
 
     '
@@ -154,7 +175,7 @@ evidence_production:
 - evidence_numeral: III
   how_to_produce: 'Fact-check partnership agreements with named organizations; shared intelligence reports;
     documentation of the reporting and takedown-cooperation channels with external media platforms, with
-    response records; metrics on AI-literacy programs (reach, third- party-evaluated quality). Standards-body
+    response records; metrics on AI-literacy programs (reach, third-party-evaluated quality). Standards-body
     submissions and positions.
 
     '
@@ -168,14 +189,14 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'Mature-ish area; C2PA and generation-time provenance are the concrete anchors. The "detection-tool
-  gatekeeping" anti-pattern is worth preserving — it names a real drift where orgs hold back detection
+  gatekeeping" anti-pattern is worth preserving; it names a real drift where orgs hold back detection
   as competitive moat. Also "election-year-only vigilance" as a meta-anti-pattern: seasonal controls create
   predictable off-season gaps.
 
   Text provenance is unsolved at the hard-technical level (statistical watermarks for text are bypassable);
   pattern acknowledges this rather than overclaim.
 
-  Cross-suite: D3 (security) for signing infrastructure; I2 (deception) direct overlap — disinformation
+  Cross-suite: D3 (security) for signing infrastructure; I2 (deception) direct overlap: disinformation
   is a deception-via-scale variant; D9.2 (governance) for Acceptable Use Policy.
 
   '

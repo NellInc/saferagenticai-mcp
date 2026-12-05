@@ -8,10 +8,9 @@ subgoal_title: Preventing Decision Fatigue
 content_type: process
 summary: 'Every confirmation prompt, every "are you sure?", every consent dialogue spends a small amount
   of the user''s decision budget. When the budget runs out, users click through warnings that exist precisely
-  because the action requires attention — the safety feature has become a liability. This subgoal asks
+  because the action requires attention; the safety feature has become a liability. This subgoal asks
   for risk-tiered confirmation that prompts only for irreversible or shared-scope actions (see D6.11),
-  batching of related confirmation requests, and a tracked confirmation-frequency metric per session with
-  a defined review trigger — the metric and its review records are the auditable evidence of the discipline.
+  batching of related confirmation requests, and a tracked confirmation-frequency metric per session with a defined review trigger. The metric and its review records are the auditable evidence of the discipline.
   Decision support is delivered through scaffold-templated briefs populated from logged system data; a
   model-authored free-text summary alone does not constitute the required decision brief. It is a UX discipline
   with safety consequences.
@@ -81,13 +80,12 @@ triggers:
 - Elevated click-through rate on a warning → decision support redesign
 - User feedback pattern indicating fatigue (e.g., reports of "too many prompts") → user feedback loop
   triage
-- Safety event traceable to click-through behavior → oversight- fatigue balance review + incident corpus
+- Safety event traceable to click-through behavior → oversight-fatigue balance review + incident corpus
   entry (D6.1)
 - Proposed increase in user confirmation frequency → mandatory budget review; default posture should be
   "justify the ask"
 artifacts:
-- Confirmation Budget policy document (risk-tier definitions gating which actions prompt — irreversible
-  and shared-scope only — batching rules for related requests, target total prompts per user session,
+- Confirmation Budget policy document (risk-tier definitions limiting prompts to irreversible and shared-scope actions, batching rules for related requests, target total prompts per user session,
   per task, target cognitive-load ceilings for specific flows)
 - Confirmation-frequency metric definition (per session), its dashboards, and the defined review trigger
   with records of triggered reviews and threshold adjustments
@@ -129,11 +127,9 @@ review_status: generated_draft
 review_notes: 'v1.3 revision made all four SFRs normative and mechanized them: risk-tiered confirmation
   (irreversible/shared-scope only, per D6.11), a tracked per-session confirmation-frequency metric with
   defined review trigger, and scaffold-templated decision briefs from logged data with model-authored
-  free-text summaries excluded. Stakeholder list still excludes "R" — UX/product framing retained. Pattern
+  free-text summaries excluded. Stakeholder list still excludes "R"; UX/product framing retained. Pattern
   flags that decision fatigue can have compliance consequences (e.g., consent dialogues
-  that are too frequent cease to evidence genuine consent under GDPR). Cross-suite: D5 (transparency —
-  too much disclosure is its own failure), D11 (or equivalent on human-factors), I3 (context degradation
-  — fatigued users carry degraded context). The framework''s "caution by default" intersects with this
+  that are too frequent cease to evidence genuine consent under GDPR). Cross-suite: D5 (transparency: too much disclosure is its own failure), D11 (or equivalent on human-factors), I3 (context degradation: fatigued users carry degraded context). The framework''s "caution by default" intersects with this
   subgoal interestingly: defaulting to confirmation-off for low-stakes actions may be the right balance.
   Tension worth documenting in consolidation.
 

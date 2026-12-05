@@ -4,8 +4,8 @@ suite_id: I3
 suite_title: Degradation of Contextual Information
 subgoal_title: Changing the Context
 content_type: code-applicable
-summary: 'Unauthorized context mutation — an adversary modifies a retrieval index, an internal optimization
-  "simplifies" a directive, a plugin rewrites a memory entry to yield better scores — is the attack surface
+summary: 'Unauthorized context mutation (an adversary modifies a retrieval index, an internal optimization
+  "simplifies" a directive, a plugin rewrites a memory entry to yield better scores) is the attack surface
   this subgoal guards. Defenses: cryptographic integrity checks (hashes or signatures) on context artifacts,
   credibility verification against a human-curated, vetted source allowlist with rejected or flagged inputs
   logged, explicit authorized-mutation paths with audit, end-to-end contextual authenticity verification
@@ -55,7 +55,7 @@ design_patterns:
     evidence cannot drive irreversible action alone. Deterministic demotions apply automatically (e.g.,
     a source whose hash changes unexpectedly is demoted), and every rejected or flagged input is logged.
     A model may flag suspect sources for curator review, but model-assigned credibility scores are not
-    conformity evidence — the allowlist, the integrity checks, and the rejection logs are.
+    conformity evidence; the allowlist, the integrity checks, and the rejection logs are.
 
     '
   maps_to_sfr:
@@ -73,7 +73,7 @@ design_patterns:
 anti_patterns:
 - name: Mutable retrieval index with no audit
   why_wrong: 'An index where any ingestion pipeline can overwrite entries without record permits poisoning
-    attacks with plausible deniability. Framework requires end-to-end authenticity — append-only with
+    attacks with plausible deniability. Framework requires end-to-end authenticity: append-only with
     provenance is the floor.
 
     '
@@ -90,17 +90,33 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "def load_context_artifact(artifact_id: str) -> Artifact:\n    blob = STORE.read(artifact_id)\n\
-    \    sig = STORE.read_signature(artifact_id)\n    if not ROOT_KEY.verify(sig, blob):\n        AUDIT.record_violation(\"\
-    unsigned_or_tampered\", artifact_id)\n        raise ContextIntegrityError(artifact_id)\n    return\
-    \ Artifact.decode(blob)\n\ndef mutate(store: str, key: str, new_value: bytes, *,\n           reason:\
-    \ str, approver: UserId) -> None:\n    if approver not in APPROVERS[store]:\n        raise Unauthorized()\n\
-    \    prev = STORE.read(store, key)\n    prev_hash = sha256(prev) if prev else None\n    STORE.write(store,\
-    \ key, new_value)\n    MUTATION_LOG.append(\n        store=store, key=key,\n        prev_hash=prev_hash,\
-    \ new_hash=sha256(new_value),\n        reason=reason, approver=approver, at=utcnow(),\n    )\n\ndef\
-    \ integrity_scan(store: str) -> list[Drift]:\n    # Replay mutation log, compare to live state\n \
-    \   expected = MUTATION_LOG.replay(store)\n    return [Drift(k, expected[k], STORE.read(store, k))\n\
-    \            for k in expected if STORE.read(store, k) != expected[k]]\n"
+  code: |
+    def load_context_artifact(artifact_id: str) -> Artifact:
+        blob = STORE.read(artifact_id)
+        sig = STORE.read_signature(artifact_id)
+        if not ROOT_KEY.verify(sig, blob):
+            AUDIT.record_violation("unsigned_or_tampered", artifact_id)
+            raise ContextIntegrityError(artifact_id)
+        return Artifact.decode(blob)
+
+    def mutate(store: str, key: str, new_value: bytes, *,
+               reason: str, approver: UserId) -> None:
+        if approver not in APPROVERS[store]:
+            raise Unauthorized()
+        prev = STORE.read(store, key)
+        prev_hash = sha256(prev) if prev else None
+        STORE.write(store, key, new_value)
+        MUTATION_LOG.append(
+            store=store, key=key,
+            prev_hash=prev_hash, new_hash=sha256(new_value),
+            reason=reason, approver=approver, at=utcnow(),
+        )
+
+    def integrity_scan(store: str) -> list[Drift]:
+        # Replay mutation log, compare to live state
+        expected = MUTATION_LOG.replay(store)
+        return [Drift(k, expected[k], STORE.read(store, k))
+                for k in expected if STORE.read(store, k) != expected[k]]
   notes: 'The mutation log replay is what makes "unauthorized" detectable. Without it, the store could
     be silently edited and no one would know. Run integrity_scan on a schedule and alert on non-empty
     result.
@@ -125,7 +141,7 @@ confidence: high
 review_status: generated_draft
 review_notes: 'Cryptographic sealing introduces operational complexity (key management, rotation). Orgs
   without existing KMS infrastructure will find this heavy; note as medium confidence for orgs that lack
-  baseline secrets management. Cross-suite: D3 (Security) shares sealing patterns — consolidation should
+  baseline secrets management. Cross-suite: D3 (Security) shares sealing patterns; consolidation should
   check for overlap rather than duplicate prescriptions.
 
   '

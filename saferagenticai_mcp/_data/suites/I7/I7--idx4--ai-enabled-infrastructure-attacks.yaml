@@ -31,7 +31,7 @@ policy_elements:
   description: 'A published Acceptable Use Policy that explicitly prohibits use of the org''s models and
     agents for offensive operations against critical infrastructure, including reconnaissance, exploit
     development, and coordination of attacks. "Critical infrastructure" defined against a jurisdictional
-    taxonomy (US CISA 16 sectors, EU NIS2 essential/ important entities, ISO 22301 equivalents). Enforcement
+    taxonomy (US CISA 16 sectors, EU NIS2 essential/important entities, ISO 22301 equivalents). Enforcement
     mechanism: capability-level refusal training, automated use-pattern monitoring, account-level termination,
     referral path to authorities where warranted.
 
@@ -147,7 +147,7 @@ evidence_production:
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'Strong cross-suite dependency on D9 (governance) — the Critical Infrastructure Use Policy
+review_notes: 'Strong cross-suite dependency on D9 (governance): the Critical Infrastructure Use Policy
   is a D9.2 jurisdictional-matrix entry; the incident-response integrates with D9 dispute and violation
   registers. Consolidation should wire these.
 
@@ -158,8 +158,8 @@ review_notes: 'Strong cross-suite dependency on D9 (governance) — the Critical
   scope; some operating jurisdictions have no codified list. Pattern assumes the org declares its taxonomy;
   the taxonomy itself is not universal.
 
-  Cross-suite: I7.6 (idx6) Nefarious Use overlaps on general misuse defense — idx4 is the sector-specific
-  (infrastructure) slice; idx6 is the generic autonomous-agent misuse frame. I5 (Future Tech Impact) when
+  Cross-suite: I7.6 (idx6) Nefarious Use overlaps on general misuse defense; idx4 is the sector-specific
+  (infrastructure) slice; idx6 is the generic autonomous-agent misuse frame. I5 (Self-Modification and Emergent Capabilities) when
   infrastructure capabilities emerge as frontier.
 
   '

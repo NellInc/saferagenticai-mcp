@@ -47,7 +47,7 @@ policy_elements:
 - name: Prioritization Framework with Risk-Weighted Scoring
   description: 'A declared methodology for deciding control order of implementation. Inputs: regulatory
     mandate (binding / recommended / aspirational), risk impact (blast radius if absent), feasibility
-    (technical, staffing, timeline), sequencing dependencies. Outputs: priority tier (1–3), target implementation
+    (technical, staffing, timeline), sequencing dependencies. Outputs: priority tier (1 to 3), target implementation
     window. Methodology versioned; scoring decisions retained.
 
     '
@@ -173,11 +173,11 @@ confidence: high
 review_status: generated_draft
 review_notes: 'Control-register + prioritization + residual-risk tolerability is mature risk-management
   practice (ISO 31000, NIST RMF). The framework-specific move is requiring explicit residual-risk acceptance
-  with named approvers for partial implementation — this pushes against a common failure mode where "planned"
+  with named approvers for partial implementation. This pushes against a common failure mode where "planned"
   controls remain perpetually planned. Medium confidence on cadences; larger orgs may need more granular
   prioritization tiers. Note the display_id collision: this is D8.1 as underlined variant; idx1 is also
   D8.1 (non-underlined). Consolidation should confirm they are intentionally distinct and not meant to
-  be merged. Suspected cross-suite dependency: D9.2 Compliance (direct overlap — this subgoal is essentially
+  be merged. Suspected cross-suite dependency: D9.2 Compliance (direct overlap: this subgoal is essentially
   termination-specific application of D9.2''s Jurisdictional Compliance Matrix); D7 Sustained Safety (effectiveness
   monitoring parallels safety-profile monitoring).
 

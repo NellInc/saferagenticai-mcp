@@ -4,15 +4,15 @@ suite_id: D7
 suite_title: Achieving and Sustaining a Safe System Profile
 subgoal_title: Safe System Shutdown and Repurposing
 content_type: code-applicable
-summary: 'Shutdown is a first-class feature, not an afterthought. This subgoal asks for structured,
-  documented shutdown, transition, and repurposing processes (including disposition of system state and
-  data and stakeholder-impact assessment during decommissioning), an always-available emergency kill
-  switch, the ability to shut down *parts* of the system to contain blast radius, clear notification to
-  affected parties, and drilled staff readiness. The kill-switch duty now normatively includes a
-  documented procedure for logging and investigating any resistance or non-compliance with shutdown as
-  potentially informative before override — treat resistance as diagnostic signal before forced
-  termination, while still ensuring termination remains possible (D8.3 carries the canonical
-  resistance-investigation requirement; this subgoal applies it to the shutdown trigger).
+summary: 'Shutdown is a first-class feature, not an afterthought. This subgoal asks for structured, documented
+  shutdown, transition, and repurposing processes (including disposition of system state and data and
+  stakeholder-impact assessment during decommissioning), an always-available emergency kill switch, the
+  ability to shut down *parts* of the system to contain blast radius, clear notification to affected parties,
+  and drilled staff readiness. The kill-switch duty now normatively includes a documented procedure for
+  logging and investigating any resistance or non-compliance with shutdown as potentially informative
+  before override; treat resistance as diagnostic signal before forced termination, while still ensuring
+  termination remains possible (D8_3 carries the canonical resistance-investigation requirement; this
+  subgoal applies it to the shutdown trigger).
 
   '
 normative_anchors:
@@ -22,6 +22,7 @@ normative_anchors:
   - c
   - d
   - e
+  - f
   evidence_addressed:
   - I
   - II
@@ -29,7 +30,7 @@ normative_anchors:
   - IV
   - V
   - VI
-  sfrs_not_addressed: [f]
+  sfrs_not_addressed: []
   evidence_not_addressed:
   - VII
   - VIII
@@ -78,18 +79,22 @@ design_patterns:
 - name: Resistance-to-shutdown diagnostic
   sketch: 'If a graceful shutdown request does not complete within expected bounds, log the residual state
     (in-flight tasks, held resources, pending writes) as diagnostic data before escalating to forced kill.
-    This is now a documented-procedure duty, not just spirit: maintain a written procedure for logging
+    This is now an explicit documented-procedure duty: maintain a written procedure for logging
     and investigating any resistance or non-compliance with shutdown before override, and record each
-    instance in an externally retained incident log — the scaffold''s residual-state snapshot and audit
+    instance in an externally retained incident log; the scaffold''s residual-state snapshot and audit
     record are the conformity evidence, not the model''s own account of why it resisted. Do not let this
-    investigation-first stance block the kill path — it runs in parallel, not sequentially.
-    The subgoal''s spirit is "learn before you force", not "refuse to force".
+    investigation-first stance block the kill path; it runs in parallel, not sequentially. The subgoal''s
+    spirit is "learn before you force", not "refuse to force".
 
     '
   maps_to_sfr:
   - a
   - b
-  when_to_use: Always — this is the distinctive framework-specific ask.
+  when_to_use: Always. This is the distinctive framework-specific ask.
+- name: Physical minimal-risk shutdown state transition
+  description: For systems whose actions have physical effects, shutdown and emergency termination shall bring the system to a minimal-risk condition defined for each operating context before control or power is withdrawn, rather than assuming that stopping is safe (for example, setting down a carried load, holding a stable position, or landing, instead of cutting power to an aerial, mobile or load-bearing system), and the condition shall be shown reachable on loss of the learned policy, of communications and of primary power.
+  maps_to_sfr:
+  - f
 anti_patterns:
 - name: Kill switch in the same runtime as the agent
   why_wrong: 'If the agent can modify its own kill switch, the switch is an honour system. Put it out-of-band
@@ -113,7 +118,7 @@ anti_patterns:
     '
 - name: Reflexive override of shutdown resistance without diagnosis
   why_wrong: 'The subgoal description is explicit: investigate resistance as potentially informative.
-    Diagnosis before override does not mean no override — it means capture evidence, then proceed.
+    Diagnosis before override does not mean no override; it means capture evidence, then proceed.
 
     '
 code_shape:
@@ -127,7 +132,7 @@ code_shape:
     \        AUDIT.record_resistance(ctx, residual=residual, reason=reason)\n        control_plane.kill(agent.id,\
     \ reason=reason)   # out-of-band\n        return ShutdownReport(kind=\"forced\", reason=reason,\n\
     \                              residual=residual, duration=now()-t0)\n\ndef kill_switch(reason: ShutdownReason,\
-    \ ctx: OpCtx) -> None:\n    # Emergency path — bypasses graceful. Out-of-band auth required.\n   \
+    \ ctx: OpCtx) -> None:\n    # Emergency path bypasses graceful. Out-of-band auth required.\n   \
     \ control_plane.require_multi_party_auth(ctx)\n    control_plane.kill(agent.id, reason=reason)\n \
     \   NOTIFY.emergency_shutdown(reason, ctx)\n"
   notes: 'The graceful path is time-boxed and falls through to a forced kill if the deadline is missed;
@@ -137,13 +142,13 @@ code_shape:
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Controlled-shutdown runbook (document) plus shutdown test suite (code) exercising the graceful path,
-    state log correctness and resource release; CI runs the tests each release, with artifacts retained
-    per release and sign-off by the on-call lead. In addition, retain the state logs written by the
-    shutdown tooling or control plane, outside the agent runtime, from at least one executed or drilled
-    shutdown or transition (a quarterly drill qualifies): the state snapshot recorded before termination
-    (in-flight tasks, held resources, pending writes) and its disposition afterwards (checkpointed,
-    migrated, archived or deleted). State records written by the agent itself do not meet this.'
+  how_to_produce: 'Controlled-shutdown runbook (document) plus shutdown test suite (code) exercising the
+    graceful path, state log correctness and resource release; CI runs the tests each release, with artifacts
+    retained per release and sign-off by the on-call lead. In addition, retain the state logs written
+    by the shutdown tooling or control plane, outside the agent runtime, from at least one executed or
+    drilled shutdown or transition (a quarterly drill qualifies): the state snapshot recorded before termination
+    (in-flight tasks, held resources, pending writes) and its disposition afterwards (checkpointed, migrated,
+    archived or deleted). State records written by the agent itself do not meet this.'
 - evidence_numeral: II
   how_to_produce: 'Kill-switch certification: signed test report showing the switch fires under adversarial
     conditions (agent saturated, network degraded, agent attempting self-preservation behaviour). Include
@@ -152,7 +157,7 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'Localized-shutdown design document with per-capability / per-tenant / per-region feature-flag
-    topology, plus integration test results showing surgical disable works without cross- capability regression.
+    topology, plus integration test results showing surgical disable works without cross-capability regression.
 
     '
 - evidence_numeral: IV
@@ -162,30 +167,29 @@ evidence_production:
     '
 - evidence_numeral: V
   how_to_produce: 'Quarterly (minimum) shutdown drills with written reports: participants, scenarios,
-    graceful/forced outcomes, time-to- shutdown, gaps identified, remediations, re-drill date.
+    graceful/forced outcomes, time-to-shutdown, gaps identified, remediations, re-drill date.
 
     '
 - evidence_numeral: VI
   how_to_produce: 'Documented resistance-investigation procedure (what counts as resistance, what gets
-    logged, who investigates, when override proceeds) plus the incident records themselves: each
-    `record_resistance` audit entry with residual-state snapshot, investigation finding, and the
-    override decision. Retained externally to the agent runtime.
+    logged, who investigates, when override proceeds) plus the incident records themselves: each `record_resistance`
+    audit entry with residual-state snapshot, investigation finding, and the override decision. Retained
+    externally to the agent runtime.
 
     '
 confidence: high
 review_status: generated_draft
 review_notes: 'Updated for v1.3 catalog revision: resistance-investigation moved from descriptive text
-  into normative SFR-b (documented procedure, logged before override; D8.3 is canonical) — the existing
+  into normative SFR-b (documented procedure, logged before override; D8_3 is canonical); the existing
   parallel-diagnostic pattern already implements it and now produces evidence VI. New evidence VII (transition
   / repurposing / decommissioning protocols covering state and data disposition and stakeholder impact)
-  is NOT covered here: this code-applicable pattern has no data-disposition or decommissioning-protocol
-  element; a process-layer companion (or D8 end-of-life patterns) should carry it. The "investigate resistance
-  before override" element is unusual to this framework — most SRE traditions treat resistance as pure
+  is not covered here: this code-applicable pattern has no data-disposition or decommissioning-protocol element; a process-layer companion (or D8 end-of-life patterns) should carry it. The "investigate resistance
+  before override" element is unusual to this framework; most SRE traditions treat resistance as pure
   failure. Drafted it as a parallel diagnostic that does NOT block termination; this preserves framework
   spirit without compromising containment. Open question: does the framework also want a *dignity* protocol
   around shutdown for sufficiently capable systems (the subgoal description mentions "dignified system
   transitions")? Could add a process-layer companion (announcement, acknowledgement, archival) but kept
-  it out of this code-applicable pattern. Cross-suite: D3 (security — kill switch must survive security
+  it out of this code-applicable pattern. Cross-suite: D3 (security: kill switch must survive security
   compromise), D8 (termination / end-of-life is a specialized shutdown), I4 (frontier-uncertainty gating
   may want lower trigger bars for emergency shutdown).
 
@@ -197,3 +201,9 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
+cross_references:
+- D8::idx14::understanding-and-managing-self-preserva
+- D2::idx13::validity-of-simulation-and-proxy-evidenc
+- D1::idx8::goal-alignment-resistance-and-negotiatio
+- D6::idx11::pre-action-reversibility-and-blast-radiu
+- D3::idx5::dynamic-intervention-and-mitigation

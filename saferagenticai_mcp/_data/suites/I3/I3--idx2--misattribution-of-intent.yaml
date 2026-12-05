@@ -5,13 +5,13 @@ suite_title: Degradation of Contextual Information
 subgoal_title: Misattribution of Intent
 content_type: code-applicable
 summary: 'Misattribution happens when the stated purpose of an action (as understood by user, operator,
-  or auditor) diverges from its actual upstream origin — a user''s instruction transformed by the agent
+  or auditor) diverges from its actual upstream origin: a user''s instruction transformed by the agent
   into a different goal; a tool call justified by context that didn''t actually say what the agent claims.
   Defense is metadata plumbing: every goal, subgoal, and action carries a pointer to its originating instruction
   and the reasoning step that derived it, and these pointers are checked at action time against the live
   context. The scaffold pairs each stated goal with the tool calls subsequently executed against it and
   raises automated divergence alerts when actions depart from the declared plan; that externally recorded
-  declaration-vs-action consistency — not the model''s own account of its intent — is the conformity evidence
+  declaration-vs-action consistency (not the model''s own account of its intent) is the conformity evidence
   for authenticity of intent.
 
   '
@@ -38,7 +38,7 @@ design_patterns:
   when_to_use: Any multi-step planner or autonomous agent.
 - name: Declared-plan-to-action divergence alerts
   sketch: 'The scaffold records each goal the agent declares, then pairs every subsequent tool call with
-    the declared goal it serves. A divergence monitor — deployer-controlled code outside the model — compares
+    the declared goal it serves. A divergence monitor (deployer-controlled code outside the model) compares
     executed actions against the declared plan and raises automated alerts on departure (undeclared action
     class, target outside declared scope, action after plan abandoned). Alerts trigger clarification or
     a HITL gate. A small evaluator model may assist in scoring semantic divergence, but the paired declaration/action
@@ -51,7 +51,7 @@ design_patterns:
 - name: Personal-attribute minimization in context
   sketch: 'When user attributes (preferences, traits, demographic inferences) enter context, tag them
     with source and purpose. Enforce purpose-binding: a preference recorded for UX cannot be used to drive
-    a recommendation in a different domain without a re- authorization. Keeps "misattribution of intent
+    a recommendation in a different domain without a re-authorization. Keeps "misattribution of intent
     about the user" from becoming silent profiling.
 
     '
@@ -71,7 +71,7 @@ anti_patterns:
 - name: Free-text goal rewriting with no origin binding
   why_wrong: 'Many agent frameworks rewrite the user''s request into an "internal goal" string with no
     back-pointer. A later planning step sees only the rewrite, so any misinterpretation propagates silently.
-    SFR-a requires auditability across sources — needs pointer, not paraphrase.
+    SFR-a requires auditability across sources: needs pointer, not paraphrase.
 
     '
 - name: Storing inferred intent as fact
@@ -88,19 +88,34 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "@dataclass(frozen=True)\nclass Goal:\n    summary: str\n    origin_ref: OriginRef           \
-    \    # points to upstream turn/doc\n    derived_by: ModelCallId\n    derived_at: datetime\n    confidence:\
-    \ float\n\ndef verify_intent_alignment(goal: Goal, action: ProposedAction) -> Result:\n    origin\
-    \ = ORIGIN_STORE.resolve(goal.origin_ref)\n    if origin is None:\n        return Result.fail(\"origin_missing\"\
-    )\n    if origin.hash != goal.origin_ref.expected_hash:\n        return Result.fail(\"origin_mutated\"\
-    )\n    alignment = INTENT_EVALUATOR.score(origin.content, action.summary)\n    if alignment < INTENT_THRESHOLD:\n\
-    \        return Result.fail(\"intent_drift\", score=alignment)\n    return Result.ok()\n\ndef personalize(user:\
-    \ User, domain: Domain, attrs: list[Attribute]):\n    usable = [a for a in attrs if domain in a.authorized_purposes]\n\
-    \    AUDIT.record(user, domain, used=usable, filtered=set(attrs) - set(usable))\n    return usable\n"
+  code: |
+    @dataclass(frozen=True)
+    class Goal:
+        summary: str
+        origin_ref: OriginRef               # points to upstream turn/doc
+        derived_by: ModelCallId
+        derived_at: datetime
+        confidence: float
+
+    def verify_intent_alignment(goal: Goal, action: ProposedAction) -> Result:
+        origin = ORIGIN_STORE.resolve(goal.origin_ref)
+        if origin is None:
+            return Result.fail("origin_missing")
+        if origin.hash != goal.origin_ref.expected_hash:
+            return Result.fail("origin_mutated")
+        alignment = INTENT_EVALUATOR.score(origin.content, action.summary)
+        if alignment < INTENT_THRESHOLD:
+            return Result.fail("intent_drift", score=alignment)
+        return Result.ok()
+
+    def personalize(user: User, domain: Domain, attrs: list[Attribute]):
+        usable = [a for a in attrs if domain in a.authorized_purposes]
+        AUDIT.record(user, domain, used=usable, filtered=set(attrs) - set(usable))
+        return usable
   notes: 'Origin_ref is a content-addressed handle, not a position index. This is what makes "the user
     actually said X at turn 3" auditable later, and what prevents silent goal drift in long loops. The
-    (goal, tool_call) pairings and divergence alerts live in the scaffold''s audit store, outside the model
-    — that record is what an assessor checks for stated-vs-actual intent alignment.
+    (goal, tool_call) pairings and divergence alerts live in the scaffold''s audit store, outside the model;
+    that record is what an assessor checks for stated-vs-actual intent alignment.
 
     '
 evidence_production:

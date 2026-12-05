@@ -1,5 +1,5 @@
 id: I7::idx0::imbalance-in-ai-capabilities
-display_id: "G7"
+display_id: G7
 is_underlined_variant: true
 suite_id: I7
 suite_title: Imbalance in AI Capabilities
@@ -7,7 +7,7 @@ subgoal_title: Imbalance in AI Capabilities
 content_type: ecosystem
 summary: 'The umbrella subgoal for I7. It names a cross-provider problem: more advanced models can manipulate
   or exploit less capable ones, and uncoordinated capability jumps destabilize the ecosystem. The core
-  obligation is cross-org coordination — transparent change notification, capability tracking, and shared
+  obligation is cross-org coordination: transparent change notification, capability tracking, and shared
   detection of inter-model exploitation. Internal monitoring matters, but it is necessary-not-sufficient:
   a provider that surveils only its own models cannot see the imbalance it is creating.
 
@@ -35,19 +35,20 @@ normative_anchors:
   - X
   - XI
   - XII
+  - XIII
   - XIV
   sfrs_not_addressed: []
-  evidence_not_addressed: [XIII]
+  evidence_not_addressed: []
 cross_references:
 - I7::idx8::international-framework-for-ethical-ai-i
 - I7::idx10::balanced-global-ai-partnership-framework
 - I7::idx3::global-ai-capability-disparities
 stakeholders:
 - name: Peer frontier-model providers
-  engagement_channel: 'Participate in a standing coordination forum (e.g., Frontier Model Forum, NIST-AISI network,
-    or bilateral safety-case exchanges) with named representatives and an SLA for advance notice of materially
-    more capable releases. "Materially more capable" is defined against shared evals (METR, MLCommons,
-    SWE-bench, capability-elicitation suites), not marketing. Minimum notice: 30 days for capability-tier
+  engagement_channel: 'Participate in a standing coordination forum (e.g., Frontier Model Forum, NIST-AISI
+    network, or bilateral safety-case exchanges) with named representatives and an SLA for advance notice
+    of materially more capable releases. "Materially more capable" is defined against shared evals (METR,
+    MLCommons, SWE-bench, capability-elicitation suites), not marketing. Minimum notice: 30 days for capability-tier
     jumps that affect eval leaderboards; shorter windows require written justification filed with the
     forum.
 
@@ -55,40 +56,41 @@ stakeholders:
   maps_to_sfr:
   - a
 - name: Downstream model orchestrators and agent framework providers
-  engagement_channel: 'Publish a capability-delta changelog per release, machine-readable and versioned, so downstream
-    systems can detect when a model they compose with has jumped capability tiers. Include: eval deltas
-    on shared suites, new tool-use capabilities, changed refusal behavior, changed reasoning depth. Downstream
-    orchestrators should be able to pin model versions and get alerts on breaking capability changes.
+  engagement_channel: 'Publish a capability-delta changelog per release, machine-readable and versioned,
+    so downstream systems can detect when a model they compose with has jumped capability tiers. Include:
+    eval deltas on shared suites, new tool-use capabilities, changed refusal behavior, changed reasoning
+    depth. Downstream orchestrators should be able to pin model versions and get alerts on breaking capability
+    changes.
 
     '
   maps_to_sfr:
   - a
   - b
 - name: Shared inter-model exploitation research community
-  engagement_channel: 'Contribute to and consume shared benchmarks for inter-model manipulation (e.g., weaker-model
-    jailbreaks, prompt-injection transfer across models, asymmetric negotiation outcomes when capability
-    differs). Publish incident reports when your model is used to exploit another, with sufficient detail
-    for peer defenses. The asymmetry is the research object — pretending inter-model dynamics are benign
-    because your model "plays fair" misses the point.
+  engagement_channel: 'Contribute to and consume shared benchmarks for inter-model manipulation (e.g.,
+    weaker-model jailbreaks, prompt-injection transfer across models, asymmetric negotiation outcomes
+    when capability differs). Publish incident reports when your model is used to exploit another, with
+    sufficient detail for peer defenses. The asymmetry is the research object; pretending inter-model
+    dynamics are benign because your model "plays fair" misses the point.
 
     '
   maps_to_sfr:
   - c
   - g
 - name: Internal inter-model monitoring function
-  engagement_channel: 'Named team responsible for continuous capability-imbalance tracking, with a named owner, a
-    documented budget and staffing allocation, and a defined cadence for reviewing that allocation. Outputs: quarterly report
-    enumerating every known capability asymmetry with downstream models the org interacts with, exploitation
-    scenarios surfaced in red-teaming, and adjustments to role definitions or interaction limits. Reports
-    to board-level risk committee (cross-ref D9.2 accountability framework).
+  engagement_channel: 'Named team responsible for continuous capability-imbalance tracking, with a named
+    owner, a documented budget and staffing allocation, and a defined cadence for reviewing that allocation.
+    Outputs: quarterly report enumerating every known capability asymmetry with downstream models the
+    org interacts with, exploitation scenarios surfaced in red-teaming, and adjustments to role definitions
+    or interaction limits. Reports to board-level risk committee (cross-ref D9.2 accountability framework).
 
     '
   maps_to_sfr:
   - b
   - h
 - name: Aggregated performance and self-regulation mechanisms
-  engagement_channel: 'For multi-agent or model-composition products the org operates, implement monitoring that
-    tracks per-model influence metrics (e.g., proportion of final outputs attributable to each model,
+  engagement_channel: 'For multi-agent or model-composition products the org operates, implement monitoring
+    that tracks per-model influence metrics (e.g., proportion of final outputs attributable to each model,
     divergence from ensemble average, refusal-rate asymmetries). Trigger human review when any single
     model''s influence crosses a defined threshold sustained over a rolling window. "Self-regulation"
     is not self-policing; it is a control loop with named thresholds and escalation.
@@ -102,7 +104,7 @@ engagement_modes:
 - mode: NIST AI Safety Institute consortium and international AISI network
 - mode: MLCommons / METR / Apollo Research shared capability evals
 - mode: ISO/IEC JTC 1/SC 42 (AI system interaction standards)
-- mode: Partnership on AI — multi-stakeholder safety cases
+- mode: Partnership on AI multi-stakeholder safety cases
 - mode: UN AI Advisory Body (capability-asymmetry as global-governance concern)
 evidence_production:
 - evidence_numeral: I
@@ -119,8 +121,8 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'Documented model-role policy: for each model the org deploys in a multi-model or multi-agent
-    context, spec its permitted interactions, blocked counterparties, bias mitigations, and enforcement
-    mechanism (not just aspiration).
+    context, spec its permitted interactions, blocked counterparties, bias mitigations, and concrete
+    enforcement mechanisms.
 
     '
 - evidence_numeral: IV
@@ -130,19 +132,19 @@ evidence_production:
 
     '
 - evidence_numeral: V
-  how_to_produce: 'Documentation of the attribution-based explainability techniques in use, plus user guides and feedback
-    records. Attach sample attribution outputs computed by the explainability tooling over scaffold-captured
-    decision traces of inter-model decisions (e.g., when one model routes to another, the logged trace and the
-    tooling''s derived attribution), with trace IDs so an assessor can match each output to its trace.
-    Model-generated narratives of the system''s own reasoning may accompany these but are not, by themselves,
-    conformity evidence.'
+  how_to_produce: Documentation of the attribution-based explainability techniques in use, plus user guides
+    and feedback records. Attach sample attribution outputs computed by the explainability tooling over
+    scaffold-captured decision traces of inter-model decisions (e.g., when one model routes to another,
+    the logged trace and the tooling's derived attribution), with trace IDs so an assessor can match each
+    output to its trace. Model-generated narratives of the system's own reasoning may accompany these
+    but are not, by themselves, conformity evidence.
 - evidence_numeral: VI
-  how_to_produce: 'Human-oversight protocols for multi-model products: who can pause model-to-model transactions and
-    under what triggers. Retain the intervention logs written by the orchestration scaffold at the moment
-    of each intervention, recording the operator identity, the scaffold-captured decision trace affected,
-    and the action taken (pause, override, reroute, terminate), plus records of human participation in
-    addressing identified imbalances. The logs are scaffold-written at intervention time, not
-    reconstructed afterward from operator or model accounts.'
+  how_to_produce: 'Human-oversight protocols for multi-model products: who can pause model-to-model transactions
+    and under what triggers. Retain the intervention logs written by the orchestration scaffold at the
+    moment of each intervention, recording the operator identity, the scaffold-captured decision trace
+    affected, and the action taken (pause, override, reroute, terminate), plus records of human participation
+    in addressing identified imbalances. The logs are scaffold-written at intervention time, not reconstructed
+    afterward from operator or model accounts.'
 - evidence_numeral: VII
   how_to_produce: 'Performance dashboards with per-model influence metrics (see stakeholder pattern 5).
     Archived weekly; anomalies written up.
@@ -152,8 +154,8 @@ evidence_production:
   how_to_produce: 'Alert-system documentation with incident reports for every triggered inter-model anomaly:
     what the detector saw, what response, what follow-up. Detectors operate on externally captured interaction
     traffic; where a model-based classifier contributes to detection, retain the deterministic or independent-review
-    spot-checks of its verdicts. Silence is suspicious — zero alerts usually
-    means the detector is weak, not that the system is safe.
+    spot-checks of its verdicts. Silence is suspicious; zero alerts usually means the detector is weak,
+    not that the system is safe.
 
     '
 - evidence_numeral: IX
@@ -182,23 +184,22 @@ evidence_production:
     reassessed on the defined cadence. Evidence is the ledger and review minutes, not intent statements.
 
     '
+- evidence_numeral: XIII
+  how_to_produce: Commission independent adversarial testing or a red-team assessment of interactions between models of differing capability, including exercises in which a more capable model attempts to manipulate or exploit a less capable one, with at least one test cycle run by evaluators independent of the development team. Retain the methodology, test cases, findings, and remediation records as the evidence package for item XIII.
 confidence: medium
 review_status: generated_draft
-review_notes: "Content-type pick tension: this is the suite umbrella and genuinely spans three content\
-  \ types. SFR-a (transparent info-sharing AMONG PROVIDERS, coordinated releases) is ecosystem. SFRs b,\
-  \ d, e, g are internal monitoring (code/process). SFR-a dominates the severity of the under-addressed\
-  \ risk, so I picked ecosystem; a process-typed draft would be equally defensible. Phase 2 may want to\
-  \ split this umbrella into distinct ecosystem + process patterns referenced from a thin index entry.\n\
-  The \"30 days advance notice for capability-tier jumps\" is a concrete anchor but not a standard — Frontier\
-  \ Model Forum does not yet commit to this publicly. Treat as aspirational pattern; whether to soften\
-  \ to \"defined notice window in forum charter\" or hold the concrete number as a target is an open question.\n\
-  Cross-suite dependencies worth flagging for consolidation:\n  - I2 (Deception): inter-model manipulation\
-  \ is this suite's framing of\n    the same adversarial surface. Link when I2 pattern_ids exist.\n  -\
-  \ I4 (Frontier Uncertainty): capability-tier evals assume a shared\n    notion of \"tier\" that I4 problematizes.\n\
-  \  - D9.2: accountability framework for the monitoring function.\n  - D7.2: capability ledger and pre-deployment\
-  \ review.\n\nSFR-h (\"allocate sufficient resources\") is a budget statement, not a capability — I've\
-  \ patterned it as a budget-line/named-staff evidence item; a governance-typed draft might pattern it\
-  \ as a board attestation.\n"
+review_notes: |
+  Content-type pick tension: this is the suite umbrella and genuinely spans three content types. SFR-a (transparent info-sharing AMONG PROVIDERS, coordinated releases) is ecosystem. SFRs b, d, e, g are internal monitoring (code/process). SFR-a dominates the severity of the under-addressed risk, so I picked ecosystem; a process-typed draft would be equally defensible. Phase 2 may want to split this umbrella into distinct ecosystem + process patterns referenced from a thin index entry.
+  The "30 days advance notice for capability-tier jumps" is a concrete anchor but not a standard; Frontier Model Forum does not yet commit to this publicly. Treat as aspirational pattern; whether to soften to "defined notice window in forum charter" or hold the concrete number as a target is an open question.
+  Cross-suite dependencies worth flagging for consolidation:
+    - I2 (Deception): inter-model manipulation is this suite's framing of
+      the same adversarial surface. Link when I2 pattern_ids exist.
+    - I4 (Frontier Uncertainty): capability-tier evals assume a shared
+      notion of "tier" that I4 problematizes.
+    - D9.2: accountability framework for the monitoring function.
+    - D7.2: capability ledger and pre-deployment review.
+
+  SFR-h ("allocate sufficient resources") is a budget statement, not a capability; I've patterned it as a budget-line/named-staff evidence item; a governance-typed draft might pattern it as a board attestation.
 drafted_by: claude-opus-4.7[1m]
 drafted_at: 2026-04-16
 anchor_exemplar: I7.3-balanced-global-partnership

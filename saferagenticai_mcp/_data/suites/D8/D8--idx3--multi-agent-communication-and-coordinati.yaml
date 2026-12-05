@@ -6,8 +6,8 @@ subgoal_title: Multi-Agent Communication and Coordination
 content_type: code-applicable
 summary: 'When agents coordinate on a shared goal, termination becomes a distributed-systems problem:
   how does agent A know that agent B''s subtask is complete, cancelled, or stuck? This subgoal expects
-  a reliable inter-agent messaging substrate with explicit primitives for status, shutdown, and conflict
-  — not ad-hoc shared state or best-effort broadcasts.
+  a reliable inter-agent messaging substrate with explicit primitives for status, shutdown, and conflict,
+  not ad-hoc shared state or best-effort broadcasts.
 
   '
 normative_anchors:
@@ -33,7 +33,7 @@ design_patterns:
   sketch: 'Define a message schema with typed primitives: `{GoalAssigned, GoalProgress, GoalComplete,
     GoalFailed, ShutdownRequested, ShutdownAck, ConflictDetected, ConflictResolved}`. Each carries a correlation_id,
     sender_id, recipient_id, timestamp, and type-specific payload. Free-text prompt messaging between
-    agents is an anti-pattern — it cannot be validated, monitored, or audited with reliable semantics.
+    agents is an anti-pattern; it cannot be validated, monitored, or audited with reliable semantics.
 
     '
   maps_to_sfr:
@@ -157,10 +157,10 @@ confidence: high
 review_status: generated_draft
 review_notes: 'Most of this is canonical distributed-systems engineering (heartbeat, two-phase shutdown,
   supervisor pattern) applied to agent coordination. Framework-specific sharpening: the insistence on
-  typed primitives rather than natural-language coordination — this is a common shortcut in early multi-agent
+  typed primitives rather than natural-language coordination, which is a common shortcut in early multi-agent
   LLM systems and worth calling out as anti-pattern. Suspected cross-suite dependency: D3 Security (conflict-detector
-  overlaps with kill-switch invocation); I2 Deception (a deceptive agent could emit false ShutdownAcks
-  — supervisors must verify terminal state, not trust ack alone). Note for idx13 consolidation: liveness/heartbeat
+  overlaps with kill-switch invocation); I2 Deception (a deceptive agent could emit false ShutdownAcks;
+  supervisors must verify terminal state, not trust ack alone). Note for idx14 consolidation: liveness/heartbeat
   here is the substrate for detecting shutdown-resistance.
 
   '

@@ -19,7 +19,7 @@ the next time the maintainer runs the release sync (`scripts/sync-to-public.sh`)
 
 ## Don't hand-edit generated content
 
-- `saferagenticai_mcp/_data/` — the framework corpus (238 implementation patterns,
+- `saferagenticai_mcp/_data/` — the framework corpus (241 implementation patterns,
   15 operational heuristics, canonical criteria) is generated from the Safer Agentic
   AI framework upstream. Editing the YAML here changes nothing durable.
 

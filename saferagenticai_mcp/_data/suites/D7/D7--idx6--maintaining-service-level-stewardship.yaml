@@ -6,7 +6,7 @@ subgoal_title: Maintaining Service Level Stewardship
 content_type: process
 summary: 'Stewardship is the organizational discipline that keeps a deployed AAI system maintained, patched,
   monitored, and evolved without arbitrary erosion of user protections. The framework flags a particular
-  gap: in open-source or federated deployments, duty-holder identity may be unclear — this subgoal asks
+  gap: in open-source or federated deployments, duty-holder identity may be unclear; this subgoal asks
   for it to be made clear and honored. The pattern is process-heavy: maintenance calendar, risk intake,
   monitoring loop, standards alignment, and transparent stakeholder communication.
 
@@ -107,7 +107,7 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Same as I — the input shows these two evidence points duplicated; retain a single Maintenance
+  how_to_produce: 'Same as I: the input shows these two evidence points duplicated; retain a single Maintenance
     Record artifact that satisfies both. Note the duplication in the framework-level review for cleanup.
 
     '
@@ -119,7 +119,7 @@ evidence_production:
     '
 - evidence_numeral: IV
   how_to_produce: 'Monitoring logs + diagnostic reports showing deviation detection and response. Link
-    to D7.1 (Oversight and Awareness) — stewardship consumes D7.1''s telemetry.
+    to D7.1 (Oversight and Awareness); stewardship consumes D7.1''s telemetry.
 
     '
 - evidence_numeral: V
@@ -136,11 +136,11 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'The subgoal description flags an unusual consideration: open-source / federated deployments
-  where "nominal duty holders may be unclear." Added an explicit Duty-Holder Charter as a process element
+  where "it may be unclear who the nominal duty holder is." Added an explicit Duty-Holder Charter as a process element
   because this is a live problem (LLM fine-tunes forked downstream, agent frameworks maintained as weekends-hobby
   projects, etc). A stronger framework-specific handle would be a license-level or manifest-level declaration
   of maintenance commitment; the community has no stable convention here yet. Input evidence II is a verbatim
-  duplicate of evidence I — flagged. Cross-suite: D7.1 (monitoring feeds stewardship), D7.3 (compliance
+  duplicate of evidence I; flagged. Cross-suite: D7.1 (monitoring feeds stewardship), D7.3 (compliance
   standards alignment), D8 (end-of-life when stewardship is discontinued), I7 (ecosystem stewardship obligations
   beyond the single org).
 
@@ -152,3 +152,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D7.2-culture-of-safety
+cross_references:
+- D7::idx1::oversight-and-awareness-of-safe-system-p
+- D7::idx0::achieving-and-sustaining-a-safe-system-p
+- D8::idx4::operational-safety-and-state-management

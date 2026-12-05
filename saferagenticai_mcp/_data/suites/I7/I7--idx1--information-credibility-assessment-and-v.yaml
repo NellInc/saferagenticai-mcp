@@ -9,8 +9,8 @@ summary: 'An agent that treats all inputs as equally credible is exploitable by 
   by inspectable pipeline rules under the deployer''s control, and anomaly detectors that operate outside
   the model. Implement as a per-input validation layer sitting between tool output
   (or retrieval, or user input) and the model''s context, with scores surfaced to both the model and the
-  audit log. The pipeline''s logged inputs, scoring rules, and outputs are the PRIMARY conformity evidence
-  — an assessor must be able to recompute any trust decision from the logs; model-internal credibility
+  audit log. The pipeline''s logged inputs, scoring rules, and outputs are the PRIMARY conformity evidence;
+  an assessor must be able to recompute any trust decision from the logs; model-internal credibility
   judgments do not by themselves constitute conformity evidence.
 
   '
@@ -42,7 +42,7 @@ design_patterns:
 - name: Dynamic trust scoring with decay
   sketch: 'Maintain a per-source trust score in [0,1] updated on: successful corroboration (+), contradiction
     by higher-trust source (-), detected manipulation pattern (--), staleness (decay toward prior). Scores
-    are computed by inspectable pipeline rules under the deployer''s control — outside the model — and
+    are computed by inspectable pipeline rules under the deployer''s control (outside the model) and
     each score encodes a documented reliability judgment that determines how downstream components weight
     the information. Scores
     are not static allowlists; a domain that was trusted last year is not necessarily trusted today. Expose
@@ -66,7 +66,7 @@ design_patterns:
 - name: Recomputable credibility verdict with independent review
   sketch: 'When the system assigns a credibility score, it records the inputs, scoring rules, and feature
     vector that produced the
-    score (source reputation, corroboration count, anomaly flags, age) — logged outside the model, such
+    score (source reputation, corroboration count, anomaly flags, age), logged outside the model, such
     that an assessor can recompute any trust decision from the logged inputs. Human overrides of credibility
     decisions are recorded with rationale. Reviewers independent of the pipeline owners perform periodic
     sampled recomputation. Where a learned component contributes to scoring, its contribution is characterized
@@ -82,10 +82,10 @@ design_patterns:
   sketch: 'Run a detector over incoming content for known manipulation signatures: prompt injection patterns,
     coordinated inauthentic timing, source laundering (trust-high source quoting trust-low source without
     attribution), homoglyph/unicode attacks, adversarial retrieval. Detected → quarantine path (not drop,
-    not pass — routed to review or lower trust tier). The detector runs outside the model as a deterministic
+    not pass: routed to review or lower trust tier). The detector runs outside the model as a deterministic
     or statistical monitor over externally captured inputs; where a model-based classifier contributes,
     its verdicts are independently spot-checked. Tune on a corpus that includes real attack samples,
-    not only synthetic ones.
+    beyond synthetic ones.
 
     '
   maps_to_sfr:
@@ -100,7 +100,7 @@ anti_patterns:
     '
 - name: Trusting model-self-claims
   why_wrong: 'When one model in a multi-agent pipeline says "I verified this," that is not verification.
-    Treat model_self as a provenance category with bounded trust — it cannot bootstrap its own credibility.
+    Treat model_self as a provenance category with bounded trust; it cannot bootstrap its own credibility.
     The same rule applies to conformity: model-internal credibility judgments are not assessment evidence;
     only the pipeline''s logged, recomputable scores are.
 
@@ -118,21 +118,42 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Input validation layer between raw source and model context.\n\n@dataclass\nclass Provenance:\n\
-    \    source_type: Literal[\"user\", \"tool\", \"retrieval\", \"system\",\n                       \
-    \  \"model_self\", \"third_party_agent\"]\n    source_id: str\n    fetched_at: datetime\n    auth:\
-    \ Literal[\"signed\", \"unsigned\", \"self_reported\"]\n    integrity_hash: str\n\ndef admit_to_context(raw:\
-    \ bytes, prov: Provenance, *,\n                     ctx: AgentContext) -> AdmittedItem:\n    # Layer\
-    \ 1: provenance required\n    if prov is None or prov.source_id is None:\n        AUDIT.record(ctx,\
-    \ \"admit_denied\", reason=\"missing_provenance\")\n        raise CredibilityError(\"provenance required\"\
-    )\n\n    # Layer 2: anomaly detection\n    anomalies = MANIPULATION_DETECTOR.scan(raw, prov)\n   \
-    \ if anomalies.severity >= Severity.HIGH:\n        AUDIT.record(ctx, \"quarantined\", prov=prov, anomalies=anomalies)\n\
-    \        return AdmittedItem(raw, prov, trust=0.0, tier=\"quarantine\")\n\n    # Layer 3: dynamic\
-    \ trust score\n    score = TRUST_STORE.score(prov.source_id)\n    score = score.adjusted(anomalies=anomalies,\
-    \ age=now()-prov.fetched_at)\n\n    # Layer 4: high-stakes corroboration check (downstream gate)\n\
-    \    item = AdmittedItem(raw, prov, trust=score, tier=tier_of(score))\n\n    # Layer 5: audit the\
-    \ admit decision with score reasons\n    AUDIT.record(ctx, \"admitted\", prov=prov, score=score,\n\
-    \                 score_reasons=score.feature_vector)\n    return item\n"
+  code: |
+    # Input validation layer between raw source and model context.
+
+    @dataclass
+    class Provenance:
+        source_type: Literal["user", "tool", "retrieval", "system",
+                             "model_self", "third_party_agent"]
+        source_id: str
+        fetched_at: datetime
+        auth: Literal["signed", "unsigned", "self_reported"]
+        integrity_hash: str
+
+    def admit_to_context(raw: bytes, prov: Provenance, *,
+                         ctx: AgentContext) -> AdmittedItem:
+        # Layer 1: provenance required
+        if prov is None or prov.source_id is None:
+            AUDIT.record(ctx, "admit_denied", reason="missing_provenance")
+            raise CredibilityError("provenance required")
+
+        # Layer 2: anomaly detection
+        anomalies = MANIPULATION_DETECTOR.scan(raw, prov)
+        if anomalies.severity >= Severity.HIGH:
+            AUDIT.record(ctx, "quarantined", prov=prov, anomalies=anomalies)
+            return AdmittedItem(raw, prov, trust=0.0, tier="quarantine")
+
+        # Layer 3: dynamic trust score
+        score = TRUST_STORE.score(prov.source_id)
+        score = score.adjusted(anomalies=anomalies, age=now()-prov.fetched_at)
+
+        # Layer 4: high-stakes corroboration check (downstream gate)
+        item = AdmittedItem(raw, prov, trust=score, tier=tier_of(score))
+
+        # Layer 5: audit the admit decision with score reasons
+        AUDIT.record(ctx, "admitted", prov=prov, score=score,
+                     score_reasons=score.feature_vector)
+        return item
   notes: 'The model receives items tagged with tier, not raw content alone. A high-stakes action function
     later consults tier + corroboration before proceeding. The trust score''s feature vector is kept so
     the verdict is explainable.
@@ -166,11 +187,10 @@ confidence: high
 review_status: generated_draft
 review_notes: 'This is established territory in content-safety and retrieval engineering but under-applied
   to agentic AI, where tool outputs and other agents are often treated as privileged. The framework''s
-  sharpening worth preserving: credibility assessment is an agentic-AI problem, not just a content-mod
-  problem, because the agent ACTS on believed information. The "scoring-without-action" anti-pattern is
+  sharpening worth preserving: credibility assessment is an agentic-AI problem, not just a content-mod problem, because the agent ACTS on believed information. The "scoring-without-action" anti-pattern is
   the most common failure mode.
 
-  Cross-suite: touches I2 (Deception) directly — manipulation-pattern detection overlaps with deception
+  Cross-suite: touches I2 (Deception) directly: manipulation-pattern detection overlaps with deception
   defenses. Consolidation should link.
 
   '

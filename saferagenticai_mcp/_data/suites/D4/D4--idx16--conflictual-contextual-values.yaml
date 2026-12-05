@@ -7,8 +7,8 @@ content_type: process
 summary: 'When a stakeholder''s values conflict with the operating context (another stakeholder''s values,
   the deployment environment''s norms, or the org''s Floor), the system cannot silently pick a winner.
   The framework asks for stakeholder value positions maintained in structured registries so runtime conflict
-  detection operates on declared positions — deterministic comparison of declared user preference records
-  against machine-readable context policy sets, with detections logged — rather than the model inferring
+  detection operates on declared positions (deterministic comparison of declared user preference records
+  against machine-readable context policy sets, with detections logged) rather than the model inferring
   positions in flight; a resolution pathway (negotiation or scaffold-enforced controlled disengagement);
   and durable records of how conflicts were handled. The code side is real but subordinate: the harder
   work is the human-in-the-loop escalation runbook and the policy that determines when to negotiate, when
@@ -96,12 +96,12 @@ evidence_production:
     thresholds, and labeled evaluation data. Conflicts inferred from free-form interaction may supplement
     but do not by themselves demonstrate conformity. Resolution side: tiered runbook (tier-1 in-session
     disambiguation; tier-2 operator involvement; tier-3 Ethics Board review; tier-4 controlled disengagement
-    enforced by the deployment scaffold — session termination or task refusal routing, not a prompt-level
+    enforced by the deployment scaffold: session termination or task refusal routing, not a prompt-level
     request to stop), with SLAs per tier. Drill reports evidence operability of the runbook.
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Conflict register: append-only log with per-case entries — detection signal, classification,
+  how_to_produce: 'Conflict register: append-only log with per-case entries: detection signal, classification,
     tier reached, parties notified, resolution (negotiated outcome, disengagement, or policy change adopted),
     timing, value-modification adopted if any. Monthly aggregation surfaces patterns; quarterly Ethics
     Board review considers whether recurring conflicts indicate Codex revision is warranted.
@@ -110,12 +110,12 @@ evidence_production:
 confidence: medium
 review_status: generated_draft
 review_notes: 'Content-type decision: process rather than code-applicable. The detection layer is code
-  (and is patterned briefly here), but the core of the subgoal — SFR-c''s "negotiation or controlled disengagement"
-  — is an escalation runbook with named resolver roles, time-bounded steps, and Ethics Board involvement
-  for Floor- adjacent cases. That is a process artifact.
+  (and is patterned briefly here), but the core of the subgoal (SFR-c''s "negotiation or controlled disengagement")
+  is an escalation runbook with named resolver roles, time-bounded steps, and Ethics Board involvement
+  for Floor-adjacent cases. That is a process artifact.
 
   Honest caveat: "negotiation" between a user and an agent is novel terrain. The pattern assumes human
-  operators are the resolvers in material cases — the agent does not autonomously negotiate away values.
+  operators are the resolvers in material cases: the agent does not autonomously negotiate away values.
   Orgs piloting more autonomous negotiation should flag this as out-of-pattern and add their own safeguards.
 
   Floor-adjacency rule: conflicts that implicate a D4.6 Floor value skip tiers and go directly to Ethics
@@ -123,7 +123,7 @@ review_notes: 'Content-type decision: process rather than code-applicable. The d
   of Floor values through many small "negotiated" exceptions.
 
   Cross-suite (for consolidation): D4.3 (individual-vs-community) for scope-specific conflicts; D4.6 Universal
-  Moral Foundations for Floor interaction; D4.15 (provider-vs-consumer imbalance) is a special case of
+  Moral Foundations for Floor interaction; D4_9 (provider-vs-consumer imbalance) is a special case of
   the broader conflict pattern; I2 Deception if a conflict reveals manipulated framing. D9 Governance
   for Ethics Board authority.
 

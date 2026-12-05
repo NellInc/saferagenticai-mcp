@@ -7,8 +7,8 @@ content_type: code-applicable
 
 summary: >
   Stakeholders cannot oversee what they cannot see. This subgoal requires a
-  queryable, live view of every goal the agent is pursuing — primary,
-  instrumental, and emergent — plus a durable history of how that portfolio
+  queryable, live view of every goal the agent is pursuing (primary,
+  instrumental, and emergent) plus a durable history of how that portfolio
   evolved. Treat the goal tree as first-class application state with its own
   schema, its own persistence, and its own read API, not as prompt-buried
   narrative the model may or may not re-derive.
@@ -55,7 +55,7 @@ design_patterns:
       correlation_id}`. Retention ≥ the organization's incident-investigation
       window. Historical queries reconstruct goal state at any point in time.
     maps_to_sfr: [b]
-    when_to_use: Whenever goals can change after creation — i.e., always.
+    when_to_use: Whenever goals can change after creation, which is always.
 
   - name: Stakeholder-tiered views
     sketch: >
@@ -72,14 +72,14 @@ anti_patterns:
   - name: Goal tree lives only in the model's context window
     why_wrong: >
       If the "goals" are whatever the LLM last said they were, there is no
-      transparency — there is a narrative. The framework expects a
+      transparency; there is a narrative. The framework expects a
       stakeholder-queryable artifact independent of inference state.
 
   - name: Logging prompts instead of goals
     why_wrong: >
       Prompt logs conflate instructions, reasoning, and outputs. Evidence II
       asks for goal history with "completion status, causal relationships,
-      and decision pathways" — that requires structured goal events, not a
+      and decision pathways"; that requires structured goal events, not a
       haystack of transcripts.
 
   - name: Mutable history
@@ -124,7 +124,7 @@ code_shape:
         return PLANNER.select(active_goals)
   notes: >
     Key invariant: no code path mutates agent objectives except through
-    GoalStore. Enforce via lint or runtime check — if the planner can set
+    GoalStore. Enforce via lint or runtime check; if the planner can set
     its own goals in scratchpad, SFR-a is unverifiable.
 
 evidence_production:
@@ -150,7 +150,7 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: >
-  Standard pattern — explicit goal state plus append-only event log is
+  Standard pattern: explicit goal state plus append-only event log is
   well-established. The SFR-specific sharpening is "instrumental goals
   developed during operation" (SFR-a): this is what distinguishes agentic
   systems from workflow systems and what the pattern must enforce. The

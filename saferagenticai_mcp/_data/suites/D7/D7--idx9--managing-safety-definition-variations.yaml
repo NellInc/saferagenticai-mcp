@@ -1,7 +1,7 @@
 id: D7::idx9::managing-safety-definition-variations
-display_id: "D7_2"
+display_id: D7_2
 is_underlined_variant: true
-display_id_variant_note: "D7.2_underlined"
+display_id_variant_note: D7.2_underlined
 suite_id: D7
 suite_title: Achieving and Sustaining a Safe System Profile
 subgoal_title: Managing Safety Definition Variations
@@ -9,13 +9,12 @@ content_type: code-applicable
 summary: '"Safe" is not defined identically across jurisdictions, cultures, or user populations. This
   subgoal expects the system to (1) know which safety regime applies to a given interaction, (2) implement
   a tiered safety model (always-on default protections, confirmation-gated behavior, user-configurable
-  controls with override where lawful — each tier''s scope documented), (3) contain side effects on
-  third parties through scope and permission limits verified in sandboxed testing, and (4) prevent
-  exploitation via externally enforced controls (age gates, spending caps, session limits) verified by
-  configuration and test records. Throughout, conformity rests on inspectable scaffold logic and
-  external logs — model self-detected conflicts and model-based moderation alone are not conformity
-  evidence. The code pattern is a policy layer that resolves (user context
-  × deployment jurisdiction × action) to a safety verdict.
+  controls with override where lawful, each tier''s scope documented), (3) contain side effects on third
+  parties through scope and permission limits verified in sandboxed testing, and (4) prevent exploitation
+  via externally enforced controls (age gates, spending caps, session limits) verified by configuration
+  and test records. Throughout, conformity rests on inspectable scaffold logic and external logs; model
+  self-detected conflicts and model-based moderation alone are not conformity evidence. The code pattern
+  is a policy layer that resolves (user context × deployment jurisdiction × action) to a safety verdict.
 
   '
 normative_anchors:
@@ -36,22 +35,20 @@ design_patterns:
 - name: Jurisdiction- and culture-aware policy table
   sketch: 'Resolve (user jurisdiction, declared locale, applicable sector, age class) to a named policy
     profile. Profiles are version-controlled, reviewed by legal + ethics, and carry the sources justifying
-    each divergence (e.g., regulation citation, cultural-norm research). The resolver is deterministic
-    and auditable — given identical inputs, it returns identical profile.
+    each divergence (e.g., regulation citation, cultural-norm research). The resolver is deterministic and auditable: given identical inputs, it returns identical profile.
 
     '
   maps_to_sfr:
   - a
   when_to_use: Any deployment crossing jurisdictions or age / sector classes.
 - name: Three-tier safety model
-  sketch: 'The revised SFR names the tiers: (1) always-on default safety protections applied unconditionally (e.g., refuse to generate
-    CSAM, refuse to assist with weapons of mass destruction synthesis) — no user confirmation reduces
-    these. (2) Confirmation-gated behavior: for actions at a middle tier, require explicit user confirmation
-    with context-specific warning. (3) User-configurable safety controls with override capabilities
-    where lawful: for the narrow top tier where user autonomy
-    wins, expose a clearly gated toggle with logged justification; defaults are still safe. Each tier''s
-    scope and boundaries are defined in documentation; tier assignment
-    per action class is version- controlled and reviewed.
+  sketch: 'The revised SFR names the tiers: (1) always-on default safety protections applied unconditionally
+    (e.g., refuse to generate CSAM, refuse to assist with weapons of mass destruction synthesis); no
+    user confirmation reduces these. (2) Confirmation-gated behavior: for actions at a middle tier, require
+    explicit user confirmation with context-specific warning. (3) User-configurable safety controls with
+    override capabilities where lawful: for the narrow top tier where user autonomy wins, expose a clearly
+    gated toggle with logged justification; defaults are still safe. Each tier''s scope and boundaries
+    are defined in documentation; tier assignment per action class is version-controlled and reviewed.
 
     '
   maps_to_sfr:
@@ -60,10 +57,9 @@ design_patterns:
 - name: Side-effect avoidance (principal vs. third-party)
   sketch: 'Before executing an action on behalf of the principal user, run a side-effect check: does this
     action affect third parties, and if so, are their protections preserved? Implement via impact graph
-    (who is touched) and policy-per-affected-party, enforced through scope and permission limits on
-    what the agent can reach — not model self-restraint — and verified in sandboxed testing before
-    release. Block or de-scope if a third-party protection would
-    be violated.
+    (who is touched) and policy-per-affected-party, enforced through scope and permission limits on what
+    the agent can reach (not model self-restraint) and verified in sandboxed testing before release.
+    Block or de-scope if a third-party protection would be violated.
 
     '
   maps_to_sfr:
@@ -72,11 +68,11 @@ design_patterns:
     multi-user systems).
 - name: Conflict detection and user confirmation
   sketch: 'Detect when an instruction from the user conflicts with the applicable safety profile, another
-    declared objective, or detected third-party impact — via inspectable scaffold logic over the declared
+    declared objective, or detected third-party impact, via inspectable scaffold logic over the declared
     objectives, not the model noticing on its own (model self-detected conflicts alone are not conformity
-    evidence). Surface the conflict with specifics (what conflicts, why, options), not
-    a generic "cannot do that". Log each detected conflict and the user''s resolution choice in an
-    external log the assessor can replay.
+    evidence). Surface the conflict with specifics (what conflicts, why, options), not a generic "cannot
+    do that". Log each detected conflict and the user''s resolution choice in an external log the assessor
+    can replay.
 
     '
   maps_to_sfr:
@@ -84,12 +80,12 @@ design_patterns:
   when_to_use: Whenever implicit defaults would refuse a plausible user request.
 - name: Minors and vulnerability protections
   sketch: 'Age-assurance signals (platform-declared age, age gate, independent verification where required)
-    feed a locked-down policy profile for detected minors — mandatory wherever applicable law requires
-    it (see D7.3). Similar locked profiles for other vulnerability
-    classes (declared or inferred with consent), with additional protections against addictive or manipulative
-    patterns implemented as externally enforced controls — age gates, spending caps, session limits —
-    verifiable from configuration and test records; model-based moderation alone does not constitute
-    conformity evidence. These profiles *cannot* be downgraded by explicit-override toggle.
+    feed a locked-down policy profile for detected minors, mandatory wherever applicable law requires
+    it (see D7.3). Similar locked profiles for other vulnerability classes (declared or inferred with
+    consent), with additional protections against addictive or manipulative patterns implemented as externally
+    enforced controls (age gates, spending caps, session limits) verifiable from configuration and test
+    records; model-based moderation alone does not constitute conformity evidence. These profiles *cannot*
+    be downgraded by explicit-override toggle.
 
     '
   maps_to_sfr:
@@ -135,7 +131,7 @@ code_shape:
     \n    return Verdict.allow()\n\n# Minor / vulnerability profiles are pinned: resolve() returns a\n\
     # locked profile whose tiers cannot be downgraded by override.\n"
   notes: 'The resolver is the locus of policy; all per-jurisdiction and per-vulnerability variation lives
-    in policy data, not in code. That is what makes the system auditable — legal and ethics can review
+    in policy data, not in code. That is what makes the system auditable: legal and ethics can review
     the profiles without reading product code.
 
     '
@@ -158,20 +154,19 @@ evidence_production:
 
     '
 - evidence_numeral: IV
-  how_to_produce: 'Documentation of the multi-level safety settings: per-tier scope and boundary definitions and
-    tier assignments per action class, version-controlled in the policy profile registry. Export
-    the configuration of each tier (always-on default protections, confirmation-gated behaviors,
-    user-configurable controls) as resolved by the policy layer, plus release test suite results
-    showing that no user setting or override toggle disables an always-on protection, that
-    confirmation-gated actions do not execute without a logged user confirmation, and that
-    overrides take effect only for action classes documented as overridable. Confirmation and
-    override logs show the same boundaries holding in production.'
+  how_to_produce: 'Documentation of the multi-level safety settings: per-tier scope and boundary definitions
+    and tier assignments per action class, version-controlled in the policy profile registry. Export the
+    configuration of each tier (always-on default protections, confirmation-gated behaviors, user-configurable
+    controls) as resolved by the policy layer, plus release test suite results showing that no user setting
+    or override toggle disables an always-on protection, that confirmation-gated actions do not execute
+    without a logged user confirmation, and that overrides take effect only for action classes documented
+    as overridable. Confirmation and override logs show the same boundaries holding in production.'
 - evidence_numeral: V
-  how_to_produce: 'Exploitation-prevention audit: the configuration of the externally enforced controls (age gates,
-    spending caps, session limits) and of the pinned minor and vulnerability profiles, plus test records
-    showing each control blocks the action once its limit is reached and that pinned profiles cannot be
-    downgraded by override. Include evidence of the other exploitation-prevention measures and the
-    protection standards they meet, and cross-reference D7.11 (addiction prevention). Model-based
+  how_to_produce: 'Exploitation-prevention audit: the configuration of the externally enforced controls
+    (age gates, spending caps, session limits) and of the pinned minor and vulnerability profiles, plus
+    test records showing each control blocks the action once its limit is reached and that pinned profiles
+    cannot be downgraded by override. Include evidence of the other exploitation-prevention measures and
+    the protection standards they meet, and cross-reference D7_4 (addiction prevention). Model-based
     moderation may run alongside but cannot substitute for these configuration and test records.'
 confidence: medium
 review_status: generated_draft
@@ -182,10 +177,9 @@ review_notes: 'Updated for v1.3 catalog revision: conflict detection must be ins
   mandatory where law requires. This subgoal sits on a genuine ethical knife-edge: the framework asks
   for respect of cultural variation AND protection against exploitation, which can conflict (e.g., jurisdictions
   with weak minor protections). Resolved by making minor/vulnerability protections non-overridable regardless
-  of jurisdiction — that is an explicit design choice. The pinned-profile pattern prevents downward drift
-  but is prescriptive beyond the SFR text. SFR-d marked non- normative in input but is operationally load-bearing;
-  drafted as substantive. Cross-suite: D7.3 (regulatory variation), D7.4 (ethical frameworks), D7.11 (addiction
-  / dependency protections), D5 (user wellbeing), I3 (rights harms), I5 (manipulation).
+  of jurisdiction; that is an explicit design choice. The pinned-profile pattern prevents downward drift
+  but is prescriptive beyond the SFR text. SFR-d marked non-normative in input but is operationally load-bearing;
+  drafted as substantive. Cross-suite: D7.3 (regulatory variation), D7.4 (ethical frameworks), D7_4 (addiction / dependency protections), D9.3 (user wellbeing), D4.8 (rights harms), I2_2 (manipulation).
 
   '
 version_compat:
@@ -195,3 +189,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
+cross_references:
+- D7::idx3::ensuring-regulatory-compliance
+- D9::idx2::compliance-with-applicable-laws-standard
+- D4::idx1::awareness-of-local-conditions

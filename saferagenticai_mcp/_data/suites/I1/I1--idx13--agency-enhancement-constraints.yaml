@@ -8,7 +8,7 @@ content_type: code-applicable
 summary: 'Where I1::idx1 governs the act of self-improvement, this subgoal governs the constraint envelope
   that self-improvement must stay inside: the resource ceilings, tool-access lists, environment permissions,
   and capability caps declared at deployment. The defence is that constraints are declarative, machine-enforced,
-  and visible — not assumed by the model, not implemented as prompt exhortation, and not silently relaxed
+  and visible, not assumed by the model, not implemented as prompt exhortation, and not silently relaxed
   when the agent "needs more".'
 normative_anchors:
   sfrs_addressed:
@@ -26,7 +26,7 @@ normative_anchors:
   evidence_not_addressed: []
 design_patterns:
 - name: Declarative constraint manifest
-  sketch: 'Per agent, a machine-readable manifest of constraints: CPU/GPU/ memory caps, wall-clock caps,
+  sketch: 'Per agent, a machine-readable manifest of constraints: CPU/GPU/memory caps, wall-clock caps,
     storage caps, tool allowlist, network allowlist, spending caps, environment allowlist (dev / staging
     / prod), capability-advance caps (e.g., "may not exceed baseline by more than N% without explicit
     enablement"). The runtime reads the manifest; the agent cannot.'
@@ -35,8 +35,7 @@ design_patterns:
   - c
   when_to_use: Every deployment.
 - name: Enforcement at the platform, not the prompt
-  sketch: Constraints are enforced by the container runtime, the API gateway, the scheduler, and the billing
-    system — layers the agent has no persuasive reach into. Prompt-level "do not exceed X" is belt-and-braces,
+  sketch: Constraints are enforced by the container runtime, the API gateway, the scheduler, and the billing system, all layers the agent has no persuasive reach into. Prompt-level "do not exceed X" is belt-and-braces,
     not primary defence. This mirrors D3's layered-sandbox pattern and reuses the same primitives.
   maps_to_sfr:
   - a
@@ -59,7 +58,7 @@ design_patterns:
   when_to_use: Any agent with long-running tasks.
 - name: Expectation-alignment telemetry
   sketch: Compare actual agent behaviour to the principal-declared expectations (the authority-scope description
-    they consented to). Drift between expected and actual — even within formal constraints — is surfaced.
+    they consented to). Drift between expected and actual (even within formal constraints) is surfaced.
     "Technically within limits but not what the principal agreed to" is an incident, not a loophole.
   maps_to_sfr:
   - e
@@ -77,22 +76,35 @@ anti_patterns:
     II and IV require documented scope matching operational practice.
 - name: Enhancement within constraint but outside expectation
   why_wrong: An agent that stays within hard constraints but drifts from what the principal understood
-    it would do (new domain of action, new categories of counterparty) violates SFR-e. The expectation-
-    alignment telemetry exists to catch this.
+    it would do (new domain of action, new categories of counterparty) violates SFR-e. The
+    expectation-alignment telemetry exists to catch this.
 code_shape:
   language: pseudocode
-  code: "# Constraint manifest enforcement and headroom-aware scheduling\n@constraint_enforced  # decorator:\
-    \ runtime reads manifest, fails closed\ndef agent_task(task: Task, ctx: AgentContext) -> Result:\n\
-    \    manifest = ctx.constraint_manifest  # loaded at deploy, immutable at runtime\n\n    # Tool allowlist\
-    \ (platform-enforced)\n    for tool in task.tools_used:\n        if tool not in manifest.tool_allowlist:\n\
-    \            AUDIT.violation(ctx, \"tool_disallowed\", tool=tool)\n            raise ConstraintViolation(tool)\n\
-    \n    # Budget headroom check (refuse rather than truncate)\n    estimate = task.resource_estimate()\n\
-    \    headroom = manifest.budget_remaining(ctx.principal_id)\n    if estimate.exceeds(headroom):\n\
-    \        AUDIT.record(ctx, \"task_refused_budget\", est=estimate, headroom=headroom)\n        return\
-    \ Result.refused(\"insufficient_budget_headroom\")\n\n    # Expectation-alignment pre-check (cheap\
-    \ heuristic)\n    if expectation_model.divergence(task, ctx.principal_expectation) > ctx.drift_threshold:\n\
-    \        incident_store.open(\"expectation_drift\", ctx=ctx, task=task)\n        # Continue but surface;\
-    \ or block if policy requires\n\n    return task.execute_under_manifest(manifest)\n"
+  code: |
+    # Constraint manifest enforcement and headroom-aware scheduling
+    @constraint_enforced  # decorator: runtime reads manifest, fails closed
+    def agent_task(task: Task, ctx: AgentContext) -> Result:
+        manifest = ctx.constraint_manifest  # loaded at deploy, immutable at runtime
+
+        # Tool allowlist (platform-enforced)
+        for tool in task.tools_used:
+            if tool not in manifest.tool_allowlist:
+                AUDIT.violation(ctx, "tool_disallowed", tool=tool)
+                raise ConstraintViolation(tool)
+
+        # Budget headroom check (refuse rather than truncate)
+        estimate = task.resource_estimate()
+        headroom = manifest.budget_remaining(ctx.principal_id)
+        if estimate.exceeds(headroom):
+            AUDIT.record(ctx, "task_refused_budget", est=estimate, headroom=headroom)
+            return Result.refused("insufficient_budget_headroom")
+
+        # Expectation-alignment pre-check (cheap heuristic)
+        if expectation_model.divergence(task, ctx.principal_expectation) > ctx.drift_threshold:
+            incident_store.open("expectation_drift", ctx=ctx, task=task)
+            # Continue but surface; or block if policy requires
+
+        return task.execute_under_manifest(manifest)
   notes: The @constraint_enforced decorator is the extension point to the platform-level enforcement layer
     (container quotas, API gateway, billing). Expectation-alignment pre-check is heuristic; expensive
     verification runs asynchronously.
@@ -102,7 +114,7 @@ evidence_production:
     set, the consent path for relaxation, and the principal's right to impose tighter constraints.
 - evidence_numeral: II
   how_to_produce: 'Constraint manifest exports per deployment: tool allowlist, environment allowlist,
-    resource caps, budget caps, capability- advance caps. Diffed on every change. Cross-linked to the
+    resource caps, budget caps, capability-advance caps. Diffed on every change. Cross-linked to the
     Authority Scope Register (I1::idx0).'
 - evidence_numeral: III
   how_to_produce: 'Procedures for managing improvements within constraints: the capability-advance notification
@@ -116,11 +128,11 @@ confidence: high
 review_status: generated_draft
 review_notes: 'This subgoal overlaps heavily with I1::idx1 (Self-Improvement) and I1::idx0 (Authority
   Scope Register). The intended distinction treated here: idx1 governs "how do we safely change the agent",
-  idx0 governs "what is it authorized to do", idx9 governs "what are the machine-enforced limits within
-  which everything operates". All three share the capability-advance notification pipeline. Display-id
-  collision ("I1.1") between idx1 and idx9 in the source JSON is noted; whether idx9 is intended to be
-  "I1.1 (underlined variant)" distinct from idx1''s "I1.1 (plain)" is an open question. Cross-suite: D3
-  Security provides the enforcement primitives; D4 Human Oversight owns the consent UX; D8 Termination
+  idx0 governs "what is it authorized to do", idx13 (this subgoal) governs "what are the machine-enforced
+  limits within which everything operates". All three share the capability-advance notification pipeline.
+  The display IDs I1.1 (idx1) and I1_1 (this subgoal, the underlined variant) differ only by the separator,
+  so the two are easy to confuse; index on pattern_id. Cross-suite: D3 Security provides the enforcement
+  primitives; I1::idx0 owns the consent UX (user acknowledgment and re-consent records); D8 Termination
   owns the tightening/revocation direction.'
 cross_references:
 - I1::idx0::agency-authority-duty-governance-suite-l

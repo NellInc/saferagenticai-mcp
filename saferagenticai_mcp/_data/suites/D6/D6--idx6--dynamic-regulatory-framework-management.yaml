@@ -5,8 +5,8 @@ suite_title: Understanding and Controlling the Context
 subgoal_title: Dynamic Regulatory Framework Management
 content_type: governance
 summary: 'Regulation is a moving target across dozens of jurisdictions; this subgoal asks the organization
-  to treat it as an operational input with its own pipeline — ingestion, interpretation, embedding, deprecation
-  — rather than waiting for counsel to phone when a violation notice arrives. The core artifact is a queryable
+  to treat it as an operational input with its own pipeline (ingestion, interpretation, embedding, deprecation)
+  rather than waiting for counsel to phone when a violation notice arrives. The core artifact is a queryable
   regulatory knowledge base with change-tracking, owners, and demonstrated throughput. "Cross-jurisdictional"
   and "local-to-international" are the hard parts: conflicts must be documented and resolved, not averaged.
 
@@ -63,7 +63,7 @@ policy_elements:
   - d
 - name: Privacy and Identity Principles Alignment
   description: 'The subgoal description emphasizes respecting privacy and identity-management principles.
-    The RKB tags privacy/identity- touching regulations explicitly (GDPR, CCPA/CPRA, PIPL, LGPD, ID-management
+    The RKB tags privacy/identity-touching regulations explicitly (GDPR, CCPA/CPRA, PIPL, LGPD, ID-management
     mandates) and binds them to a standing privacy policy owner (DPO where applicable).
 
     '
@@ -151,12 +151,11 @@ cross_references:
 - D6::idx9::management-of-access-and-usage-restricti
 confidence: high
 review_status: generated_draft
-review_notes: 'Heavy overlap with D9 governance and D6.3 (ownership); the distinguishing shape here is
-  dynamic — intake, change velocity, deprecation. Consolidation should decide whether this pattern is
+review_notes: 'Heavy overlap with D9 governance and D6.3 (ownership); the distinguishing shape here is dynamic: intake, change velocity, deprecation. Consolidation should decide whether this pattern is
   the "regulatory engine" feeding D6.3 and D9.2, or a standalone function (recommended as engine). The
   SLA numbers (10 business days intake, 90 days embedding) are framework-plausible defaults but should
   be tightened per jurisdiction (e.g., EU AI Act transition deadlines are sharper). Cross-suite: D9 (compliance),
-  I7 (engagement with international bodies), I3 (context degradation — obsolete rules applied are a context
+  I7 (engagement with international bodies), I3 (context degradation: obsolete rules applied are a context
   failure).
 
   '

@@ -52,8 +52,8 @@ policy_elements:
       Requires that systems deployed across culturally or normatively
       diverse populations support configurable value parameters rather
       than hard-coded universal values. Defines which values are
-      non-negotiable (human rights baseline) and which are context-
-      adaptable (cultural norms, local regulations, community
+      non-negotiable (human rights baseline) and which are
+      context-adaptable (cultural norms, local regulations, community
       preferences). Documents the boundary between the two and the
       governance process for moving items across it.
     owner: Product Ethics Lead with regional advisory input
@@ -90,8 +90,8 @@ org_roles:
     decides: >
       Approval of value framework modifications, resolution of value
       conflicts between stakeholder groups, classification of values
-      as non-negotiable vs context-adaptable, and review of anti-
-      lock-in compliance.
+      as non-negotiable vs context-adaptable, and review of
+      anti-lock-in compliance.
     escalates_to: Board of Directors for modifications affecting fundamental rights
 
   - role: Product Ethics Lead
@@ -171,7 +171,7 @@ review_notes: >
   This is a governance pattern because the core requirement is
   organizational process (who decides value changes, how stakeholders
   are consulted, how lock-in is prevented) rather than a technical
-  implementation. The "non-negotiable vs context- adaptable" boundary in
+  implementation. The "non-negotiable vs context-adaptable" boundary in
   the Value Pluralism Policy is the most contested design decision; it
   intersects with D4.6 (Universal Moral Foundations) and D4.4 (Cautious
   Norming). The reward hacking concern in the Reward Modification

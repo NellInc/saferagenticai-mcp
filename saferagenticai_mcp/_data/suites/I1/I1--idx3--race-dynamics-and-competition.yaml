@@ -4,8 +4,8 @@ suite_id: I1
 suite_title: Opaque Agency Capabilities & Advances
 subgoal_title: Race Dynamics and Competition
 content_type: governance
-summary: 'The harm is agents optimizing against peer agents — winning the auction, beating the deadline,
-  exhausting the shared resource — while their actual duty runs to their principal, not to the competition.
+summary: 'The harm is agents optimizing against peer agents (winning the auction, beating the deadline,
+  exhausting the shared resource) while their actual duty runs to their principal, not to the competition.
   The governance answer names the duties explicitly (loyalty, care, obedience, disclosure, confidentiality,
   accounting, good faith, conflict avoidance, legal compliance), maintains them as a duty-by-duty implementation
   matrix audited against recorded actions, disclosures, and accounting records, and identifies conflicts
@@ -32,8 +32,8 @@ policy_elements:
     compliance). Each duty has an operational definition for AAI use (e.g., "loyalty" forbids pursuing
     the agent's own preferences or a competing agent's objectives at the principal's expense; "good faith"
     forbids adversarial strategies that exploit counterparty error without disclosure). The charter is
-    maintained as a duty-by-duty implementation matrix — for each duty, the concrete control implementing
-    it — and audited against recorded actions, disclosures, and accounting records; the system's own certification
+    maintained as a duty-by-duty implementation matrix (for each duty, the concrete control implementing
+    it) and audited against recorded actions, disclosures, and accounting records; the system's own certification
     of dutifulness does not constitute conformity evidence. Agents are evaluated against the charter at
     each capability advance.
   maps_to_sfr:
@@ -50,7 +50,7 @@ policy_elements:
 - name: Deterministic Conflict Identification and Disclosure Protocol
   description: 'Conflict identification is deterministic, not model-judged: at engagement intake, an automated
     check runs against a registry of principals and existing engagements; a hit blocks the engagement and
-    logs it. The blocked-engagement log is the primary conformity evidence — in-operation conflict recognition
+    logs it. The blocked-engagement log is the primary conformity evidence; in-operation conflict recognition
     by the model alone does not constitute conformity evidence. For identified conflicts the protocol then
     requires: (1) disclosure to affected principals, (2) informed-consent capture or withdrawal from the
     conflicted engagement, (3) record in the Conflicts Register. Silent continuation is a violation regardless
@@ -60,7 +60,7 @@ policy_elements:
 - name: Competitive-Behaviour Review Cadence
   description: Quarterly review of agent behaviour logs for patterns that correlate with peer-agent interaction
     (spend spikes, bid-stacking, latency competitions, coordinated refusal). Reviewers are instructed
-    to evaluate against the Boundary Register, not just against win-rate. Findings feed the Violation
+    to evaluate against the Boundary Register rather than win-rate alone. Findings feed the Violation
     and Complaint Register (D9.2).
   maps_to_sfr:
   - b
@@ -68,7 +68,7 @@ policy_elements:
 - name: Race-Condition Circuit Breaker Policy
   description: When monitoring detects symptoms of race dynamics (rapid escalation with peer agents, runaway
     resource consumption, sub-second bid-counter-bid loops), an automated circuit breaker pauses the agent
-    and notifies the Agency Officer. Restart requires analysis and sign-off — "it was winning" is not
+    and notifies the Agency Officer. Restart requires analysis and sign-off; "it was winning" is not
     sufficient grounds.
   maps_to_sfr:
   - d
@@ -119,8 +119,8 @@ evidence_production:
     Red Team scenario outputs and circuit-breaker event logs as supporting records. Conflicts the model
     recognizes mid-operation may accompany but cannot substitute for the intake-check records.'
 - evidence_numeral: III
-  how_to_produce: 'Expanded compliance frameworks cross-linked to the Jurisdictional Compliance Matrix (D9.2) —
-    antitrust, market-manipulation, consumer-protection — with the Fiduciary Duties Charter''s
+  how_to_produce: 'Expanded compliance frameworks cross-linked to the Jurisdictional Compliance Matrix (D9.2)
+    (antitrust, market-manipulation, consumer-protection) with the Fiduciary Duties Charter''s
     duty-by-duty implementation matrix naming, for each of the nine duties, its legal authority and the
     control implementing it. Retain audit results that test each duty against sampled scaffold-recorded
     actions, disclosures to principals and accounting records, citing the records sampled, exceptions
@@ -131,7 +131,7 @@ review_status: generated_draft
 review_notes: 'Race dynamics in AAI markets are under-specified at the legal layer today; the nine duties
   listed in SFR-b are classical agency law translated to AAI without a settled case-law foundation. The
   "Boundary Register" formalization is this pattern''s best attempt to make the duties operational. Cross-suite:
-  I6 (Market Concentration) is the market-structure counterpart; this pattern handles intra- agent-interaction
+  I6 (Competitive Pressures; I6_3, Avoiding Monopolistic Practices) is the market-structure counterpart; this pattern handles intra-agent-interaction
   boundaries. D9.2 owns the regulatory mapping; this pattern feeds it. I2 (Deception) owns the prohibition
   on adversarial spoofing as a general matter; this pattern applies it in the competitive context specifically.
   SFRs c and d have overlap (conflict management vs competitive-behaviour regulation) that may need disentangling

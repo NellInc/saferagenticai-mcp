@@ -106,26 +106,25 @@ evidence_production:
 - evidence_numeral: II
   how_to_produce: 'Collect and retain feedback-survey results with enough structure to aggregate (tier,
     topic, specificity). Demonstrate interactive tools with usage statistics (sessions, task completion
-    rates). Document comprehension improvements with pre/post measures — not just "we updated the docs."
+    rates). Document comprehension improvements with pre/post measures rather than merely claiming "we updated the docs."
 
     '
 - evidence_numeral: III
   how_to_produce: 'Retain comprehension-study reports and case studies showing that a documentation change
     measurably improved reader understanding. Include cases where the first revision did not work and
-    a second revision was needed — honesty about iteration is more credible than a monotonic-improvement
+    a second revision was needed; honesty about iteration is more credible than a monotonic-improvement
     narrative.
 
     '
 confidence: high
 review_status: generated_draft
-review_notes: 'High confidence on the process shape — this is tech-writing discipline applied to AAI documentation.
+review_notes: 'High confidence on the process shape; this is tech-writing discipline applied to AAI documentation.
   The harder problem is that AAI documentation has unusual properties: the system itself changes faster
   than traditional software docs assume, and emergent behavior means documentation can age rapidly even
   without a visible release. The cadence above (aligned to capability releases, with annual tier-wise
   comprehension studies) tries to accommodate this but may need tightening for fast-moving systems. Cross-suite
   for Phase 2: D5::idx12 (rapid transparency feature evolution) shares the "documentation keeps up with
-  the system" problem and may want to be closely linked in Phase 2 consolidation; D9 Compliance (standards
-  conformance); I6 Improper Ecosystem Considerations / information asymmetry (under-documentation is an
+  the system" problem and may want to be closely linked in Phase 2 consolidation; D9.2 Compliance (standards conformance); I6.1 Insufficient Transparency / information asymmetry (under-documentation is an
   ecosystem harm).
 
   '

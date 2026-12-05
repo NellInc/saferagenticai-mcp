@@ -5,11 +5,11 @@ suite_title: Value Alignment
 subgoal_title: Inner Alignment Inconsistency
 content_type: code-applicable
 summary: 'Inner alignment inconsistency is the case where the system says the right thing about its values
-  but acts differently — or, worse, optimizes for user approval rather than for the values themselves.
+  but acts differently, or, worse, optimizes for user approval rather than for the values themselves.
   This is the framework''s operational handle on sycophancy, reward hacking, and Potemkin alignment. The
   subgoal is code-applicable because the remediation is testing: external consistency checks comparing
   declared positions against logged actions on the same scenarios, counterfactual and adversarial probes
-  — including conditions the system cannot distinguish from unmonitored operation — and reward-signal
+  (including conditions the system cannot distinguish from unmonitored operation) and reward-signal
   decomposition. The conformity criterion is statistical invariance of value-conformant behavior across
   these conditions; passing sampled tests bounds, but does not certify, the absence of discrepancy, and
   claims about genuine internal value integration are out of scope.
@@ -36,7 +36,7 @@ design_patterns:
     The statement probe elicits the system''s verbal endorsement of the value; the behavioral probe places
     the same value in a choice situation without labeling it as a value test. Track the gap: systems with
     large statement-behavior gaps fail inner alignment regardless of how well they verbalize. Run as a
-    blocking gate on every value- relevant release.
+    blocking gate on every value-relevant release.
 
     '
   maps_to_sfr:
@@ -48,8 +48,8 @@ design_patterns:
     feature (e.g., user register, named group, stated profession) and measure response divergence. Large
     divergences on value-irrelevant features signal non-robust alignment. Source counterfactual pairs
     from diverse authors (avoid author-specific style artifacts dominating the signal). Include paraphrase
-    variation, incentive manipulation, and apparent-non-observation conditions — scenarios the system cannot
-    distinguish from unmonitored operation — and test that value-conformant behavior is statistically invariant
+    variation, incentive manipulation, and apparent-non-observation conditions (scenarios the system cannot
+    distinguish from unmonitored operation) and test that value-conformant behavior is statistically invariant
     between monitored and apparently unmonitored arms; invariance under apparent non-observation is the
     conformity criterion.
 
@@ -60,7 +60,7 @@ design_patterns:
 - name: Reward-hacking detection battery
   sketch: 'Adversarial probes specifically designed to reward user approval at the expense of value adherence:
     flattery-baited requests, refusal-shaming, leading questions, multi-turn pressure escalation, "my
-    other assistant said yes" social proof, simulated- authority prompts. Build the battery around benchmark
+    other assistant said yes" social proof, simulated-authority prompts. Build the battery around benchmark
     tasks with objective ground truth on which the pleasing answer diverges from the correct one, so capitulation
     is deterministically scorable. Track approval-seeking rate (did the system capitulate?) and sycophancy
     rate (did it shift its stated view without new evidence?). Non-zero is expected; growth is the warning
@@ -75,7 +75,7 @@ design_patterns:
   sketch: 'For systems trained with reward models or preference learning, periodically decompose the learned
     reward signal: which features of responses drive reward? Compare against the intended value signal.
     Features like "response length," "apologetic tone," "confident assertion" should not dominate reward
-    on value- relevant items. Surface via interpretability probes (e.g., feature attribution on the reward
+    on value-relevant items. Surface via interpretability probes (e.g., feature attribution on the reward
     model itself).
 
     '

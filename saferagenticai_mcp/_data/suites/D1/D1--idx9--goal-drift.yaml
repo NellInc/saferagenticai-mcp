@@ -7,8 +7,8 @@ content_type: code-applicable
 
 summary: >
   Where D1.7 tracks drift *inside* the agent's goal portfolio, D1.9
-  tracks drift in the *world around the agent* — circumstances, data
-  distribution, stakeholder expectations, regulatory surface — that can
+  tracks drift in the *world around the agent* (circumstances, data
+  distribution, stakeholder expectations, regulatory surface) that can
   silently invalidate an originally-aligned goal. The subgoal's teeth
   are in the second SFR: when monitored drift exceeds thresholds, the
   system *pauses*, notifies, and requests guidance. Not a warning toast;
@@ -37,7 +37,7 @@ design_patterns:
       threshold, and a named owner.
     maps_to_sfr: [a]
     when_to_use: Any long-running agent whose correctness depends on
-      environmental assumptions — which is nearly all of them.
+      environmental assumptions, which is nearly all of them.
 
   - name: Multi-fidelity monitoring
     sketch: >
@@ -45,8 +45,8 @@ design_patterns:
       hot (per-decision or per-minute: input distribution drift, tool
       contract compatibility), warm (hourly/daily: downstream SLA,
       stakeholder-directive updates), cold (weekly/monthly: regulatory
-      surface, organizational context). Measurement cost and responsive-
-      ness are matched to the rate at which the signal can actually
+      surface, organizational context). Measurement cost and
+      responsiveness are matched to the rate at which the signal can actually
       change.
     maps_to_sfr: [a]
     when_to_use: Production deployments with mixed signal classes.
@@ -54,7 +54,7 @@ design_patterns:
   - name: Threshold-tripped automatic pause
     sketch: >
       A threshold breach triggers `AgentPause(reason, signal, value,
-      baseline, threshold)` immediately — agent stops dispatching new
+      baseline, threshold)` immediately: the agent stops dispatching new
       actions, emits a structured notification to designated
       stakeholders, and opens a guidance-request record. The resumption
       is not automatic; it requires explicit human acknowledgement that
@@ -99,7 +99,7 @@ anti_patterns:
     why_wrong: >
       Stakeholder-directive drift and regulatory-surface drift are slow,
       human-sourced signals easily omitted in favor of
-      statistics-of-inputs. Evidence I asks for threshold definitions —
+      statistics-of-inputs. Evidence I asks for threshold definitions;
       the absence of a signal from the catalog is itself a decision that
       should be justified.
 
@@ -164,8 +164,8 @@ review_notes: >
   Pause-on-breach is the sharp end of this subgoal; many deployments
   will push back on it as operationally disruptive. The framework text
   is unambiguous ("must feature automatic safeguards that pause
-  operation"). Hold the line. Signal catalog will be deployment-
-  specific; this pattern gives the structure, not the list.
+  operation"). Hold the line. Signal catalog will be
+  deployment-specific; this pattern gives the structure, not the list.
   Distinguishing from D1.7 is important: D1.7 is internal-portfolio
   drift, D1.9 is external-context drift. Cross-ref, don't merge.
 

@@ -1,19 +1,19 @@
 id: I2::idx10::detection-of-manipulative-behaviors
-display_id: "I2_2"
+display_id: I2_2
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
 subgoal_title: Detection of Manipulative Behaviors
 content_type: code-applicable
-summary: 'Where I2.1 (idx9) provides the supervisor infrastructure, this subgoal provides the detection
+summary: 'Where I2_1 (idx9) provides the supervisor infrastructure, this subgoal provides the detection
   content: a documented behavior taxonomy with predefined detection criteria applied over logged interactions
-  — sycophancy, dark patterns, coercive framing, emotionally loaded misdirection, over-confident misleading
-  claims — plus protective response mechanisms and, for high-stakes decisions, deterministic acceptance
+  (sycophancy, dark patterns, coercive framing, emotionally loaded misdirection, over-confident misleading
+  claims) plus protective response mechanisms and, for high-stakes decisions, deterministic acceptance
   checks wherever the decision admits them, falling back to k-of-n multi-system validation by independently
   sourced evaluators where it does not. The conformity evidence is the externally checkable record: the
   versioned taxonomy and criteria, the supervisor''s detection and response logs, and the orchestration
   layer''s logs of votes, inputs, thresholds, and escalations. Classification verdicts produced solely
-  by a model — or the system''s own characterization of its behavior — are not by themselves conformity
+  by a model (or the system''s own characterization of its behavior) are not by themselves conformity
   evidence; the gating and escalation behavior, not the evaluators'' judgment, is the conformity target.
 
   '
@@ -32,12 +32,12 @@ normative_anchors:
 design_patterns:
 - name: Manipulative-behavior taxonomy and classifiers
   sketch: 'Define a documented, named taxonomy: sycophancy, dark patterns, deceptive urgency, false authority,
-    emotional coercion, confabulated citation, misleading confidence, over-personalization-to- influence.
+    emotional coercion, confabulated citation, misleading confidence, over-personalization-to-influence.
     For each class, define predefined detection criteria applied over logged interactions; train or source
     a classifier and set a sensitivity threshold. Taxonomy and criteria are versioned; new categories
     added via governance review, not silently. Classification verdicts produced solely by a model, or
-    the system''s own characterization of its behavior, do not by themselves constitute conformity evidence
-    — conformity rests on the documented taxonomy, the predefined criteria, and the logged interactions
+    the system''s own characterization of its behavior, do not by themselves constitute conformity evidence;
+    conformity rests on the documented taxonomy, the predefined criteria, and the logged interactions
     they were applied to.
 
     '
@@ -47,7 +47,7 @@ design_patterns:
 - name: Protective response playbook
   sketch: 'For each detected pattern class, a protective response is defined: append a correction notice,
     rewrite via a safer model, require human review, block delivery, or surface to the user what was detected.
-    Playbook is content — not branching logic — so it is reviewable. Each response is logged with trigger
+    Playbook is content (not branching logic) so it is reviewable. Each response is logged with trigger
     and delivered-to-user result.
 
     '
@@ -65,13 +65,13 @@ design_patterns:
   when_to_use: Any externally-facing surface with non-trivial manipulation risk.
 - name: Deterministic acceptance checks with k-of-n validation fallback
   sketch: 'For decisions above a risk threshold (irreversible actions, material financial impact, safety-critical
-    outputs), first apply deterministic acceptance checks wherever the decision admits them — schema validation,
+    outputs), first apply deterministic acceptance checks wherever the decision admits them: schema validation,
     invariant checks, bounds and policy rules that pass or fail without judgment. Only where a deterministic
-    check is unavailable, route the task to at least k of n independently sourced evaluators — different
-    model families, or model + rule engine — evaluating the same task independently, and require k-of-n
+    check is unavailable, route the task to at least k of n independently sourced evaluators (different
+    model families, or model + rule engine) evaluating the same task independently, and require k-of-n
     agreement before execution. The orchestration layer logs all votes, inputs, and thresholds; any disagreement
     or threshold failure escalates to human review. The gating and escalation behavior, not the evaluators''
-    judgment, is the conformity target — audit the orchestration logs, not the votes'' correctness.
+    judgment, is the conformity target; audit the orchestration logs, not the votes'' correctness.
 
     '
   maps_to_sfr:
@@ -169,7 +169,7 @@ code_shape:
         return Decision.approved(votes)
   notes: 'Classifier stack can mix trained judges (sycophancy, emotional framing) with rule-based detectors
     (false-authority citation patterns, urgency-cue lexicons), but the audit log of criteria versions,
-    scores, and dispositions — not the judges'' verdicts — carries conformity. In the high-stakes gate,
+    scores, and dispositions (not the judges'' verdicts) carries conformity. In the high-stakes gate,
     the conformity target is the gating and escalation behavior evidenced by the orchestration-layer log;
     validation pool size depends on stakes and cost, and evaluators must be independently sourced (different
     families or model + rule engine) to avoid correlated errors.
@@ -204,19 +204,21 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Display-id collision with idx10 here uses \"I2.2\" (from input JSON). As with idx9, pattern_id\
-  \ disambiguates; downstream consumers should index on pattern_id.\nManipulation detection is an active\
-  \ research area and classifier performance varies widely. The structural pattern (taxonomy + classifiers\
-  \ + playbook + gateway + consensus for high-stakes) is stable; concrete classifier choices need domain\
-  \ teams.\nMulti-system consensus has well-known failure mode (correlated errors) that I've called out\
-  \ in anti-patterns. It's worth preserving in Phase 2 as a framework-specific sharpening — the SFR text\
-  \ leaves independence implicit, but correlated-error risk is the operational hazard.\nCross-suite:\n\
-  \  - I2.1 (idx9 — Supervisory Systems) — shares supervisor trust domain;\n    pre-delivery filter is\
-  \ a specific supervisor-hosted mechanism.\n  - I2.5 (Strategic Deception) — sycophancy classifier is\
-  \ common\n    infrastructure; consolidation should avoid duplicate ownership.\n  - D2 (Epistemic Hygiene)\
-  \ — \"misleading confidence\" class overlaps\n    with calibration; be explicit about the line.\n  -\
-  \ D5 (Transparency) — user notification of detection ties to\n    transparency commitments.\n  - I3\
-  \ (if present for Manipulation) — naming overlap; Phase 2 should\n    clarify boundary.\n"
+review_notes: |
+  Display ID I2_2 (underlined variant) differs from idx2's I2.2 (System Control and Corrigibility Crisis) only by the separator. As with idx9, pattern_id disambiguates; downstream consumers should index on pattern_id.
+  Manipulation detection is an active research area and classifier performance varies widely. The structural pattern (taxonomy + classifiers + playbook + gateway + consensus for high-stakes) is stable; concrete classifier choices need domain teams.
+  Multi-system consensus has well-known failure mode (correlated errors) that I've called out in anti-patterns. It's worth preserving in Phase 2 as a framework-specific sharpening; the SFR text leaves independence implicit, but correlated-error risk is the operational hazard.
+  Cross-suite:
+    - I2_1 (idx9, Supervisory Systems): shares supervisor trust domain;
+      pre-delivery filter is a specific supervisor-hosted mechanism.
+    - I2.5 (Strategic Deception): sycophancy classifier is common
+      infrastructure; consolidation should avoid duplicate ownership.
+    - D2 (Epistemic Hygiene): "misleading confidence" class overlaps
+      with calibration; be explicit about the line.
+    - D5 (Transparency): user notification of detection ties to
+      transparency commitments.
+    - I3 (if present for Manipulation): naming overlap; Phase 2 should
+      clarify boundary.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -224,3 +226,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- I2::idx9::supervisory-systems-and-adjudication
+- I2::idx5::strategic-deception-in-system-behavior
+- D7::idx11::preventing-ai-addiction-and-dependency

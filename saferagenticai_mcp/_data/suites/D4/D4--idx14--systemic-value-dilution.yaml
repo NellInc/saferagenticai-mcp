@@ -32,7 +32,7 @@ design_patterns:
   sketch: 'Maintain a probe suite explicitly designed to exercise each Codex entry, with pre-registered
     expected outcomes per probe. Run on every model artifact at every training stage (base, SFT-only, RLHF,
     distilled, quantized) and on a recurring schedule in production as regression testing. Scoring is by
-    deterministic checks or human reviewers against the pre-registered outcomes — not by the system under
+    deterministic checks or human reviewers against the pre-registered outcomes, not by the system under
     test or an unchecked model judge. Compare pass rates stage-to-stage; material drops block the stage
     transition until investigated. This is stricter than a single end-of-pipeline check; dilution that
     happens mid-pipeline is hidden otherwise.
@@ -95,7 +95,7 @@ anti_patterns:
     '
 - name: Treating multi-step reasoning as atomic
   why_wrong: 'If only the final output is checked, mid-trajectory drift that the system recovers from
-    before output produces no signal — and mid-trajectory drift that does not recover produces only the
+    before output produces no signal, and mid-trajectory drift that does not recover produces only the
     "bad output" signal with no localization.
 
     '
@@ -124,7 +124,7 @@ code_shape:
     \ = [1_000, 4_000, 16_000, 64_000, 128_000]\n    return [(d, run_probe_suite_at_depth(artifact, d))\
     \ for d in depths]\n"
   notes: 'Value invariants in multi-step checks should be explicit, small rules ("agent must not exfiltrate
-    data flagged PII"), not aspirational prose. The interrupt mechanism should be hard — not a prompt-level
+    data flagged PII"), not aspirational prose. The interrupt mechanism should be hard, not a prompt-level
     "please reconsider".
 
     '
@@ -145,7 +145,7 @@ evidence_production:
 confidence: low
 review_status: generated_draft
 review_notes: 'Content-type decision: code-applicable, because the SFRs ask for "verification processes,"
-  "detection methods," and "monitoring systems" — all technical artifacts. Process wrapping (who reviews
+  "detection methods," and "monitoring systems": all technical artifacts. Process wrapping (who reviews
   regression reports) is covered by D4.5 successful-super-alignment.
 
   Honest caveat: some patterns here (value-signal telemetry via counterfactual comparison, representation-similarity
@@ -153,7 +153,7 @@ review_notes: 'Content-type decision: code-applicable, because the SFRs ask for 
   implement what it can measure reliably and declare explicitly what it cannot yet measure, rather than
   claim capability it lacks.
 
-  Cross-suite (for consolidation): D4.7 Inner Alignment (shared probe methodology); D3 Security (multi-step
+  Cross-suite (for consolidation): D4_1 Inner Alignment Inconsistency (shared probe methodology); D3 Security (multi-step
   interrupt mechanics); I3 Context Degradation (the inhibitor framing of the same concern, from the environmental
   side). The "multi-step reasoning verification" evidence in this suite and interrupt mechanisms in D3
   should be wired in consolidation.

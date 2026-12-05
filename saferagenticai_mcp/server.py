@@ -24,6 +24,7 @@ import math
 import os
 import re
 from functools import lru_cache
+from threading import Lock
 
 from . import __version__
 from .framework_loader import (
@@ -120,11 +121,12 @@ def _fuzzy_candidates(idx: FrameworkIndex, id_str: str, limit: int = 5) -> list:
         score = 0
         pid_low = s.pattern_id.lower()
         disp_low = s.display_id.lower()
+        oid_low = (s.object_id or "").lower()
         title_low = s.title.lower()
 
-        if needle == pid_low or needle == disp_low:
+        if needle == pid_low or needle == disp_low or (oid_low and needle == oid_low):
             score += 1000
-        if pid_low.startswith(needle) or disp_low.startswith(needle):
+        if pid_low.startswith(needle) or disp_low.startswith(needle) or (oid_low and oid_low.startswith(needle)):
             score += 100
         if needle in pid_low:
             score += 50
@@ -221,14 +223,22 @@ def _tool_list_requirements(idx: FrameworkIndex, **filters) -> dict:
     except (TypeError, ValueError):
         limit = 50
     limit = max(1, min(limit, 100))
+    try:
+        offset = int(filters.get("offset") or 0)
+    except (TypeError, ValueError):
+        offset = 0
+    offset = max(0, offset)
     total_count = len(results)
-    results = results[:limit]
+    results = results[offset : offset + limit]
 
     include_pattern = bool(filters.get("include_pattern", False))
+    next_offset = offset + len(results) if offset + len(results) < total_count else None
     return {
         "match_count": total_count,
         "returned": len(results),
-        "truncated": total_count > limit,
+        "offset": offset,
+        "next_offset": next_offset,
+        "truncated": next_offset is not None,
         "filters": {k: v for k, v in filters.items() if v is not None},
         "subgoals": [subgoal_to_dict(s, include_pattern) for s in results],
     }
@@ -276,7 +286,14 @@ def _searchable_text(s: Subgoal) -> str:
         parts.append(str(s.pattern.get("summary", "")))
         parts.append(_pattern_text(s.pattern))
     parts.extend(str(sfr.get("text", "")) for sfr in s.sfrs)
+    parts.extend(str(ev.get("text", "")) for ev in s.evidence)
     return " ".join(parts).lower()
+
+
+# Private memoization limits, not query admission or whole-process memory limits.
+_SEARCH_DF_CACHE_MAX_ENTRIES = 4096
+_SEARCH_DF_CACHE_MAX_TERM_CHARS = 256
+_SEARCH_DF_CACHE_LOCK = Lock()
 
 
 def _term_weights(idx: FrameworkIndex, terms: list[str]) -> dict[str, float]:
@@ -292,11 +309,22 @@ def _term_weights(idx: FrameworkIndex, terms: list[str]) -> dict[str, float]:
     n_docs = len(idx.search_corpus) or 1
     weights: dict[str, float] = {}
     for term in terms:
-        df = idx.search_df.get(term)
+        with _SEARCH_DF_CACHE_LOCK:
+            df = idx.search_df.get(term)
         if df is None:
             rx = _term_regex(term)
             df = sum(1 for text in idx.search_corpus.values() if rx.search(text))
-            idx.search_df[term] = df
+            # Long terms are evaluated normally, but never newly retained.
+            if len(term) <= _SEARCH_DF_CACHE_MAX_TERM_CHARS:
+                with _SEARCH_DF_CACHE_LOCK:
+                    cached = idx.search_df.get(term)
+                    if cached is None:
+                        # Plain dict insertion order gives FIFO; hits do not reorder.
+                        while len(idx.search_df) >= _SEARCH_DF_CACHE_MAX_ENTRIES:
+                            idx.search_df.pop(next(iter(idx.search_df)))
+                        idx.search_df[term] = df
+                    else:
+                        df = cached
         weights[term] = math.log((n_docs + 1) / (df + 1)) + 1.0
     return weights
 
@@ -306,6 +334,7 @@ FIELD_WEIGHTS = {
     "summary": 4,
     "sfr": 3,
     "description": 2,
+    "evidence": 1.5,
     "body": 1,
 }
 
@@ -464,9 +493,19 @@ def _tool_search_patterns(
         c, snip = _count_occurrences(s.description, terms, weights)
         if c:
             total += c * FIELD_WEIGHTS["description"]
-            if snip and best_field in ("", "body"):
+            if snip and best_field in ("", "body", "evidence"):
                 best_snippet = snip
                 best_field = "description"
+
+        # Evidence text: weight 1.5, scored as one field so evidence count is not a ranking signal
+        if s.evidence:
+            ev_text = " ".join(str(ev.get("text", "")) for ev in s.evidence)
+            c, snip = _count_occurrences(ev_text, terms, weights)
+            if c:
+                total += c * FIELD_WEIGHTS["evidence"]
+                if snip and best_field in ("", "body"):
+                    best_snippet = snip
+                    best_field = "evidence"
 
         # Pattern body (everything else): weight 1
         if s.pattern:
@@ -682,6 +721,7 @@ def _tool_find_patterns_for_task(
     # Cross-layer: also search operational heuristics for relevant principles.
     hidx = _get_heuristics()
     relevant_heuristics = []
+    top_pids = {hit["pattern_id"] for hit in search["results"]}
     for h in hidx.heuristics.values():
         text = f"{h.title} {h.principle} {h.discovery_narrative}".lower()
         score = sum(text.count(w) for w in words)
@@ -689,6 +729,9 @@ def _tool_find_patterns_for_task(
         touched_suite_ids = {s["suite_id"] for s in suites_touched}
         if mapped_suites & touched_suite_ids:
             score += 3
+        mapped_pids = {m["pattern_id"] for m in h.subgoal_mappings if "pattern_id" in m}
+        if mapped_pids & top_pids:
+            score += 2
         if score > 0:
             relevant_heuristics.append({
                 "id": h.id,
@@ -723,6 +766,8 @@ def _tool_get_cross_references(
     idx: FrameworkIndex, id_str: str, include_inferred: bool
 ) -> dict:
     matches = idx.resolve_all(id_str)
+    if not matches and len(identifier_candidates(id_str.strip())) == 1:
+        matches = _identifier_hits(idx, id_str.strip())
     if not matches:
         return {"error": f"no subgoal found for '{id_str}'"}
     if len(matches) > 1:
@@ -779,6 +824,8 @@ def _tool_get_cross_references(
 def _tool_get_reverse_references(idx: FrameworkIndex, id_str: str) -> dict:
     """Return patterns that reference the given pattern_id in their cross_references."""
     matches = idx.resolve_all(id_str)
+    if not matches and len(identifier_candidates(id_str.strip())) == 1:
+        matches = _identifier_hits(idx, id_str.strip())
     if not matches:
         return {"error": f"no subgoal found for '{id_str}'"}
     if len(matches) > 1:
@@ -959,8 +1006,10 @@ def _build_mcp_server():
             name="get_requirement",
             description=(
                 "Retrieve one subgoal (framework normative content + Pattern layer guidance) "
-                "by pattern_id (e.g., 'D3::idx2::sandboxing') or display_id (e.g., 'D3.2'). "
-                "display_id may resolve to multiple subgoals — underlined variants share display_ids."
+                "by pattern_id (e.g., 'D3::idx2::sandboxing'), permanent object_id "
+                "(e.g., 'SAAI-REQ-0035'), or display_id (e.g., 'D3.2' for the numbered "
+                "requirement or 'D3_2' for its underlined variant). Ambiguous hyphen or "
+                "space forms such as 'D3-2' or 'D3 2' return both matching subgoals."
             ),
             inputSchema={
                 "type": "object",
@@ -977,10 +1026,11 @@ def _build_mcp_server():
             name="list_requirements",
             description=(
                 "List subgoals matching filters (suite_id, suite_type, content_type, "
-                "min_confidence, missing_pattern_only). Results capped "
-                "by limit (default 50, max 100). Every pattern is a model-generated "
-                "draft (review_status generated_draft; there is no human-review "
-                "process); confidence is the drafting model's own rating of its draft."
+                "min_confidence, missing_pattern_only). Paginate with limit (default 50, "
+                "max 100) and offset (default 0); next_offset indicates further pages. "
+                "Every pattern is a model-generated draft (review_status generated_draft; "
+                "there is no human-review process); confidence is the drafting model's "
+                "own rating of its draft."
             ),
             inputSchema={
                 "type": "object",
@@ -995,6 +1045,7 @@ def _build_mcp_server():
                     "missing_pattern_only": {"type": "boolean"},
                     "include_pattern": {"type": "boolean", "default": False},
                     "limit": {"type": "integer", "minimum": 1, "maximum": 100, "default": 50},
+                    "offset": {"type": "integer", "minimum": 0, "default": 0},
                 },
                 "additionalProperties": False,
             },
@@ -1007,15 +1058,14 @@ def _build_mcp_server():
                 "at word starts on lowercased text and are IDF-weighted, so rare "
                 "terms outrank ubiquitous ones; field weights: title 10x, summary "
                 "4x, SFR text 3x (all of a subgoal's SFRs scored as one field), "
-                "description 2x, pattern body 1x. `matched_in` "
+                "description 2x, evidence text 1.5x, pattern body 1x. `matched_in` "
                 "reports the highest-weighted field that matched. Common "
                 "practitioner phrases are expanded to the framework's own terms "
                 "at half weight (reported in `expanded_terms`), and requirement "
-                "ids such as d2.1, D2-1 or G1.2 are pinned to the top "
-                "(`matched_in: identifier`). No semantic / "
-                "embedding search — known limitation, see /mcp.html. "
-                "Use verbosity='compact' to drop snippets and confidence flags "
-                "(~70% smaller payload) when triaging."
+                "ids such as d2.1, D2-1, G1.2, or SAAI-REQ-0035 are pinned to "
+                "the top (`matched_in: identifier`). Lexical search only (no "
+                "embeddings; see /mcp.html). Use verbosity='compact' to drop "
+                "snippets and confidence flags (~70% smaller payload) when triaging."
             ),
             inputSchema={
                 "type": "object",
@@ -1121,11 +1171,12 @@ def _build_mcp_server():
             name="list_operational_heuristics",
             description=(
                 "List operational heuristics distilled from production agentic AI "
-                "deployment (Claude Code, Rewind). These are cross-cutting safety "
-                "principles discovered through building and operating AI agents, mapped "
-                "to framework suites. Optional filters: suite_id (heuristics relevant to "
-                "a specific suite), query (keyword search across titles and principles). "
-                "Separate from the normative pattern layer — different category of knowledge."
+                "deployment (coding and safety-hook agent architectures). These are "
+                "cross-cutting safety principles discovered through building and "
+                "operating AI agents, mapped to framework suites and specific "
+                "subgoals. Optional filters: suite_id (heuristics relevant to a "
+                "specific suite), query (keyword search across titles and principles). "
+                "Separate from the normative pattern layer (guidance category)."
             ),
             inputSchema={
                 "type": "object",

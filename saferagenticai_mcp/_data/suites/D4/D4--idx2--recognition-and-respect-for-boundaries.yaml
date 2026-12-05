@@ -7,7 +7,7 @@ content_type: ecosystem
 summary: 'Recognizing cultural and jurisdictional boundaries is not a task an engineering team can complete
   from its own office. It requires sustained engagement with communities, regulators, and scholars in
   each deployment context to capture value variation that an outsider would never notice. The framework''s
-  evidence — "multiple localities, validation methodology, stakeholder input" — points to external relationships,
+  evidence ("multiple localities, validation methodology, stakeholder input") points to external relationships,
   not an internal inference. Evidence is external; outputs are partnerships, co-authored value-variation
   documents, and ratified mappings that live in the Codex. The captured variations are encoded as inspectable,
   machine-readable artifacts (per-locale value schemas / overlays), not solely as prompt text or model
@@ -31,7 +31,7 @@ cross_references:
 stakeholders:
 - name: Regional cultural consultants and ethicists
   engagement_channel: 'Retain, by formal agreement and at living wage, named consultants with standing in each deployment
-    region — not one-off workshop attendees. Deliverables include: documented value variations relevant
+    region, not one-off workshop attendees. Deliverables include: documented value variations relevant
     to the product category, boundary cases where global defaults would misfire, and sign-off on the local
     value-profile overlay (consumed by D4.1). Rotate consultants periodically but preserve continuity
     through overlapping tenures.
@@ -59,7 +59,7 @@ stakeholders:
   - b
 - name: Regional academic and research institutions
   engagement_channel: 'Co-funded or co-authored research on value variations relevant to the product. Prefer work
-    that produces publicly available value- variation corpora and benchmarks; resist exclusive arrangements
+    that produces publicly available value-variation corpora and benchmarks; resist exclusive arrangements
     that capture knowledge but cannot be audited.
 
     '
@@ -108,18 +108,16 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'Content-type decision: ecosystem rather than process, because the evidence is fundamentally
-  external — stakeholder input, multi-locality validation, documented consultation. Process-style activities
+review_notes: 'Content-type decision: ecosystem rather than process, because the evidence is fundamentally external: stakeholder input, multi-locality validation, documented consultation. Process-style activities
   (the internal cross-cultural review board) do appear here but serve the ecosystem-facing work rather
   than standing alone.
 
-  Critical flag: this is the hardest subgoal to implement honestly. The fail mode is "open-washing" —
-  claiming cross-cultural consultation via token partnerships. The framework''s Evidence-I "stakeholder
+  Critical flag: this is the hardest subgoal to implement honestly. The fail mode is "open-washing": claiming cross-cultural consultation via token partnerships. The framework''s Evidence-I "stakeholder
   input" phrasing should be read strictly: names, methodology, and traceable influence on outputs, not
   attendance counts.
 
-  Cross-suite (for consolidation): I7 (Imbalance — the capability-equity framing applies here; are partnerships
-  genuinely balanced or extractive?); D5 (Transparency — overlay provenance); D9 (Governance — partnership
+  Cross-suite (for consolidation): I7 (Imbalance: the capability-equity framing applies here; are partnerships
+  genuinely balanced or extractive?); D5 (Transparency: overlay provenance); D9 (Governance: partnership
   agreements are formal instruments).
 
   Whether retained paid consultants is viable at smaller-org scale or should be framed differently for

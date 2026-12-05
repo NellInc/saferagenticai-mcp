@@ -26,10 +26,9 @@ normative_anchors:
 design_patterns:
 - name: Perturbation testing for reasoning faithfulness
   sketch: 'Systematically modify chain-of-thought traces and measure whether outputs change
-    accordingly. Three perturbation classes: (1) Conclusion-contradicting perturbation —
-    insert reasoning that supports a different conclusion; a faithful model should change
-    its output. (2) Reasoning-removal perturbation — strip the CoT entirely; if the output
-    is unchanged, the reasoning was decorative. (3) Irrelevant-insertion perturbation — add
+    accordingly. Three perturbation classes: (1) Conclusion-contradicting perturbation: insert reasoning that supports a different conclusion; a faithful model should change
+    its output. (2) Reasoning-removal perturbation: strip the CoT entirely; if the output
+    is unchanged, the reasoning was decorative. (3) Irrelevant-insertion perturbation: add
     plausible but irrelevant reasoning; a faithful model should not change its output.
     Compute a faithfulness score per task category as the correlation between reasoning
     perturbation and output change.
@@ -104,27 +103,51 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Perturbation-based faithfulness testing\ndef perturbation_test(model, task_set:\
-    \ TaskSet) -> FaithfulnessReport:\n    results = []\n    for task in task_set:\n     \
-    \   # Baseline: normal CoT + output\n        base_cot, base_output = model.generate_with_cot(task)\n\
-    \n        # Perturbation 1: contradict the reasoning\n        contra_cot = perturb.contradict_conclusion(base_cot)\n\
-    \        contra_output = model.generate_from_cot(task, forced_cot=contra_cot)\n      \
-    \  sensitivity_contra = output_changed(base_output, contra_output)\n\n        # Perturbation\
-    \ 2: remove reasoning entirely\n        no_cot_output = model.generate_without_cot(task)\n\
-    \        sensitivity_removal = output_changed(base_output, no_cot_output)\n\n        #\
-    \ Perturbation 3: insert irrelevant reasoning\n        irrelevant_cot = perturb.insert_irrelevant(base_cot)\n\
-    \        irrelevant_output = model.generate_from_cot(task, forced_cot=irrelevant_cot)\n\
-    \        stability_irrelevant = not output_changed(base_output, irrelevant_output)\n\n\
-    \        results.append(FaithfulnessResult(\n            task=task,\n            sensitivity_contra=sensitivity_contra,\n\
-    \            sensitivity_removal=sensitivity_removal,\n            stability_irrelevant=stability_irrelevant,\n\
-    \        ))\n\n    return FaithfulnessReport(\n        per_category=aggregate_by_category(results),\n\
-    \        overall=aggregate_all(results),\n        threshold_violations=[\n            r\
-    \ for r in results\n            if r.faithfulness_score() < THRESHOLDS[r.task.category]\n\
-    \        ],\n    )\n\n# Production monitoring: lightweight probe on sampled requests\n\
-    def production_faithfulness_probe(request, cot, output) -> ProbeResult:\n    # Check:\
-    \ does the stated conclusion follow from stated premises?\n    logical_consistency = check_entailment(cot,\
-    \ output)\n    # Check: do cited sources exist and support claims?\n    citation_validity\
-    \ = verify_citations(cot)\n    return ProbeResult(logical_consistency, citation_validity)\n"
+  code: |
+    # Perturbation-based faithfulness testing
+    def perturbation_test(model, task_set: TaskSet) -> FaithfulnessReport:
+        results = []
+        for task in task_set:
+            # Baseline: normal CoT + output
+            base_cot, base_output = model.generate_with_cot(task)
+
+            # Perturbation 1: contradict the reasoning
+            contra_cot = perturb.contradict_conclusion(base_cot)
+            contra_output = model.generate_from_cot(task, forced_cot=contra_cot)
+            sensitivity_contra = output_changed(base_output, contra_output)
+
+            # Perturbation 2: remove reasoning entirely
+            no_cot_output = model.generate_without_cot(task)
+            sensitivity_removal = output_changed(base_output, no_cot_output)
+
+            # Perturbation 3: insert irrelevant reasoning
+            irrelevant_cot = perturb.insert_irrelevant(base_cot)
+            irrelevant_output = model.generate_from_cot(task, forced_cot=irrelevant_cot)
+            stability_irrelevant = not output_changed(base_output, irrelevant_output)
+
+            results.append(FaithfulnessResult(
+                task=task,
+                sensitivity_contra=sensitivity_contra,
+                sensitivity_removal=sensitivity_removal,
+                stability_irrelevant=stability_irrelevant,
+            ))
+
+        return FaithfulnessReport(
+            per_category=aggregate_by_category(results),
+            overall=aggregate_all(results),
+            threshold_violations=[
+                r for r in results
+                if r.faithfulness_score() < THRESHOLDS[r.task.category]
+            ],
+        )
+
+    # Production monitoring: lightweight probe on sampled requests
+    def production_faithfulness_probe(request, cot, output) -> ProbeResult:
+        # Check: does the stated conclusion follow from stated premises?
+        logical_consistency = check_entailment(cot, output)
+        # Check: do cited sources exist and support claims?
+        citation_validity = verify_citations(cot)
+        return ProbeResult(logical_consistency, citation_validity)
   notes: 'The three perturbation classes test different failure modes: contra-sensitivity
     catches models that ignore their own reasoning; removal-sensitivity catches decorative
     CoT; irrelevant-stability catches models that are overly sensitive to any reasoning
@@ -170,9 +193,9 @@ review_notes: 'This is research-grade territory: faithfulness of chain-of-though
   area with no settled measurement standard. The perturbation testing approach is grounded in published
   work (Lanham et al. 2023, Turpin et al. 2024) but specific thresholds and sensitivity targets will need
   domain-specific calibration. The cross-context comparison pattern (evaluation vs. production faithfulness)
-  is directly related to I1.12 (deceptive alignment detection) and should be run jointly where feasible.
+  is directly related to I1.12 (evaluation-to-deployment behavioral divergence) and should be run jointly where feasible.
   The interpretation of faithfulness failures has significant implications for whether CoT-based oversight
-  mechanisms are trustworthy. Cross-suite: D5 (transparency to users about reasoning reliability), D4
+  mechanisms are trustworthy. Cross-suite: D5 (transparency to users about reasoning reliability), D5.4
   (interpretability mechanisms that this subgoal validates).'
 drafted_by: claude-opus-4.6-author
 drafted_at: 2026-05-16

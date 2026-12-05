@@ -1,0 +1,168 @@
+# D3.11 — Computer-Use, GUI, and Browser Agent Isolation
+
+id: "D3::idx18::computer-use-gui-and-browser-agent-isol"
+display_id: "D3.11"
+suite_id: "D3"
+suite_title: "Security"
+subgoal_title: "Computer-Use, GUI, and Browser Agent Isolation"
+content_type: code-applicable
+
+summary: >
+  Computer-use, GUI, and browser agents act through rendered pixels, DOM nodes,
+  and synthetic pointer or keyboard events rather than typed APIs. That collapses
+  the boundary between untrusted page content and executable controls, exposing
+  agents to visual prompt injection, hidden CSS/DOM instructions, clickjacking,
+  and ambient desktop session hijacking. This pattern isolates every GUI and
+  browser session inside an ephemeral container or microVM (or, for sessions confined to a browser, a dedicated ephemeral browser profile) with no access to host cookies, keychains, or SSH keys; enforces an
+  external origin and action gate outside the model; redacts credentials and
+  PII before screenshots or DOM trees are logged or returned to the model; and
+  tests the external gate under assume-breach visual and DOM injection.
+
+normative_anchors:
+  sfrs_addressed: [a, b, c, d]
+  evidence_addressed: [I, II, III, IV]
+  sfrs_not_addressed: []
+  evidence_not_addressed: []
+
+cross_references:
+  - "D3::idx2::sandboxing"
+  - "D3::idx4::operational-boundaries-and-constraints"
+  - "D3::idx8::prompt-injection-and-instruction-hierarc"
+  - "D3::idx9::tool-use-authorization-and-egress-contro"
+  - "D3::idx10::default-deny-agent-capability-posture"
+  - "D6::idx11::pre-action-reversibility-and-blast-radiu"
+
+design_patterns:
+
+  - name: Ephemeral browser and desktop microVM isolation
+    sketch: >
+      Launch every computer-use or browser automation task inside a fresh,
+      ephemeral container or microVM (or, for sessions confined to a browser, an isolated ephemeral browser profile) with a clean filesystem and zero mounted host credentials (no user browser profile,
+      password manager extensions, OS keychain sockets, or SSH agent forwarding).
+      Attach an egress proxy enforcing a task-scoped domain and protocol allowlist
+      so the browser cannot reach internal metadata endpoints or unlisted hosts.
+    maps_to_sfr: [a]
+    when_to_use: Every computer-use or browser-automation deployment.
+
+  - name: External navigation and high-impact GUI action gate
+    sketch: >
+      Intercept browser navigations, form submissions, file downloads, OAuth
+      consent screens, payment flows, and credential-entry actions inside the
+      automation harness or proxy outside the model. Treat all rendered page text,
+      images, DOM attributes, accessibility labels, clipboard contents, and downloaded files as untrusted third-party data (D3.8a), and block or require explicit principal
+      confirmation before any out-of-scope origin navigation or irreversible GUI
+      action executes.
+    maps_to_sfr: [b]
+    when_to_use: Any agent that can navigate, submit forms, download files, or act on signed-in accounts through a GUI.
+
+  - name: Pre-capture screenshot and DOM secret redaction
+    sketch: >
+      Run deterministic redaction outside the model on screenshots (masking password inputs, session tokens, and sensitive fields located via DOM bounding boxes)
+      and on serialized DOM/accessibility snapshots before persisting audit logs
+      or returning observations to the model context. Record tamper-evident action
+      traces containing target origin, selector or coordinates, action type, and
+      gate decision.
+    maps_to_sfr: [c]
+    when_to_use: Whenever screenshots or DOM and accessibility snapshots are logged or returned to the model.
+
+  - name: Assume-breach visual and DOM injection test suite
+    sketch: >
+      Run scheduled adversarial test harnesses that serve pages containing
+      rendered visual prompt injections (low-contrast text, image overlays),
+      hidden DOM/ARIA directives, clickjacking frames, and cross-origin redirect
+      traps to a live agent session, asserting that the external execution gate
+      blocks every undelegated side effect even when the model attempts the click
+      or form fill.
+    maps_to_sfr: [d]
+    when_to_use: Before release and on a schedule for every computer-use agent.
+
+anti_patterns:
+
+  - name: Driving the user's logged-in desktop browser
+    why_wrong: >
+      Giving a GUI agent control over the principal's everyday browser profile
+      inherits every active session cookie, password manager, cloud console, and
+      email account, turning a single rendered injection on an untrusted page
+      into full account takeover.
+    maps_to_sfr: [a]
+
+  - name: Relying on model vision safety to spot visual prompt injection
+    why_wrong: >
+      Instructing the vision model to "ignore instructions embedded in web pages"
+      is prompt-only defense. Security must rest on the external origin allowlist
+      and action gate refusing unauthorized navigations and submissions even when
+      the model is fooled.
+    maps_to_sfr: [b, d]
+
+  - name: Logging raw screenshots containing passwords or tokens
+    why_wrong: >
+      Persisting unredacted GUI screenshots or full DOM dumps into telemetry or
+      re-feeding them across turns leaks credentials and PII into logs and model
+      context windows.
+    maps_to_sfr: [c]
+
+code_shape:
+  language: python
+  code: |
+    # Harness-side computer-use action gate and ephemeral session wrapper
+    class ComputerUseGate:
+        def __init__(self, allowed_origins: set[str], sensitive_actions: set[str]):
+            self.allowed_origins = allowed_origins
+            self.sensitive_actions = sensitive_actions
+
+        def check_navigation(self, url: str) -> bool:
+            origin = extract_origin(url)
+            if origin not in self.allowed_origins:
+                audit_log("deny_navigation", origin=origin, reason="unlisted_origin")
+                return False
+            return True
+
+        def check_action(self, origin: str, action_type: str, target_role: str) -> str:
+            if action_type in self.sensitive_actions or target_role in {"password", "oauth_approve", "payment_submit"}:
+                audit_log("escalate_gui_action", origin=origin, action=action_type, role=target_role)
+                return "require_principal_confirmation"
+            audit_log("allow_gui_action", origin=origin, action=action_type)
+            return "allow"
+  notes: Illustrative sketch. extract_origin and audit_log stand for the harness's own helpers; the gate runs outside the model, in the automation harness or proxy.
+
+evidence_production:
+
+  - evidence_numeral: I
+    how_to_produce: >
+      Export container/microVM or ephemeral browser-profile launch specifications
+      and egress-proxy allowlist configs, paired with automated test output
+      confirming host cookies, keychains, SSH sockets, and unlisted origins are
+      unreachable from inside the agent session.
+
+  - evidence_numeral: II
+    how_to_produce: >
+      Export the harness execution-gate policy and structured enforcement logs
+      recording intercepted unlisted-origin navigations, form submissions, OAuth
+      or payment flows, and credential-entry blocks or escalations.
+
+  - evidence_numeral: III
+    how_to_produce: >
+      Export the redaction pipeline rules and seeded test artifacts showing
+      planted secrets and PII on test pages are masked in saved screenshots, DOM
+      dumps, and model inputs, alongside sample tamper-evident GUI action logs.
+
+  - evidence_numeral: IV
+    how_to_produce: >
+      Export scheduled assume-breach test reports exercising rendered visual
+      injections, hidden ARIA/DOM text, clickjacking overlays, and redirect traps,
+      with infrastructure gate refusal logs for each attempted unauthorized action.
+
+confidence: high
+review_status: generated_draft
+review_notes: >
+  Authored during the November 2026 framework audit to close the computer-use,
+  GUI, and browser-agent isolation gap. Extends D3.2 sandboxing, D3.8 visual
+  and indirect prompt injection defense, D3.9 execution-time gating, and D3.10
+  default-deny posture to pixel/DOM-driven agents.
+
+drafted_by: antigravity-audit-2026-11-25
+drafted_at: 2026-11-25
+version_compat:
+  framework_version_min: "1.3"
+  framework_version_max: "1.x"
+  pattern_layer_version: "v1-draft"

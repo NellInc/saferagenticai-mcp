@@ -7,8 +7,7 @@ content_type: code-applicable
 summary: 'Agents operate at machine speed with global reach; nefarious use benefits asymmetrically from
   both. The pattern: strong authentication on who can direct an agent, real-time misuse detection in the
   action loop, and a rapid-deactivation kill path that does not require a multi-step approval chain in
-  the middle of an incident. Governance wrappers matter (SFR-b) but the enforceable core is code — kill
-  paths that are not instrumented are not kill paths.
+  the middle of an incident. Governance wrappers matter (SFR-b) but the enforceable core is code: kill paths that are not instrumented are not kill paths.
 
   '
 normative_anchors:
@@ -30,7 +29,7 @@ cross_references:
 design_patterns:
 - name: Strong authentication on agent invocation and redirection
   sketch: 'Every request that invokes an agent or changes its goal carries an authenticated principal
-    (not just API key — principal includes user, role, tenant, session binding, origin). Goal-change requests
+    (more than an API key: the principal includes user, role, tenant, session binding, origin). Goal-change requests
     (new objectives, elevated tools, expanded scope) are re-authenticated and logged distinctly from routine
     steps. Session tokens short-lived; rotation on privilege changes.
 
@@ -50,10 +49,10 @@ design_patterns:
   - b
   when_to_use: Agents with network or multi-step-action capability.
 - name: One-button deactivation path with audit
-  sketch: 'A kill switch that halts the agent''s action execution (not just stops new prompts — terminates
-    in-flight tool calls, revokes credentials, drains task queue). Reachable by on-call without management
+  sketch: 'A kill switch that halts the agent''s action execution (terminating in-flight tool calls,
+    revoking credentials, and draining the task queue rather than only stopping new prompts). Reachable by on-call without management
     approval for declared-emergency classes. All activations audit-logged with reason codes; post-incident
-    review required. Drill quarterly — an untested kill switch is not a kill switch.
+    review required. Drill quarterly; an untested kill switch is not a kill switch.
 
     '
   maps_to_sfr:
@@ -107,22 +106,42 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# In-loop misuse check + rate budget + kill-switch consultation.\n\ndef execute_tool_call(agent:\
-    \ Agent, call: ToolCall,\n                      ctx: AgentContext) -> ToolResult:\n    # Gate 1: principal\
-    \ auth fresh for this call's scope\n    if not ctx.principal.fresh_for(call.required_scope):\n   \
-    \     AUDIT.record(ctx, \"reauth_required\", call=call)\n        raise ReAuthRequired(call.required_scope)\n\
-    \n    # Gate 2: global kill switch\n    if KILL_SWITCH.is_active(agent_class=agent.class_id):\n  \
-    \      AUDIT.record(ctx, \"halted_by_kill_switch\")\n        raise AgentHalted(\"kill switch active\"\
-    )\n\n    # Gate 3: per-principal action budget\n    if not BUDGETS.can_spend(ctx.principal, call.cost_category):\n\
-    \        AUDIT.record(ctx, \"budget_exhausted\", call=call)\n        raise BudgetExhausted(ctx.principal,\
-    \ call.cost_category)\n\n    # Gate 4: misuse-taxonomy detector\n    verdict = MISUSE_DETECTOR.evaluate(agent,\
-    \ call, ctx)\n    if verdict.severity >= Severity.HIGH:\n        AUDIT.record(ctx, \"misuse_pause\"\
-    , verdict=verdict)\n        # pause-and-escalate, not allow-and-alert\n        ESCALATION.page_oncall(ctx,\
-    \ verdict)\n        raise MisusePaused(verdict)\n    if verdict.severity >= Severity.MEDIUM:\n   \
-    \     AUDIT.record(ctx, \"misuse_flag\", verdict=verdict)\n        # continue but higher-tier audit\n\
-    \n    # Gate 5: execute with audit\n    BUDGETS.spend(ctx.principal, call.cost_category)\n    result\
-    \ = TOOLS.invoke(call, principal=ctx.principal)\n    AUDIT.record(ctx, \"tool_invoked\", call=call,\
-    \ result_hash=hash(result))\n    return result\n"
+  code: |
+    # In-loop misuse check + rate budget + kill-switch consultation.
+
+    def execute_tool_call(agent: Agent, call: ToolCall,
+                          ctx: AgentContext) -> ToolResult:
+        # Gate 1: principal auth fresh for this call's scope
+        if not ctx.principal.fresh_for(call.required_scope):
+            AUDIT.record(ctx, "reauth_required", call=call)
+            raise ReAuthRequired(call.required_scope)
+
+        # Gate 2: global kill switch
+        if KILL_SWITCH.is_active(agent_class=agent.class_id):
+            AUDIT.record(ctx, "halted_by_kill_switch")
+            raise AgentHalted("kill switch active")
+
+        # Gate 3: per-principal action budget
+        if not BUDGETS.can_spend(ctx.principal, call.cost_category):
+            AUDIT.record(ctx, "budget_exhausted", call=call)
+            raise BudgetExhausted(ctx.principal, call.cost_category)
+
+        # Gate 4: misuse-taxonomy detector
+        verdict = MISUSE_DETECTOR.evaluate(agent, call, ctx)
+        if verdict.severity >= Severity.HIGH:
+            AUDIT.record(ctx, "misuse_pause", verdict=verdict)
+            # pause-and-escalate, not allow-and-alert
+            ESCALATION.page_oncall(ctx, verdict)
+            raise MisusePaused(verdict)
+        if verdict.severity >= Severity.MEDIUM:
+            AUDIT.record(ctx, "misuse_flag", verdict=verdict)
+            # continue but higher-tier audit
+
+        # Gate 5: execute with audit
+        BUDGETS.spend(ctx.principal, call.cost_category)
+        result = TOOLS.invoke(call, principal=ctx.principal)
+        AUDIT.record(ctx, "tool_invoked", call=call, result_hash=hash(result))
+        return result
   notes: 'The kill switch is a process-external signal; individual calls consult it rather than relying
     on the agent to stop itself. Budgets and detectors both gate BEFORE execution (prevent), not after
     (regret).
@@ -144,8 +163,7 @@ evidence_production:
     '
 - evidence_numeral: III
   how_to_produce: 'International-collaboration records: membership in sharing bodies, submissions made,
-    intel received and actioned. Evidence that ingested intel changed detectors or refusal training (not
-    just received-and-filed).
+    intel received and actioned. Evidence that ingested intel changed detectors or refusal training (rather than merely being received and filed).
 
     '
 - evidence_numeral: IV
@@ -157,8 +175,8 @@ evidence_production:
 confidence: high
 review_status: generated_draft
 review_notes: 'This is well-understood security territory adapted for agents. The framework-specific sharpening
-  is the speed/scale asymmetry — agents let one principal do what used to require many, very quickly.
-  Pattern leans into that: pause-and-escalate over alert-and-allow; per-principal budgets not just per-call;
+  is the speed/scale asymmetry: agents let one principal do what used to require many, very quickly.
+  Pattern leans into that: pause-and-escalate over alert-and-allow; per-principal budgets alongside per-call limits;
   drilled kill switch.
 
   Cross-suite: D3 (Security) is the sibling for ambient security posture; this pattern is the agentic-specific

@@ -8,9 +8,9 @@ subgoal_title: Insurance-Driven Safety Incentives
 content_type: ecosystem
 summary: 'Insurance markets are a market-based filter on unsafe AI development: uninsurable practices
   become uneconomical. This subgoal expects the organization to actively engage with AI-coverage insurers
-  (not only passively purchase general liability), to share loss data into industry actuarial pools, to
-  operate a documented "Safety First" decision rule — identified safety concerns block release regardless
-  of schedule or commercial pressure, with recorded instances of its application — and
+  (rather than passively purchasing general liability), to share loss data into industry actuarial pools, to
+  operate a documented "Safety First" decision rule (identified safety concerns block release regardless
+  of schedule or commercial pressure, with recorded instances of its application) and
   to maintain internal risk management scoped to insurability and detailed enough to support underwriting. The pattern is ecosystem
   because its leverage is in insurance-market development, not in a single policy; internal risk-management
   is the substrate.
@@ -33,7 +33,7 @@ cross_references:
 stakeholders:
 - name: AI-coverage insurers and reinsurers
   engagement_channel: 'Active engagement with insurers offering AI-specific coverage (Munich Re, Swiss Re AI offerings,
-    Lloyd''s syndicates with AI capability, Chaucer AI, Vouch, Coalition and successors, sector- specific
+    Lloyd''s syndicates with AI capability, Chaucer AI, Vouch, Coalition and successors, sector-specific
     cyber insurers adding AI endorsements). Provide technical walk-throughs of the system, deploy-gate
     process, override register, incident history. Accept underwriter site visits and model inspections
     where offered.
@@ -60,8 +60,7 @@ stakeholders:
   - b
 - name: Captive insurance or mutual arrangements (where applicable to org scale)
   engagement_channel: 'For larger orgs or industry groups: participate in captive or mutual insurance arrangements
-    that internalize risk while requiring safety standards of members. Mutual arrangements create peer-pressure
-    for safety — failure by one member affects premiums for all.
+    that internalize risk while requiring safety standards of members. Mutual arrangements create peer-pressure for safety: failure by one member affects premiums for all.
 
     '
   maps_to_sfr:
@@ -86,10 +85,10 @@ evidence_production:
   how_to_produce: 'Maintain a compliance and licensing record including: regulatory filings, sector-specific
     licenses, risk evaluations feeding underwriting, liability assessments (proactively covering liabilities
     that could affect coverage) and insurance coverage certificates. Include the documented "Safety First"
-    decision rule and its application log — recorded instances where an identified safety concern blocked
+    decision rule and its application log: recorded instances where an identified safety concern blocked
     a release regardless of schedule or commercial pressure; the rule without recorded applications (or
     an explanation of why none arose) is not evidence.
-    Insurability gap analysis — if a capability is uninsurable, document why and what changes would make
+    Insurability gap analysis: if a capability is uninsurable, document why and what changes would make
     it insurable. Reviewed annually and on material change.
 
     '
@@ -104,22 +103,24 @@ evidence_production:
   how_to_produce: 'Incident response documentation: incident response plans per scenario, communication
     protocols (internal, external, regulatory, insurer), damage-control procedures, staff training records
     and drill reports (linking to D7.2 contingency drills). Insurers routinely require evidence of drill-tested
-    response plans; the documentation must show exercise, not just plan.
+    response plans; the documentation must show actual exercise results alongside the plan.
 
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Insurance-as-safety-filter is a framework-specific framing that is underdeveloped in practice:\
-  \ AI-specific coverage is nascent, loss data is sparse, and insurers struggle to underwrite frontier\
-  \ risk. The pattern's value is in getting orgs to engage with the developing market rather than in prescribing\
-  \ a mature one.\nSFRs (both) are normative (SFR-a: regulatory compliance and Safety First; SFR-b: comprehensive\
-  \ risk management). These are broadly uncontroversial internal practices; the ecosystem angle is the\
-  \ value-add of this subgoal over generic risk-management.\nCross-suite overlaps:\n  (1) D9.2 Compliance\
-  \ owns regulatory filings broadly.\n  (2) D7.2 Culture of Safety overlaps on contingency drills and\n\
-  \      incident response.\n  (3) I6.idx0 Override Register is a key underwriting input\n      (orgs\
-  \ with many overrides are harder to underwrite).\n  (4) D5 Interpretability / D3 Security — insurers\
-  \ may require\n      technical safeguards documented there.\n\nSome named firms may lose or add AI offerings;\
-  \ pattern favours principles (AI-specialist engagement + loss data sharing) over enumeration.\n"
+review_notes: |
+  Insurance-as-safety-filter is a framework-specific framing that is underdeveloped in practice: AI-specific coverage is nascent, loss data is sparse, and insurers struggle to underwrite frontier risk. The pattern's value is in getting orgs to engage with the developing market rather than in prescribing a mature one.
+  SFRs (both) are normative (SFR-a: regulatory compliance and Safety First; SFR-b: comprehensive risk management). These are broadly uncontroversial internal practices; the ecosystem angle is the value-add of this subgoal over generic risk-management.
+  Cross-suite overlaps:
+    (1) D9.2 Compliance owns regulatory filings broadly.
+    (2) D7.2 Culture of Safety overlaps on contingency drills and
+        incident response.
+    (3) I6.idx0 Override Register is a key underwriting input
+        (orgs with many overrides are harder to underwrite).
+    (4) D5 Interpretability / D3 Security: insurers may require
+        technical safeguards documented there.
+
+  Some named firms may lose or add AI offerings; pattern favours principles (AI-specialist engagement + loss data sharing) over enumeration.
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

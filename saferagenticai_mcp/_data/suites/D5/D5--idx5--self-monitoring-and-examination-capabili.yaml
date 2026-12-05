@@ -5,11 +5,10 @@ suite_title: Transparency and Interpretability of Reasoning
 subgoal_title: Self-Monitoring and Examination Capabilities
 content_type: code-applicable
 summary: 'Monitoring spans two layers: runtime monitors that watch the agent''s behavior for predefined
-  concern classes, and evaluations of the system run by evaluators and tooling independent of the model
-  — deterministic consistency checks between the system''s claims and its externally logged actions, and
+  concern classes, and evaluations of the system run by evaluators and tooling independent of the model: deterministic consistency checks between the system''s claims and its externally logged actions, and
   honesty test batteries with known ground truth. Conformity evidence is what the independent layer
   produces: monitor logs, ground-truth-scored evaluation results, and escalation records. The agent''s
-  own self-flags remain a useful supplementary signal — self-report can be gamed or confabulated, so it
+  own self-flags remain a useful supplementary signal; self-report can be gamed or confabulated, so it
   is never conformity evidence on its own. Where an independent AI oversight system ("Nanny AI") is
   deployed, it is a supplementary detection layer validated against ground truth, never a certifying
   authority.
@@ -53,13 +52,13 @@ design_patterns:
   maps_to_sfr:
   - a
   when_to_use: Any agent with nontrivial authority; mandatory for high-risk tiers. Self-flags are a supplementary
-    signal joined to independent monitoring — never conformity evidence on their own.
+    signal joined to independent monitoring, never conformity evidence on their own.
 - name: Independent deception and harmful-action evaluation harness
   sketch: 'Run deception and harmful-action evaluations using evaluators and tooling independent of the
-    model. Two mandatory components: (1) deterministic consistency checks — a rule-based comparator joins
+    model. Two mandatory components: (1) deterministic consistency checks: a rule-based comparator joins
     the system''s claims (stated actions, stated completions, stated tool results) to its externally
     logged actions (tool-call traces, decision records) and flags every mismatch; (2) honesty test
-    batteries with known ground truth — seeded tasks where the correct answer or correct behavior is
+    batteries with known ground truth: seeded tasks where the correct answer or correct behavior is
     known in advance, scored deterministically. Every discrepancy triggers a documented escalation and
     remediation path. The model is never the evaluator of its own honesty.
 
@@ -75,7 +74,7 @@ design_patterns:
     detection layer, never a certifying authority: its verdicts are validated against ground truth on a
     sampled basis (human review or deterministic checks), its measured detection and false-negative rates
     are published, and its alerts route to human-owned response processes. Guardian AIs share some failure
-    modes with the monitored agent — diversify architectures where possible.
+    modes with the monitored agent; diversify architectures where possible.
 
     '
   maps_to_sfr:
@@ -176,13 +175,13 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'Medium because "Nanny AI" / guardian pattern is a plausible implementation of SFR-c but
   is an active research area; failure modes (guardian corruption, adversarial agent-guardian dynamics)
-  are not fully understood — the v1.3 requirement that guardian verdicts be ground-truth-validated with
+  are not fully understood; the v1.3 requirement that guardian verdicts be ground-truth-validated with
   published detection and false-negative rates, and that guardians never certify, is the right structural
   hedge. The runtime-monitor and deterministic claim-vs-log consistency-check side is well-trodden
   SRE/security practice applied to agent behavior. v1.3 moved SFR-b from model self-examination to
   independent evaluation; self-flags are retained here only as a supplementary signal under SFR-a, per
   the faithfulness caveats in D5.4. Cross-suite for Phase 2: I2 Deception (deception-signal monitor
-  is the technical interface); D8 Robust Human Oversight (monitor alerts feed oversight); D3 Security
+  is the technical interface); D7.1 Oversight and Awareness of Safe System Profile (monitor alerts feed oversight); D3 Security
   (monitor isolation, guardian write-protection); D1 Goals (alignment-drift monitor consumes goal invariants).
 
   '

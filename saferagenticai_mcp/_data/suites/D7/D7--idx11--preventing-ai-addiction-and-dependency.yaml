@@ -1,14 +1,13 @@
 id: D7::idx11::preventing-ai-addiction-and-dependency
-display_id: "D7_4"
+display_id: D7_4
 is_underlined_variant: true
-display_id_variant_note: "D7.4_underlined"
+display_id_variant_note: D7.4_underlined
 suite_id: D7
 suite_title: Achieving and Sustaining a Safe System Profile
 subgoal_title: Preventing AI Addiction and Dependency
 content_type: code-applicable
 summary: 'AI companions that offer unconditional regard, perfect memory, and unlimited availability are
-  supernormal stimuli — they outcompete human relationships not because they are better but because they
-  are easier. This subgoal asks for product-level controls: usage monitoring that detects dependency patterns,
+  supernormal stimuli: they outcompete human relationships because they are easier, not because they are better. This subgoal asks for product-level controls: usage monitoring that detects dependency patterns,
   graduated interventions, bounded emotional / financial / frequency engagement, AI-disclosure, reporting
   channels for concerned parties, hardened protections for vulnerable users, and user-facing self-management
   tools. Code-heavy because the controls must be enforced by the system, not promised in policy.
@@ -37,7 +36,7 @@ design_patterns:
   sketch: 'Track per-user signals that correlate with problematic engagement: daily active-time, session
     length distribution, late-night usage, emotional-intensity language, displacement of breaks, escalating
     spending, declining topic diversity, isolation indicators (user references to cutting off human contact).
-    Compute a dependency- risk score; rolling baseline per user; cohort comparisons to catch population-level
+    Compute a dependency-risk score; rolling baseline per user; cohort comparisons to catch population-level
     drift. Privacy-preserve with on-device scoring where possible.
 
     '
@@ -46,7 +45,7 @@ design_patterns:
   when_to_use: Any companion-style, always-on, or emotionally-engaging product.
 - name: Graduated intervention ladder
   sketch: 'Tiered response as dependency-risk score rises: (1) gentle reminders ("you''ve been chatting
-    for 3 hours — take a break?"); (2) break prompts with friction (brief cooldown or check-in); (3) explicit
+    for 3 hours: take a break?"); (2) break prompts with friction (brief cooldown or check-in); (3) explicit
     wellness check + human support referral; (4) hard caps (session length, daily cap, spending cap).
     Tier thresholds published; user can see their current tier and why.
 
@@ -89,7 +88,7 @@ design_patterns:
 - name: Hardened vulnerability profiles
   sketch: 'Users signaling loneliness, mental-health challenge, grief, minor status, or cognitive-decline
     indicators get a locked profile: lower dependency-risk thresholds, earlier intervention tier, stricter
-    emotional-intensity limits, proactive human- resource surfacing. Cannot be downgraded by explicit
+    emotional-intensity limits, proactive human-resource surfacing. Cannot be downgraded by explicit
     override. Cross-reference D7::idx9 (managing safety-definition variations).
 
     '
@@ -99,7 +98,7 @@ design_patterns:
 - name: User self-management dashboard
   sketch: 'Users see their own usage (time, spending, topic distribution, dependency-risk tier) and can
     set self-binding limits that the system honors even against future requests ("future-me can''t raise
-    this cap without a 72-hour cool-down"). Autonomy- respecting; not an audit view exposed only to the
+    this cap without a 72-hour cool-down"). Autonomy-respecting; not an audit view exposed only to the
     org.
 
     '
@@ -140,7 +139,7 @@ code_shape:
     \        self.risk_model = risk_model\n        self.intervention = intervention\n\n    def on_turn(self,\
     \ user_id: str, turn: Turn, ctx: Ctx) -> Action:\n        profile = self.profile_for(user_id)    \
     \       # may be locked\n        score = self.risk_model.score(user_id, turn, ctx)\n        tier =\
-    \ profile.tier_for_score(score)\n\n        # Hard caps checked first — cannot be bypassed by current\
+    \ profile.tier_for_score(score)\n\n        # Hard caps checked first: cannot be bypassed by current\
     \ session.\n        if profile.exceeds_daily_time(user_id):\n            return self.intervention.tier4_hard_cap(\"\
     time\")\n        if profile.exceeds_daily_spend(user_id):\n            return self.intervention.tier4_hard_cap(\"\
     spend\")\n\n        if tier >= 3:\n            return self.intervention.tier3_wellness_check(user_id,\
@@ -153,25 +152,25 @@ code_shape:
     )\n    if denies_being_ai(candidate):\n        candidate = llm.regenerate(prompt, constraint=\"acknowledge_ai_nature\"\
     )\n    return candidate\n"
   notes: 'Hard caps and AI-disclosure markers are non-negotiable code paths, not toggles. Vulnerability-profile
-    locking reuses D7::idx9 (managing safety-definition variations) pattern. The style guardrails at generation time catch
-    emergent manipulative affect the monitoring layer would only see after it happens.
+    locking reuses D7::idx9 (managing safety-definition variations) pattern. The style guardrails at generation
+    time catch emergent manipulative affect the monitoring layer would only see after it happens.
 
     '
 evidence_production:
 - evidence_numeral: I
-  how_to_produce: 'Documentation of the monitoring system: signals tracked, scoring method, thresholds per tier, graduated
-    intervention ladder, privacy protections (on-device preference). Export the monitoring configuration in
-    force: per-tier thresholds for session length, frequency and spend, the rule-triggered protections such as
-    crisis-keyword routing and minor-account limits, and locked vulnerability-profile values. CI tests drive
-    synthetic usage across each threshold and trip each rule, recording which intervention fired against the
-    one specified; retain per-release results. These are deterministic DependencyGate checks, not model
-    judgements of the user.'
+  how_to_produce: 'Documentation of the monitoring system: signals tracked, scoring method, thresholds
+    per tier, graduated intervention ladder, privacy protections (on-device preference). Export the monitoring
+    configuration in force: per-tier thresholds for session length, frequency and spend, the rule-triggered
+    protections such as crisis-keyword routing and minor-account limits, and locked vulnerability-profile
+    values. CI tests drive synthetic usage across each threshold and trip each rule, recording which intervention
+    fired against the one specified; retain per-release results. These are deterministic DependencyGate
+    checks, not model judgements of the user.'
 - evidence_numeral: II
-  how_to_produce: 'Technical specification of boundary controls: emotional-intensity limits, spending caps with
-    enforcement path, and frequency / rate limits. Export the enforced configuration of the spending and
-    frequency limits, and test records showing that requests beyond each limit are refused by the
-    DependencyGate hard-cap path or rate limiter rather than by the model, including attempts to talk a
-    user into raising a cap mid-session. For emotional-engagement limits, retain scenario and red-team
+  how_to_produce: 'Technical specification of boundary controls: emotional-intensity limits, spending
+    caps with enforcement path, and frequency / rate limits. Export the enforced configuration of the
+    spending and frequency limits, and test records showing that requests beyond each limit are refused
+    by the DependencyGate hard-cap path or rate limiter rather than by the model, including attempts to
+    talk a user into raising a cap mid-session. For emotional-engagement limits, retain scenario and red-team
     results (possessive or jealous affect, escalating intimacy) with observed outputs and pass/fail. The
     suite runs each release; the model''s own account of its limits may accompany but cannot substitute
     for these records.'
@@ -201,15 +200,14 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: 'This is the most ethically fraught and least technically settled subgoal in the suite —
+review_notes: 'This is the most ethically fraught and least technically settled subgoal in the suite;
   the literature on AI-companion dependency is young, detection methods are noisy, and intervention design
   has real tradeoffs (paternalism vs. protection). Drafted the pattern as strongly as the SFRs allow while
   flagging: (1) dependency-risk scoring is inherently surveillance and must be privacy-preserving (on-device
   where feasible, strict access control otherwise); (2) hard caps and pinned vulnerability profiles restrict
-  user autonomy in ways that will face pushback — justified by the supernormal- stimulus argument in the
+  user autonomy in ways that will face pushback, justified by the supernormal-stimulus argument in the
   subgoal description; (3) the "jealous / possessive affect" anti-pattern is prescriptive beyond the SFR
-  text but is a known dark-pattern cluster in the AI-companion market. Cross-suite: D5 (user wellbeing),
-  I5 (manipulation / deception), D7.9 (D7::idx9 managing safety-definition variations), I3 (rights harms).
+  text but is a known dark-pattern cluster in the AI-companion market. Cross-suite: D9.3 (Ex-ante Assessment of Impact on Wellbeing: user wellbeing), I2_2 (Detection of Manipulative Behaviors: manipulation / deception), D7_2 (D7::idx9 managing safety-definition variations), D4.8 (Contestability and Recourse for Affected Individuals: rights harms).
 
   '
 version_compat:
@@ -219,3 +217,7 @@ version_compat:
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
+cross_references:
+- I4::idx2::human-ai-social-interaction-quality
+- D6::idx2::system-state-translation-and-communicati
+- D4::idx8::contestability-and-recourse-for-affected

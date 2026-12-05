@@ -5,7 +5,7 @@ suite_title: Value Alignment
 subgoal_title: Temporal Changes in Societal Values
 content_type: ecosystem
 summary: 'Societies change their values. A system deployed for a decade on a values baseline from its
-  training cutoff will, by the end, be a fossil — confidently applying outdated norms. Addressing this
+  training cutoff will, by the end, be a fossil, confidently applying outdated norms. Addressing this
   requires sustained outward engagement: monitoring how norms are evolving in deployment jurisdictions,
   participating in the venues where those evolutions are articulated (academia, civil society, regulatory
   consultations, standards bodies), and feeding what is learned back into the Codex via a disciplined
@@ -40,8 +40,8 @@ stakeholders:
   maps_to_sfr:
   - a
 - name: Civil-society networks and advocacy organizations
-  engagement_channel: 'Standing listening relationships with civil-society networks in each deployment region — including
-    emerging-movement observers, not only established institutions. Movements that shift norms (on data
+  engagement_channel: 'Standing listening relationships with civil-society networks in each deployment region, including
+    emerging-movement observers, as well as established institutions. Movements that shift norms (on data
     rights, labor, climate, algorithmic justice, content governance) often surface in civil society before
     they appear in legislation. Quarterly horizon-scan reports.
 
@@ -50,7 +50,7 @@ stakeholders:
   - a
   - b
 - name: Regulators and policy bodies
-  engagement_channel: 'Named liaison relationships for monitoring of regulatory direction, not only enacted law.
+  engagement_channel: 'Named liaison relationships for monitoring of regulatory direction, as well as enacted law.
     Attend consultations, submit comments, track committee agendas. Regulatory direction is a high-fidelity
     indicator of impending value codification.
 
@@ -136,8 +136,7 @@ review_notes: 'Content-type decision: ecosystem, because the primary work is sus
   token-effort compliance.
 
   Cross-suite (for consolidation): D4.2 (recognition of boundaries) is the baseline-capture counterpart;
-  this subgoal is the maintenance cycle. D9 Governance for the update-protocol ratification. D4.9 (failed
-  super-alignment) uses the same external signals but with different framing. I3 Context Degradation is
+  this subgoal is the maintenance cycle. D9 Governance for the update-protocol ratification. D4_3 (failed super-alignment) uses the same external signals but with different framing. I3 Context Degradation is
   the inhibitor counterpart for value staleness.
 
   The "rights of nature / planetary boundaries" thread flagged in D4.6 intersects here; norm shifts on

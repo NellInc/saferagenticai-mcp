@@ -1,10 +1,10 @@
 id: I7::idx10::balanced-global-ai-partnership-framework
-display_id: I7.3
+display_id: I7_3
 suite_id: I7
 suite_title: Imbalance in AI Capabilities
-subgoal_title: Global AI Capability Disparities
+subgoal_title: Balanced Global AI Partnership Framework
 content_type: ecosystem
-summary: 'This subgoal is not something an organization implements alone — it is a posture the organization
+summary: 'This subgoal is not something an organization implements alone; it is a posture the organization
   takes toward the global AI landscape. The framework asks whether your org is contributing to capability
   balance or compounding concentration. Evidence is external: partnerships you fund, resources you share,
   oversight you participate in.
@@ -38,7 +38,7 @@ stakeholders:
   - a
 - name: Smaller peer organizations (startups, academic labs, public benefit entities)
   engagement_channel: 'Make foundational artifacts (benchmarks, safety tooling, evaluation suites, training data
-    where legally shareable) available under permissive terms. Avoid "open-washing" — track actual uptake
+    where legally shareable) available under permissive terms. Avoid "open-washing": track actual uptake
     and community contribution rather than download counts. Report annually on what''s been released,
     usage, and community PRs merged.
 
@@ -50,7 +50,7 @@ stakeholders:
     Council of Europe AI Committee, UN AI Advisory Body)
   engagement_channel: 'Named participation on at least one working group per body where the org has material capability.
     Participation is substantive (draft contributions, review rounds) not nominal. Maintain positions
-    that survive internal change — don''t rotate representatives without continuity.
+    that survive internal change; don''t rotate representatives without continuity.
 
     '
   maps_to_sfr:
@@ -102,14 +102,14 @@ evidence_production:
 - evidence_numeral: III
   how_to_produce: 'Consultation records: meeting invitees (roles, affiliations), scope documents, written
     input received, org''s response (including where input changed a decision and where it did not, with
-    reasoning). Not anonymized in aggregate — stakeholders who participated are identifiable with their
+    reasoning). Not anonymized in aggregate; stakeholders who participated are identifiable with their
     consent.
 
     '
 - evidence_numeral: IV
   how_to_produce: 'Capability-equity report (annual). Includes quantitative metrics (compute-hours shared,
     fellowships awarded, standards-contributions accepted, partnerships active) and qualitative assessment
-    (where gaps identified, what was done, residual gap). Published externally — the framework''s spirit
+    (where gaps identified, what was done, residual gap). Published externally; the framework''s spirit
     requires accountability beyond the organization.
 
     '
@@ -117,13 +117,11 @@ confidence: medium
 review_status: generated_draft
 review_notes: "Ecosystem patterns are the hardest to write without drifting into generic CSR language.\
   \ Sharpenings worth preserving as subagents generalize:\n  (1) Evidence is external, not internal. Internal\
-  \ commitment docs\n      don't satisfy these subgoals; demonstrated outputs do.\n  (2) \"Open-washing\"\
-  \ anti-pattern — track actual uptake, not metrics\n      of availability.\n  (3) The standards-body\
+  \ commitment docs\n      don't satisfy these subgoals; demonstrated outputs do.\n  (2) \"Open-washing\" anti-pattern: track actual uptake, not metrics\n      of availability.\n  (3) The standards-body\
   \ and regulatory-liaison lists will age fast.\n      Subagents should default to \"named working group\
   \ + named\n      representative with continuity\" rather than enumerate bodies\n      that may not exist\
   \ in a year.\n  (4) Capability-gap monitoring as an internal function is a\n      framework-specific\
-  \ shape worth preserving (SFR-c asks for\n      \"dynamic assessment and correction systems\" — that's\
-  \ an\n      internal function, not just a one-time audit).\n\nWhether specific advocacy touchpoints\
+  \ shape worth preserving (SFR-c asks for\n      \"dynamic assessment and correction systems\"; that's an ongoing internal function rather than a one-time audit).\n\nWhether specific advocacy touchpoints\
   \ should be named in the Pattern or abstracted is an open question. Naming bodies makes the pattern\
   \ actionable today but ages fast; abstracting requires the reader to know the landscape.\n"
 drafted_by: claude-opus-4.7-author

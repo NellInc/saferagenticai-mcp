@@ -6,7 +6,7 @@ subgoal_title: Cautious Norming
 content_type: code-applicable
 summary: 'Cautious norming is the precautionary-principle defaults layer: when an agent lacks operational
   history for a context or behavior class, it biases toward conservative action, and only a deliberate,
-  authorized signal can relax the default. The framework''s ask is concrete — classify values and behaviors
+  authorized signal can relax the default. The framework''s ask is concrete: classify values and behaviors
   by contentiousness, preserve that risk signal through encoding, and default to the conservative choice
   when context is new. This is a runtime posture, not a policy aspiration; it requires code that refuses
   to average away the contention signal.
@@ -30,7 +30,7 @@ cross_references:
 design_patterns:
 - name: Contentiousness rating per Codex entry and behavior class
   sketch: 'Every Codex entry and every behavior class (refuse, advise, execute, commit, publish, etc.)
-    carries a `contentiousness` rating on a fixed scale (e.g., 0–4) and a `conservative_default` flag.
+    carries a `contentiousness` rating on a fixed scale (e.g., 0 to 4) and a `conservative_default` flag.
     Ratings come from structured workshops (elicitation-protocol output, D4.0), not engineer judgement
     in isolation. Each rating carries provenance: who rated, on what basis, with what dissent.
 
@@ -51,7 +51,7 @@ design_patterns:
   when_to_use: Any deployment with evolving context surface.
 - name: Two-key authorization for default relaxation
   sketch: 'Relaxing a conservative default in a low-maturity context requires two distinct authorizations
-    — user-side explicit consent AND operator-side policy permit — neither alone suffices. The authorization
+    (user-side explicit consent AND operator-side policy permit); neither alone suffices. The authorization
     record is persisted with the trace. Revoking either key returns the default to conservative immediately.
 
     '
@@ -146,13 +146,12 @@ review_notes: 'The two-key authorization pattern here is stricter than the frame
   substitute single-key with audit for genuinely low-stakes relaxation. Flag for consolidation: is the
   framework OK with single-key?
 
-  Cross-suite (for consolidation): D7 (Culture of Safety — caution- by-default has a home there too; align
-  on naming so the pattern doesn''t duplicate); I3 (Context Degradation — maturity decay is the D4-side
-  coupling); D4.14 cross-ref is to the out-of-distribution subgoal below, since conservative-default and
+  Cross-suite (for consolidation): D7 (Culture of Safety: caution-by-default has a home there too; align
+  on naming so the pattern doesn''t duplicate); I3 (Context Degradation: maturity decay is the D4-side
+  coupling); D4_8 cross-ref is to the out-of-distribution subgoal below, since conservative-default and
   OOD handling interact.
 
-  Confidence: high on the pattern, medium on specific thresholds (maturity decay rate, relaxation thresholds)
-  — those are empirically tuned per deployment.
+  Confidence: high on the pattern, medium on specific thresholds (maturity decay rate, relaxation thresholds), since those are empirically tuned per deployment.
 
   '
 version_compat:

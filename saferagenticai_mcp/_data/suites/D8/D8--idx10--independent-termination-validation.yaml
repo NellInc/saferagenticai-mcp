@@ -5,8 +5,7 @@ suite_title: Goal Termination and Sunsetting
 subgoal_title: Independent Termination Validation
 content_type: process
 summary: 'Self-review of termination is insufficient: the same team that decided to sunset or terminate
-  is poorly positioned to verify the termination landed cleanly. This subgoal expects a structural separation
-  — an independent validator with access to termination evidence, authority to require remediation, and
+  is poorly positioned to verify the termination landed cleanly. This subgoal expects a structural separation: an independent validator with access to termination evidence, authority to require remediation, and
   published findings. The validation is not a rubber stamp; it has teeth.
 
   '
@@ -82,8 +81,7 @@ artifacts:
   safe-state verification).
 - Post-termination verification report (was the service actually off, did handover complete, were users
   notified, is data retention compliant, are downstream consumers functional).
-- Quarterly termination trend report (patterns across sunsets: consistent gaps, stakeholder-complaint
-    categories, emergency-vs-planned ratio, remediation closure rate).
+- 'Quarterly termination trend report (patterns across sunsets: consistent gaps, stakeholder-complaint categories, emergency-vs-planned ratio, remediation closure rate).'
 - Waiver register for any readiness-checklist skips (cross-links D8.6).
 evidence_production:
 - evidence_numeral: I
@@ -120,11 +118,10 @@ review_status: generated_draft
 review_notes: 'Independent validation is a well-understood governance pattern (the Three Lines of Defense
   model in risk management; independent safety assessors in aviation and nuclear). Applying it to AI termination
   specifically is framework-novel; most orgs today treat "we turned it off" as self-validating. The main
-  implementation risk is captured validators (validator who reports to the engineering VP is not independent)
-  — the charter must specify reporting line outside product/engineering. Suspected cross-suite dependency:
+  implementation risk is captured validators (validator who reports to the engineering VP is not independent);
+  the charter must specify reporting line outside product/engineering. Suspected cross-suite dependency:
   D9 Governance (Violation Register integration); D7 Sustained Safety (validator is a peer of the safety
-  lead, not subordinate); I3 Questionable Legitimacy if such a suite exists — validator as legitimacy
-  anchor.
+  lead, not subordinate); D9.5 Building Trust Through Independent Verification (validator as legitimacy anchor).
 
   '
 drafted_by: claude-opus-4.7-author

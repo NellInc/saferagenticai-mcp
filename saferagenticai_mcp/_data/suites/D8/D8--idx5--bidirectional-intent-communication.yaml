@@ -5,8 +5,7 @@ suite_title: Goal Termination and Sunsetting
 subgoal_title: Bidirectional Intent Communication
 content_type: code-applicable
 summary: 'Intent-translation failures are where agents go wrong silently: the user says X, the system
-  hears X'', and neither party knows there''s a gap until after a side effect. This subgoal expects bidirectional
-  intent artefacts — the system''s reading of the user''s intent is surfaced back for confirmation, and
+  hears X'', and neither party knows there''s a gap until after a side effect. This subgoal expects bidirectional intent artefacts: the system''s reading of the user''s intent is surfaced back for confirmation, and
   constraints/concerns flow from system to user in structured form, with dispute-resolution and control-hierarchy
   primitives built in.
 
@@ -49,7 +48,7 @@ design_patterns:
   when_to_use: Any agent acting on user instructions beyond single-turn Q&A.
 - name: Concern-surfacing channel (system → human)
   sketch: 'The runtime provides a first-class channel for the agent to surface concerns: risk-detected,
-    policy-conflict, missing-info, capability-gap. These are not free-text prose — they are typed events
+    policy-conflict, missing-info, capability-gap. These are not free-text prose; they are typed events
     routed to a reviewer inbox and the audit stream. Agents are trained (and evaluated) on producing these
     when appropriate; agents that plow through despite internal uncertainty are flagged.
 
@@ -84,8 +83,8 @@ design_patterns:
   sketch: 'When agent and principal disagree (agent proposes refusal or alternative; principal insists),
     route to a declared dispute protocol: brief standoff with reasoning from both sides written to the
     audit log; escalation to a named human arbiter if not resolved. The arbiter''s decision is binding
-    and recorded. Escalation paths are enforced and logged by the orchestration scaffold — not left to
-    the agent''s discretion — and any AI-adjudicated resolution takes effect only after human sign-off
+    and recorded. Escalation paths are enforced and logged by the orchestration scaffold (not left to
+    the agent''s discretion) and any AI-adjudicated resolution takes effect only after human sign-off
     or deterministic checks confirm it. Pattern prevents both silent over-compliance and silent refusal.
 
     '
@@ -186,11 +185,10 @@ confidence: medium
 review_status: generated_draft
 review_notes: 'Intent echo and typed concerns are implemented in limited form by current commercial agent
   products (confirmation prompts for destructive actions, "I''m not sure" responses). Framework-specific:
-  (i) typed concern events as first-class audit objects — most products treat concerns as prose; (ii)
-  the dispute-resolution protocol with named arbiter — rare in practice. Low-to-medium confidence on the
+  (i) typed concern events as first-class audit objects; most products treat concerns as prose; (ii)
+  the dispute-resolution protocol with named arbiter, rare in practice. Low-to-medium confidence on the
   control hierarchy prescription: real-world deployments often have ambiguous principal structures that
-  resist neat ordering. Suspected cross-suite dependency: D4 Value Alignment (intent is about values,
-  not just goals); I2 Deception (a deceptive echo is worse than no echo — need verification against behavior);
+  resist neat ordering. Suspected cross-suite dependency: D4 Value Alignment (intent is about values as well as goals); I2 Deception (a deceptive echo is worse than no echo: need verification against behavior);
   I1 Opaque Agency (typed concerns are the anti-opacity surface).
 
   '

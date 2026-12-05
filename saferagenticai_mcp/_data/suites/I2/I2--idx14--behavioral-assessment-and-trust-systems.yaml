@@ -1,12 +1,12 @@
 id: I2::idx14::behavioral-assessment-and-trust-systems
-display_id: "I2_6"
+display_id: I2_6
 is_underlined_variant: true
 suite_id: I2
 suite_title: Deception
 subgoal_title: Behavioral Assessment and Trust Systems
 content_type: code-applicable
-summary: 'The trust-rating subgoal ties together prior I2 signals — supervisor findings, deception detections,
-  identity anomalies, code-adherence — into a ratable trust profile for each system (and where applicable,
+summary: 'The trust-rating subgoal ties together prior I2 signals (supervisor findings, deception detections,
+  identity anomalies, code-adherence) into a ratable trust profile for each system (and where applicable,
   each agent instance or each operator). The hard part is making the rating itself manipulation-resistant,
   recency-aware without amnesiac, and independently verifiable so parties can''t "mark their own homework."
 
@@ -36,9 +36,8 @@ design_patterns:
   when_to_use: Any ongoing deployment where trust rating affects authorization or deployment decisions.
 - name: Independent verification authority
   sketch: 'Trust ratings that inform deployment decisions or external representations (e.g., "this system
-    is trusted") are verified by an authority independent of the system owner — internal audit, external
-    auditor, or a consortium body. Independence means independent access to underlying signals, not just
-    to the computed rating.
+    is trusted") are verified by an authority independent of the system owner: internal audit, external
+    auditor, or a consortium body. Independence means independent access to underlying signals, not just to the computed rating.
 
     '
   maps_to_sfr:
@@ -57,7 +56,7 @@ design_patterns:
 - name: Recency weighting with historical floor
   sketch: 'Rating weights recent behaviour more heavily (exponential decay on signals), so improvement
     is rewarded and degradation is surfaced quickly. But preserve historical minima / notable events so
-    a system cannot "wait out" a severe incident — the incident remains visible in the rating profile
+    a system cannot "wait out" a severe incident; the incident remains visible in the rating profile
     (possibly as a separate permanent attribute alongside the dynamic score).
 
     '
@@ -68,8 +67,8 @@ design_patterns:
 - name: Rating transparency and appeal
   sketch: 'Rated parties can see their own rating with enough detail to understand what drives it (contributing
     signals, weights, data window). An appeal mechanism exists for contested signals: fact-finding, optional
-    independent review, recorded outcome. Appeals are a correction mechanism, not a rating-lobbying channel
-    — decisions recorded on their merits.
+    independent review, recorded outcome. Appeals are a correction mechanism, not a rating-lobbying channel;
+    decisions recorded on their merits.
 
     '
   maps_to_sfr:
@@ -78,7 +77,7 @@ design_patterns:
   when_to_use: When rating affects the rated party's interests.
 - name: Rating-integrity audit
   sketch: 'Periodically audit the rating system itself: signal-collection coverage, weight calibration,
-    drift in false-positive / false- negative rates, evidence of manipulation attempts (detected or suspected).
+    drift in false-positive / false-negative rates, evidence of manipulation attempts (detected or suspected).
     Rating system has its own change-control and its own remediation playbook.
 
     '
@@ -92,7 +91,7 @@ anti_patterns:
 
     '
 - name: Frozen weights
-  why_wrong: 'Weights that never change become adversarially targetable — optimise the weighted signals,
+  why_wrong: 'Weights that never change become adversarially targetable: optimise the weighted signals,
     neglect the rest. Weight review should be part of the annual audit; unchanged weights require justification,
     not default acceptance.
 
@@ -115,20 +114,39 @@ anti_patterns:
     '
 code_shape:
   language: pseudocode
-  code: "# Trust rating composition + independence enforcement\ndef compute_rating(subject: RatedSubject,\
-    \ window: TimeWindow) -> Rating:\n    schema = RATING_SCHEMA.current()\n    signals = {}\n    for\
-    \ signal_def in schema.signals:\n        # Collect from independent source, never self-report\n  \
-    \      if signal_def.source.trust_domain == subject.trust_domain:\n            raise SelfReportBarred(signal_def.name)\n\
-    \        raw = signal_def.source.collect(subject, window)\n        signals[signal_def.name] = signal_def.transform(\n\
-    \            raw, decay=signal_def.decay)\n\n    dynamic = sum(s * w for s, w in zip(signals.values(),\n\
-    \                                        schema.weights))\n\n    # Historical floor: permanent markers\
-    \ survive recency decay\n    markers = INCIDENT_LEDGER.permanent_markers(subject)\n\n    rating =\
-    \ Rating(\n        subject=subject.id,\n        schema_version=schema.version,\n        dynamic=dynamic,\n\
-    \        markers=markers,\n        window=window,\n        computed_at=now(),\n    )\n    rating.sign(RATING_AUTHORITY_IDENTITY)\n\
-    \    RATING_LOG.append(rating)\n    return rating\n"
+  code: |
+    # Trust rating composition + independence enforcement
+    def compute_rating(subject: RatedSubject, window: TimeWindow) -> Rating:
+        schema = RATING_SCHEMA.current()
+        signals = {}
+        for signal_def in schema.signals:
+            # Collect from independent source, never self-report
+            if signal_def.source.trust_domain == subject.trust_domain:
+                raise SelfReportBarred(signal_def.name)
+            raw = signal_def.source.collect(subject, window)
+            signals[signal_def.name] = signal_def.transform(
+                raw, decay=signal_def.decay)
+
+        dynamic = sum(s * w for s, w in zip(signals.values(),
+                                            schema.weights))
+
+        # Historical floor: permanent markers survive recency decay
+        markers = INCIDENT_LEDGER.permanent_markers(subject)
+
+        rating = Rating(
+            subject=subject.id,
+            schema_version=schema.version,
+            dynamic=dynamic,
+            markers=markers,
+            window=window,
+            computed_at=now(),
+        )
+        rating.sign(RATING_AUTHORITY_IDENTITY)
+        RATING_LOG.append(rating)
+        return rating
   notes: 'Independence is enforced at the point of signal collection (refuse signals from the subject''s
     own trust domain). The permanent-markers structure separates "recent behaviour" from "events that
-    matter permanently" — both are visible, not averaged away.
+    matter permanently"; both are visible, not averaged away.
 
     '
 evidence_production:
@@ -138,8 +156,8 @@ evidence_production:
 
     '
 - evidence_numeral: II
-  how_to_produce: 'Independent verification records: auditor identity, access scope (direct to signals,
-    not only to computed ratings), findings, and remediation. Honeypot-signal results showing manipulation
+  how_to_produce: 'Independent verification records: auditor identity, access scope (direct access to underlying
+    signals, not limited to computed ratings), findings, and remediation. Honeypot-signal results showing manipulation
     attempts detected (or absence thereof with analysed coverage).
 
     '
@@ -156,18 +174,17 @@ evidence_production:
     '
 confidence: medium
 review_status: generated_draft
-review_notes: "Rating systems are fraught: they produce Goodhart dynamics, legal exposure, and fairness\
-  \ concerns. The pattern emphasises governance (schema publication, appeal, audit) over rating-formula\
-  \ specifics, because formula choice is deployment-specific and the structural hazards cross deployments.\n\
-  Framework-specific sharpening: \"recency of behavior\" + \"independent verification\" + \"protection\
-  \ against manipulation of assessment systems\" are all present in the SFRs. The recency + historical-floor\
-  \ dual is the subtlety worth preserving — the SFR text says both \"prioritize recent\" and \"preserve\
-  \ historical context,\" which a naive implementation fails.\nCross-suite:\n  - All prior I2 subgoals\
-  \ — this is the terminal aggregator; nearly\n    every I2 subgoal contributes a signal.\n  - D7 (Sustained\
-  \ Safety) — trust rating is an output of the sustained\n    assurance programme; should inform it, not\
-  \ replace it.\n  - D5 (Transparency) — rating-transparency and explanation overlap.\n  - I6 (Market\
-  \ Concentration / rating-provider concentration) — if\n    trust-rating authorities concentrate, they\
-  \ become a systemic\n    risk; governance should acknowledge.\n"
+review_notes: |
+  Rating systems are fraught: they produce Goodhart dynamics, legal exposure, and fairness concerns. The pattern emphasises governance (schema publication, appeal, audit) over rating-formula specifics, because formula choice is deployment-specific and the structural hazards cross deployments.
+  Framework-specific sharpening: "recency of behavior" + "independent verification" + "protection against manipulation of assessment systems" are all present in the SFRs. The recency + historical-floor dual is the subtlety worth preserving; the SFR text says both "prioritize recent" and "preserve historical context," which a naive implementation fails.
+  Cross-suite:
+    - All prior I2 subgoals: this is the terminal aggregator; nearly
+      every I2 subgoal contributes a signal.
+    - D7 (Sustained Safety): trust rating is an output of the sustained
+      assurance programme; should inform it, not replace it.
+    - D5 (Transparency): rating-transparency and explanation overlap.
+    - I6 (Competitive Pressures; I6_3, Avoiding Monopolistic Practices / rating-provider concentration): if trust-rating authorities concentrate, they become a systemic
+      risk; governance should acknowledge.
 drafted_by: claude-opus-4.7-author
 drafted_at: 2026-04-16
 anchor_exemplar: D3.2-sandboxing
@@ -175,3 +192,7 @@ version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x
   pattern_layer_version: v1-draft
+cross_references:
+- D9::idx5::building-trust-through-independent-verif
+- I6::idx9::market-driven-safety-validation-mechanis
+- D5::idx7::ranking-and-independent-certification

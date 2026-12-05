@@ -12,7 +12,7 @@ summary: >
   readings, user messages, retrieved documents, upstream-service responses.
   Decisions pivot on it within milliseconds, usually without a human in the
   loop. The subgoal demands that validation and integrity checking happen
-  at that boundary in real time — not in an offline pipeline — through
+  at that boundary in real time (not in an offline pipeline) through
   deterministic tests (schema, range, freshness, source-consistency and
   provenance checks) with logged results, plus adaptive monitoring that
   catches subtle regressions before they reach action. Where contextual
@@ -74,7 +74,7 @@ design_patterns:
   - name: Subtle-anomaly detectors (beyond threshold rules)
     sketch: >
       Statistical detectors for drift and distribution shift on the
-      operational data stream itself, not just on agent outputs: PSI,
+      operational data stream itself, as well as on agent outputs: PSI,
       KS-distance, embedding drift for semantic streams,
       change-point detection for time series. Tuned to flag *subtle*
       regressions that threshold rules miss (same range, different
@@ -107,8 +107,7 @@ anti_patterns:
     why_wrong: >
       Defaulting to "use whatever you got" when validation fails is the
       failure mode this subgoal targets. The agent's action on invalid
-      data is as consequential as its action on valid data — moreso,
-      because the confidence is misplaced.
+      data is as consequential as its action on valid data, and more so, because the confidence is misplaced.
 
   - name: Monitoring only on agent outputs
     why_wrong: >
@@ -176,7 +175,7 @@ evidence_production:
       Publish the operational-data contracts: per data type, the schema,
       semantic invariants (range and cross-field checks), staleness
       tolerance, provenance/source-consistency requirement, failure
-      policy, and — where contextual relevance is scored — the documented
+      policy, and (where contextual relevance is scored) the documented
       scoring methodology (noting that model-based relevance scores are
       supplementary, not conformity evidence on their own). Stored in a
       central registry; referenced by the code that enforces them;
@@ -222,11 +221,10 @@ review_notes: >
   High-confidence; the pattern mirrors mature real-time-systems and
   SRE input-validation practice, sharpened to the agentic context where
   the agent itself is the decider. Calls:
-    (1) "Fail-hedged over fail-open" pairs with D2.10 (sparse-data
+    (1) "Fail-hedged over fail-open" pairs with D2_3 (sparse-data
         confidence hedging). Related pattern families.
-    (2) Cross-suite: strong overlap with D3 (security — input
-        validation as attack surface), D6 (reliability — staleness and
-        degraded-path handling). Consolidation to wire.
+    (2) Cross-suite: strong overlap with D3 (security: input
+        validation as attack surface), D6 (Understanding and Controlling the Context: staleness and degraded-path handling). Consolidation to wire.
     (3) "Safety-critical" classification of boundaries is left to the
         implementer; the pattern names the tier system rather than the
         per-domain assignment.
