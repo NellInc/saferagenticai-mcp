@@ -1,17 +1,16 @@
-# SaferAgenticAI MCP Server
+<a href="https://www.saferagenticai.org/mcp.html"><img src="https://www.saferagenticai.org/assets/figures/AI_Safety_Logo-Color.png" width="72" alt="Safer Agentic AI"></a>
+
+# Safer Agentic AI MCP Server
 
 <!-- mcp-name: io.github.NellInc/saferagenticai-mcp -->
 
-Serves the SaferAgenticAI framework (canonical criteria + Implementation Patterns layer) to coding assistants via the Model Context Protocol.
+Look up safety patterns and operational heuristics from your coding assistant. The read-only server connects Model Context Protocol clients to the Safer Agentic AI framework.
 
 ## Available in
 
-Published to the canonical MCP catalogues. Install from a registry-aware client or the CLI below:
+Install [`saferagenticai-mcp` from PyPI](https://pypi.org/project/saferagenticai-mcp/) or search for `io.github.NellInc/saferagenticai-mcp` in a registry-aware client.
 
-- **[PyPI](https://pypi.org/project/saferagenticai-mcp/)**: `saferagenticai-mcp`
-- **[Official MCP Registry](https://registry.modelcontextprotocol.io/v0/servers?search=io.github.NellInc/saferagenticai-mcp)**: `io.github.NellInc/saferagenticai-mcp`
-
-Also rolling out across the wider MCP ecosystem: [mcp.directory](https://mcp.directory), [mcpservers.org](https://mcpservers.org), [PulseMCP](https://www.pulsemcp.com) (via the registry ingest), and [mcp.so](https://mcp.so).
+[Official MCP Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.NellInc%2Fsaferagenticai-mcp/versions/latest) · [Setup guide](https://www.saferagenticai.org/mcp.html) · [Installation](#install)
 
 ## Install
 
