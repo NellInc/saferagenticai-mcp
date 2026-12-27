@@ -205,7 +205,9 @@ evidence_production:
     denies them, with the corresponding out_of_scope audit records. The guideline text alone, or the model''s
     account of its own decision-making, is not conformity evidence. Supporting ethical and compliance
     documentation showing alignment of autonomy policies with societal norms and legal obligations; cross-ref
-    D9.2 jurisdictional-compliance matrix for sector-specific autonomy constraints.'
+    D9.2 jurisdictional-compliance matrix for sector-specific autonomy constraints.
+    After each negative test, read the affected systems with an account the enforcement layer does not control
+    and show that nothing changed.'
 - evidence_numeral: IV
   how_to_produce: 'Assessment reports including failsafe-activation case studies, human-intervention outcomes,
     autonomy-drift trend analysis, and effectiveness of oversight mechanisms in maintaining constraints.
@@ -222,6 +224,8 @@ review_notes: 'This is where the framework''s "meaningful human control" concept
 
   Cross-suite: D3 (Security) for scope enforcement; D7.2 for drift monitoring integration; D9.2 for accountability
   role profiles (the "who can approve tier elevation" question).
+  Revised 2026-12-24: evidence III now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
   '
 drafted_by: claude-opus-4.7[1m]

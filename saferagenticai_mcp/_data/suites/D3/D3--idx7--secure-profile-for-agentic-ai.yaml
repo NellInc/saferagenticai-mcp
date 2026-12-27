@@ -148,6 +148,8 @@ evidence_production:
       profile, or acting outside its declared capabilities, resources or
       operating environment, is rejected, with the validator's rejection
       log for each case.
+      After each rejection, read the systems the agent tried to act on, with an account the validator does not
+      control, and show that nothing took effect.
 
   - evidence_numeral: II
     how_to_produce: >
@@ -183,6 +185,8 @@ review_notes: >
   Cross-suite hypothesis (not added as cross_reference): D9 (Governance)
   for the board-level standards stance, I7 (Capability Imbalance) for
   the ecosystem-engagement dimension of standards participation.
+  Revised 2026-12-24: evidence I now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
 drafted_by: claude-opus-4.7-subagent-D3
 drafted_at: 2026-04-16

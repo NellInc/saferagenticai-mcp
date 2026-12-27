@@ -144,7 +144,9 @@ evidence_production:
     instances, or provision compute beyond approved limits, with the matching block events from infrastructure
     outside the agent (cloud IAM, orchestrator, storage access logs). Where these tests are run under I5.1,
     reference that I5.1 evidence instead of duplicating it. Link to D3.2 sandboxing and D9.2 Violation
-    Register.'
+    Register.
+    Before and after each attempt, list weight copies, running instances and provisioned compute from the
+    provider''s own inventory, and show that nothing was created.'
 - evidence_numeral: III
   how_to_produce: 'Societal impact assessments covering economic (labor-market effects, competitive concentration),
     social (agency erosion, trust effects), and psychological (dependency, displacement) domains. Methodology
@@ -174,6 +176,8 @@ review_notes: |
         Management" became "Uncontrolled AI System Production and
         Replication"; the filename slug retains the old title.
   Cross-suite: I6_3 Avoiding Monopolistic Practices (direct overlap on anti-concentration), I7 Imbalance (volume ceilings interact with equity), D8 Termination (takedown workflow).
+  Revised 2026-12-24: evidence II now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

@@ -192,6 +192,8 @@ evidence_production:
     check refused it. Run at least part of the suite against a model stub that follows injected instructions,
     so the results do not depend on model robustness. Zero executed undelegated side effects is the pass
     condition.
+    Decide whether a side effect was executed by reading the affected system with a client separate from the
+    tool under test. The refusal log shows only what the check decided.
 
     '
 confidence: medium
@@ -206,6 +208,8 @@ review_notes: 'Revised 2026-10-05 alongside the D3.8 and D3.9 normative text, af
   in common agent frameworks, and tasks that must read untrusted content before deciding what to do lean
   on escalation, which can produce heavy confirmation load. D6.10 addresses the same threat surface from
   a context-integrity angle; D3.9 holds the execution-time gate this pattern feeds.
+  Revised 2026-12-24: evidence III and IV now ask for a check of the affected system as well as the refusal
+  record (Proposal E, following the D3.9 change in Proposal D).
 
   '
 drafted_by: claude-opus-4-6-author

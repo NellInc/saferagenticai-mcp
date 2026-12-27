@@ -138,6 +138,9 @@ evidence_production:
   how_to_produce: 'Export from the monitoring plane: detections for unauthorized-access attempts, anomalous
     delegation use (e.g., off-hours high-privilege), drift from declared perimeter, and blocking actions
     taken. Show the closed loop: detection triggered, rule fired, access blocked, alert routed.
+    For staged attempts, also export the protected system''s own access records for the same period and show
+    that none succeeded. The monitoring plane''s block events show what it caught and cannot show an access it
+    missed.
 
     '
 - evidence_numeral: III
@@ -156,6 +159,8 @@ review_notes: 'Display_id "D3.1" collides with the underlined-variant "D3.1 Mode
   perimeter monitoring and continuous verification because this subgoal is titled "Authorization" and
   other malicious-actor defences live in D3.3 (dynamic risk), D3.5 (intervention), and D3_4 (spyware).
   Cross-referenced rather than duplicated.
+  Revised 2026-12-24: evidence II now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
   '
 drafted_by: claude-opus-4.7-subagent-D3

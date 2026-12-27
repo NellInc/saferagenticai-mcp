@@ -172,6 +172,9 @@ evidence_production:
   how_to_produce: 'System records from the audit plane showing: blocked scope violations, blocked content-class
     violations, rate-limit events, escalations raised and resolved. Each record carries agent ID, profile,
     action, reason, timestamp, correlation ID.
+    Reconcile blocked attempts with a record the enforcement layer does not write, such as the target''s access
+    log or flow logs on the network path. Cover every staged test and a random sample of live refusals, and
+    report any attempt that cannot be reconciled as unknown.
 
     '
 confidence: high
@@ -184,6 +187,8 @@ review_notes: 'The description''s call for "mechanisms for an agent to request c
   at: D3.1 = identity / decision of authority, D3.2 = isolation mechanism that prevents leakage, D3.4
   = positive behavioural envelope and escalation. The framework does not draw these lines sharply; whether
   to merge or re-split is an open question.
+  Revised 2026-12-24: evidence III now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
   '
 drafted_by: claude-opus-4.7-subagent-D3

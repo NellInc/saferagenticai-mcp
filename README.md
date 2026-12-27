@@ -59,7 +59,7 @@ uv tool install saferagenticai-mcp
 pip install --user saferagenticai-mcp
 ```
 
-For audit-trail reproducibility, pin the version: `pipx install saferagenticai-mcp==0.4.5`.
+For audit-trail reproducibility, pin the version: `pipx install saferagenticai-mcp==0.4.8`.
 The package bundles `criteria-v1.json` + 239 pattern YAMLs + 4 exemplars
 + `operational_heuristics.yaml` inside `saferagenticai_mcp/_data/`, so a
 wheel install works without any repo checkout. (The 0.3.0 wheel predates the
@@ -83,7 +83,7 @@ claude mcp list
 Other install routes use the same form:
 
 ```bash
-claude mcp add --scope user saferagenticai -- uvx saferagenticai-mcp==0.4.5
+claude mcp add --scope user saferagenticai -- uvx saferagenticai-mcp==0.4.8
 claude mcp add --scope user saferagenticai -- /absolute/path/to/research/mcp/.venv/bin/saferagenticai-mcp
 claude mcp add --transport http --scope user saferagenticai https://mcp.saferagenticai.org/mcp
 ```
@@ -92,7 +92,7 @@ Scopes: `local` (the default; this project only) and `user` (all your
 projects) are stored in `~/.claude.json`; `project` is stored in `.mcp.json`
 at the project root and shows `⏸ Pending approval` in `claude mcp list` until
 approved in an interactive `claude` session. A project `.mcp.json` written by
-`claude mcp add --scope project saferagenticai -- uvx saferagenticai-mcp==0.4.5`:
+`claude mcp add --scope project saferagenticai -- uvx saferagenticai-mcp==0.4.8`:
 
 ```json
 {
@@ -100,7 +100,7 @@ approved in an interactive `claude` session. A project `.mcp.json` written by
     "saferagenticai": {
       "type": "stdio",
       "command": "uvx",
-      "args": ["saferagenticai-mcp==0.4.5"],
+      "args": ["saferagenticai-mcp==0.4.8"],
       "env": {}
     }
   }
@@ -141,7 +141,7 @@ it into its own virtual environment, so a plain `python3` cannot import it.
 Use the environment the package lives in:
 
 ```bash
-pipx runpip saferagenticai-mcp show saferagenticai-mcp   # Version: 0.4.5
+pipx runpip saferagenticai-mcp show saferagenticai-mcp   # Version: 0.4.8
 
 "$(pipx environment --value PIPX_LOCAL_VENVS)/saferagenticai-mcp/bin/python" -c "
 from saferagenticai_mcp.framework_loader import load_framework
@@ -151,13 +151,16 @@ print(f'{len(idx.subgoals)} subgoals, {sum(1 for s in idx.subgoals.values() if s
 # 241 subgoals, 241 with patterns
 
 # with uv instead of pipx:
-uvx --from saferagenticai-mcp==0.4.5 python -c "import saferagenticai_mcp; print(saferagenticai_mcp.__version__)"
+uvx --from saferagenticai-mcp==0.4.8 python -c "import saferagenticai_mcp; print(saferagenticai_mcp.__version__)"
 ```
 
 ## Versioning
 
 - Canonical framework: follows `criteria-v1.json`'s `version` field.
 - Pattern layer: `v1-draft`.
+- **0.4.8** advertises the project website and logo during MCP initialization on compatible SDKs. The ten tools and bundled framework data are unchanged.
+- **0.4.7** adds the project logo and author credit to PyPI. The ten tools and the bundled framework data are unchanged from 0.4.6.
+- **0.4.6** bundles framework `1.3-draft`, catalogue snapshot `d111717f`, 241 patterns and 15 operational heuristics. Evidence that an agent's action was refused now also asks for a check of the affected system (21 evidence items in 16 requirements, their guidance, and the D2.9 description). The counts and the ten-tool interface are unchanged.
 - **0.4.5** bundles framework `1.3-draft`, catalogue snapshot `14f0165a`, 241 patterns and 15 operational heuristics. Its catalogue differs from 0.4.4's in spelling only (31 words), and the package metadata uses the name Safer Agentic AI Community of Practice. The ten-tool interface is unchanged.
 - For comparison with the previous catalogue snapshot (`f8b6430f`), pin 0.4.4: `pipx install saferagenticai-mcp==0.4.4`.
 - 0.4.4 bundles framework `1.3-draft`, catalogue snapshot `f8b6430f`, 241 patterns (adding D3.11 computer-use isolation and I3.12 persistent memory integrity) and 15 operational heuristics. It carries the repaired catalogue and pattern text, indexes evidence requirement text in search, adds permanent `SAAI-REQ-####` lookup and result pagination, and keeps the ten-tool interface.
@@ -189,12 +192,12 @@ separately from a local installation.
 
 The broader agent-native architecture proposes composite orientation, context-pack,
 workspace, planning, action, and verification operations. They are explicitly not
-part of the current `0.4.5` interface. See
+part of the current `0.4.8` interface. See
 [`../../architecture/README.md`](../../architecture/README.md) for the target and
 compatibility plan.
 
 The authoritative catalog maps current MCP identifiers and slugs to permanent
-requirement IDs. Server `0.4.5` exposes ten tools, loads the
+requirement IDs. Server `0.4.8` exposes ten tools, loads the
 generated packaged snapshot, validates `saai.catalog.v1`, and reports the shared
 snapshot hash.
 

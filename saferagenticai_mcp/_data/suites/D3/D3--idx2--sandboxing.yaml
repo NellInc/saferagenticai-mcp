@@ -136,6 +136,8 @@ evidence_production:
   how_to_produce: 'Aggregate denied-access audit events (from the deny-logged pattern) into a daily blocked-attempts
     report. Include red-team exercises that deliberately probe the sandbox; non-zero blocks are the positive
     signal; zero blocks means the tests are weak, not that the sandbox is strong.
+    Put a listener you control at each unauthorized target and show that it received nothing. The count of
+    blocks shows that the sandbox was probed; the listener shows whether anything got through.
 
     '
 - evidence_numeral: III
@@ -150,6 +152,8 @@ review_notes: 'Re-drafted from the same input as the hand-written exemplar at re
   Style choices made: more explicit about three-layer decomposition (OS + runtime + network), same "deny-logged,
   not deny-silenced" framing, same emphasis that prompt-only containment is not a sandbox. Added "allowlist
   by denylist" as an explicit anti-pattern because it is a common mistake distinct from "prompt-only sandboxing."
+  Revised 2026-12-24: evidence II now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
   '
 drafted_by: claude-opus-4.7-subagent-D3

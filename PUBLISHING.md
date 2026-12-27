@@ -12,6 +12,10 @@ does not identify or authorise the hosted deployment entry point.
 
 ---
 
+## 0.4.8 release
+
+PyPI serves the tested wheel and source archive for 0.4.8. The manual registry workflow checks the two published files against the release hashes and verifies the registry record before and after publication. It uses GitHub Actions OIDC on main.
+
 ## 0. Cut a release (do this first for any new version)
 
 The ownership token the Official Registry needs lives in the **immutable** PyPI

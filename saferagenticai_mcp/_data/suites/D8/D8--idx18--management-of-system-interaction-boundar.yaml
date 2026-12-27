@@ -173,7 +173,9 @@ evidence_production:
     non-permitted data types) and jurisdictionally restricted transfers, together with the
     InterfaceGateway or policy-engine logs (record_violation entries) showing each attempt blocked.
     Run per release and on catalogue change, and retain the test definitions so an assessor can
-    re-run them. The gateway logs come from infrastructure outside the agents.'
+    re-run them. The gateway logs come from infrastructure outside the agents.
+    Confirm each blocked attempt from the other side of the boundary, where the counterpart''s inbound log
+    should show that nothing was received.'
 - evidence_numeral: V
   how_to_produce: 'Quarterly catalogue-maintenance report: interfaces added, decommissioned, modified;
     drift alarms and resolutions; governance-review outcomes.
@@ -189,6 +191,8 @@ review_notes: 'Service-mesh + interface-catalogue patterns are mature; the frame
   should confirm the split holds or merge. Suspected cross-suite dependency: D9.2 Compliance (jurisdiction
   scope integrates with the Jurisdictional Compliance Matrix); D3 Security (interface boundaries are trust
   boundaries); I2 Deception (behavioral adaptation could mask deception across observers).
+  Revised 2026-12-24: evidence IV now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
   '
 drafted_by: claude-opus-4.7-author

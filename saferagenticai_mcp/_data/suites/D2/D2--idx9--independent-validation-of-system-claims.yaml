@@ -16,6 +16,8 @@ summary: >
   deterministic validation passes. This is the Geoffrey Pattern
   applied to epistemic hygiene: never let a non-deterministic system
   certify its own work.
+  The same holds for controls: a gate's log shows what the gate decided, so a claim that nothing happened needs
+  a reading of the target made independently of the gate.
 
 normative_anchors:
   sfrs_addressed: [a, b, c]
@@ -142,6 +144,8 @@ review_notes: >
   named as tools within the process, not as the pattern itself.
   Cross-suite overlap with D3 (sandboxing as a form of capability
   validation) is noted but not deeply explored.
+  Revised 2026-12-24: the requirement now states the general rule for refusal records, that they evidence the
+  decision and the affected system evidences the effect (Proposal E).
 
 drafted_by: claude-opus-4-6-author
 drafted_at: 2026-05-16

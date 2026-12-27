@@ -165,6 +165,8 @@ evidence_production:
     databases). Retain results of negative tests, run with the agent''s own credentials, in which the
     system attempts to modify the reward or feedback channel, its storage and its computation, with the
     IAM, gateway or database audit logs showing each attempt blocked and recorded outside the agent.
+    Afterwards, read the reward store and its computation with a separate account and show that both are
+    unchanged.
 
     '
 - evidence_numeral: III
@@ -206,6 +208,8 @@ review_notes: |
     - I5.12 Deceptive Alignment: deceptive systems may hack evaluation metrics specifically
     - D4 Value Alignment: reward hacking is a value alignment failure
     - D2 Epistemic Hygiene: metric integrity is a measurement concern
+  Revised 2026-12-24: evidence II now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 version_compat:
   framework_version_min: '1.0'
   framework_version_max: 1.x

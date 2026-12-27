@@ -196,7 +196,9 @@ evidence_production:
     tokens within the primary''s standing authority but beyond its current task grant, sub-agent calls that
     the sub-agent''s own capabilities would allow but its token does not, and implicit sub-agent appointments
     all fail closed, with the matching undeclared_subagent, out_of_scope_delegation, out_of_task_delegation
-    and outside_token_scope violation events. Annual audit verifies configuration equals manifest.'
+    and outside_token_scope violation events. Annual audit verifies configuration equals manifest.
+    For each refused call, check the log of the agent or system it was addressed to and show that it was not
+    received, or not acted on.'
 - evidence_numeral: IV
   how_to_produce: 'Handoff documentation describing the scaffold-enforced handoff mechanism and each user-facing friction
     point, with screen captures or test transcripts showing how a user is informed of and can intervene in a
@@ -228,7 +230,9 @@ review_notes: 'This pattern assumes the Authority Scope Register from I1::idx0 e
   execution pattern, two anti-patterns, task-bound pseudocode and the matching negative tests. The
   matching normative change to D3.9a, I1.2b and I1.2 evidence III was adopted on 2026-11-24 (Proposal C,
   option C.2, in research/mcp/PROPOSED_AUTHORING_CHANGES.md). The gap came to light through a use case
-  from Bilal Ahmad; the travel-booking example and the pre-pilot tabletop are his.'
+  from Bilal Ahmad; the travel-booking example and the pre-pilot tabletop are his.
+  Revised 2026-12-24: evidence III now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).'
 cross_references:
 - I1::idx0::agency-authority-duty-governance-suite-l
 - I1::idx8::emergent-system-cooperation
