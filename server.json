@@ -1,8 +1,19 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.NellInc/saferagenticai-mcp",
-  "description": "Read-only: 241 patterns + 15 heuristics. PyPI: 0.4.5; hosted HTTP at publication: 0.4.4.",
+  "title": "Safer Agentic AI",
+  "description": "Look up 241 safety patterns and 15 operational heuristics for AI agents. Read-only.",
   "version": "0.4.5",
+  "websiteUrl": "https://www.saferagenticai.org/mcp.html",
+  "icons": [
+    {
+      "src": "https://www.saferagenticai.org/assets/figures/AI_Safety_Logo-Color.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1019x1201"
+      ]
+    }
+  ],
   "repository": {
     "url": "https://github.com/NellInc/saferagenticai-mcp",
     "source": "github"
