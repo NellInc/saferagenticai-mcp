@@ -3,6 +3,7 @@ import asyncio
 import hashlib
 import io
 import json
+import re
 import sys
 import tarfile
 import tomllib
@@ -11,6 +12,7 @@ import zipfile
 from pathlib import Path
 from urllib.parse import urlparse
 
+import yaml
 from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
@@ -51,6 +53,15 @@ def check_files():
         if p.is_file() and "__pycache__" not in p.parts
     }
     assert len(files) == 254
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    data = ROOT / "saferagenticai_mcp" / "_data"
+    patterns = len(list((data / "suites").glob("*/*.yaml")))
+    heuristics = yaml.safe_load((data / "operational_heuristics.yaml").read_bytes())["heuristics"]
+    assert len({h["id"] for h in heuristics}) == len(heuristics)
+    counts = f"{patterns} safety patterns and {len(heuristics)} operational heuristics"
+    assert counts in manifest["description"] and counts in readme
+    assert f"bundles {patterns} pattern files" in readme
+    assert f"all {len(heuristics)} operational heuristics" in readme
     for artifact in release["urls"]:
         kind = artifact["packagetype"]
         data = read(artifact["url"], "files.pythonhosted.org")
@@ -77,6 +88,10 @@ async def smoke(manifest):
             assert all(info[k] == manifest[k] for k in ("version", "websiteUrl", "icons"))
             tools = (await client.list_tools()).tools
             assert len(tools) == len({t.name for t in tools}) == 10
+            readme = (ROOT / "README.md").read_text(encoding="utf-8")
+            assert f"{len(tools)} read-only tools" in readme
+            documented = re.findall(r"^\| `([a-z_]+)` \|", readme, re.MULTILINE)
+            assert sorted(documented) == sorted(t.name for t in tools)
 
 
 if __name__ == "__main__":

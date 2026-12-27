@@ -4,7 +4,7 @@
 
 <!-- mcp-name: io.github.NellInc/saferagenticai-mcp -->
 
-Look up safety patterns and operational heuristics from your coding assistant. The read-only server connects Model Context Protocol clients to the Safer Agentic AI framework.
+Search 241 safety patterns and 15 operational heuristics from your coding assistant. The server offers 10 read-only tools for finding patterns by task, checking requirements and tracing links between them.
 
 ## Available in
 
@@ -36,17 +36,16 @@ pipx install "git+https://github.com/NellInc/saferagenticai-mcp"
 
 Exposes `saferagenticai-mcp` globally; updated with `pipx upgrade saferagenticai-mcp`.
 
-### Option 3: manual venv (works offline from a checkout)
+### Option 3: editable install from this repository
 
-Homebrew / system Python blocks direct `pip install` under PEP 668, so if
-you've cloned the repo and want an editable install:
+From the root of this repository, create a virtual environment and install the server.
 
 ```bash
-python3 -m venv research/mcp/.venv
-research/mcp/.venv/bin/pip install -e research/mcp/server
+python3 -m venv .venv
+.venv/bin/python -m pip install -e .
 ```
 
-Produces `research/mcp/.venv/bin/saferagenticai-mcp`. Pattern YAML edits in
+Produces `.venv/bin/saferagenticai-mcp`. Pattern YAML edits in
 the repo are picked up live (editable mode).
 
 ### Option 4: from PyPI
@@ -60,11 +59,7 @@ pip install --user saferagenticai-mcp
 ```
 
 For audit-trail reproducibility, pin the version: `pipx install saferagenticai-mcp==0.4.8`.
-The package bundles `criteria-v1.json` + 239 pattern YAMLs + 4 exemplars
-+ `operational_heuristics.yaml` inside `saferagenticai_mcp/_data/`, so a
-wheel install works without any repo checkout. (The 0.3.0 wheel predates the
-corpus extension and bundles only 214 patterns, no heuristics; 0.3.1 is the
-first complete build.)
+The package bundles 241 pattern files, four exemplars, the criteria and all 15 operational heuristics. The installed server can load this catalogue offline.
 
 ## Configure (Claude Code)
 
@@ -84,7 +79,7 @@ Other install routes use the same form:
 
 ```bash
 claude mcp add --scope user saferagenticai -- uvx saferagenticai-mcp==0.4.8
-claude mcp add --scope user saferagenticai -- /absolute/path/to/research/mcp/.venv/bin/saferagenticai-mcp
+claude mcp add --scope user saferagenticai -- /absolute/path/to/saferagenticai-mcp/.venv/bin/saferagenticai-mcp
 claude mcp add --transport http --scope user saferagenticai https://mcp.saferagenticai.org/mcp
 ```
 
@@ -127,12 +122,14 @@ projects) or `.cursor/mcp.json` (one project).
 
 ## Data sources
 
-- **Normative framework**: `framework/catalog/`, loaded through the generated `assessor/src/data/criteria-v1.json` projection
-- **Pattern layer**: `research/mcp/suites/<SUITE>/<pattern_id>.yaml` (241 files)
-- **Exemplars**: `research/mcp/exemplars/*.yaml` (fallback for four anchor subgoals)
-- **Operational heuristics**: `research/mcp/operational_heuristics.yaml` (15 heuristics)
+The published package includes the following files in `saferagenticai_mcp/_data/`.
 
-At startup the server loads both and builds an in-memory index keyed by `pattern_id` and permanent catalog `object_id` (such as `SAAI-REQ-0035`). Exact `display_id` lookups distinguish numbered requirements (`D2.1`) from underlined variants (`D2_1`), while ambiguous forms (`D2-1`, `D2 1`) return both candidates.
+- **Framework criteria** in `criteria-v1.json`
+- **Patterns** in `suites/<SUITE>/*.yaml` (241 files)
+- **Exemplars** in `exemplars/*.yaml` for four anchor subgoals
+- **Operational heuristics** in `operational_heuristics.yaml` (15 heuristics)
+
+At startup the server builds an in-memory index keyed by `pattern_id` and permanent catalog `object_id` (such as `SAAI-REQ-0035`). Exact `display_id` lookups distinguish numbered requirements (`D2.1`) from underlined variants (`D2_1`), while ambiguous forms (`D2-1`, `D2 1`) return both candidates.
 
 ## Smoke test (without an MCP client)
 
@@ -168,7 +165,7 @@ uvx --from saferagenticai-mcp==0.4.8 python -c "import saferagenticai_mcp; print
 - 0.4.3 bundles catalogue snapshot `b813d153`, 239 patterns and 15 operational heuristics. It refreshes D3.9 and I1.2 for task-bound delegation.
 - 0.4.2 expands common phrasings to the framework's own terms and normalises identifiers (`d3.9`, `D3-9`, `G3.9`), reporting both as `expanded_terms` and `identifier_matches`; accepts tasks of two or more characters; and serves every pattern with `review_status: generated_draft`, since the library has no human-review process. Held-out search: top-3 45.8% → 79.2%.
 - 0.4.1 exits cleanly when a stdio client disconnects after a malformed message, keys subgoals by their permanent pattern ids, and bundles the 239-pattern catalog (including D2.10) and 15 operational heuristics.
-- 0.4.0 removes the `list_unreviewed` and `review_stats` tools and the `needs_human_review` and `reviewed_by` pattern fields. It keeps the payload-free executable diagnostics added in the private 0.3.7 origin build. The hosted origin's current release and rollback target are recorded in `../plugin-review/DEPLOYMENT.md`.
+- 0.4.0 removes the `list_unreviewed` and `review_stats` tools and the `needs_human_review` and `reviewed_by` pattern fields. It keeps the payload-free executable diagnostics added in the private 0.3.7 origin build.
 
 ## What's already built in
 
@@ -192,9 +189,7 @@ separately from a local installation.
 
 The broader agent-native architecture proposes composite orientation, context-pack,
 workspace, planning, action, and verification operations. They are explicitly not
-part of the current `0.4.8` interface. See
-[`../../architecture/README.md`](../../architecture/README.md) for the target and
-compatibility plan.
+part of the current `0.4.8` interface. See the [setup guide](https://www.saferagenticai.org/mcp.html) for supported clients.
 
 The authoritative catalog maps current MCP identifiers and slugs to permanent
 requirement IDs. Server `0.4.8` exposes ten tools, loads the
@@ -205,4 +200,4 @@ snapshot hash.
 
 This server (the code in this directory) is licensed **MIT** (see [`LICENSE`](LICENSE)).
 
-The safety-framework *content* it serves (the patterns, canonical criteria, and operational heuristics bundled under `saferagenticai_mcp/_data/`) is part of the SaferAgenticAI framework, published under **CC-BY-4.0** (`LICENSE-CONTENT` at the repository root; `LICENSING.md` there sets out what each licence covers). Attribution: Nell Watson and the Safer Agentic AI Community of Practice.
+The safety-framework *content* it serves (the patterns, canonical criteria, and operational heuristics bundled under `saferagenticai_mcp/_data/`) is part of the SaferAgenticAI framework, published under **CC-BY-4.0** ([licence terms](https://creativecommons.org/licenses/by/4.0/)). Attribution: Nell Watson and the Safer Agentic AI Community of Practice.
