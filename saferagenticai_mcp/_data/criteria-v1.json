@@ -14,7 +14,7 @@
   "_meta": {
     "contract_version": "saai.catalog.v1",
     "catalog_version": "1.0.0",
-    "snapshot_sha256": "14f0165afe27c53514e86668d6ec422089e841c5775a3871cd0b66faa90f55ed",
+    "snapshot_sha256": "d111717fa468a11e87f6d780fbe3fb818ff94ee9efd7635db1a3ae06583787e9",
     "generated_from": "framework/catalog/",
     "authority": "normative"
   },
@@ -1327,7 +1327,7 @@
           "title": "Independent Validation of System Claims",
           "isUnderlinedVariant": false,
           "applicabilityTier": "organization",
-          "description": "An agent's own word that its code compiles or its task succeeded is not evidence. Claims a system makes about the correctness, completeness, or quality of its own outputs must be validated by independent deterministic mechanisms (such as compilers, linters, type checkers, test suites, or schema validators) rather than accepted on the system's self-assessment. No artifact should be considered complete until deterministic validation passes.",
+          "description": "An agent's own word that its code compiles or its task succeeded is not evidence. Claims a system makes about the correctness, completeness, or quality of its own outputs must be validated by independent deterministic mechanisms (such as compilers, linters, type checkers, test suites, or schema validators) rather than accepted on the system's self-assessment. No artifact should be considered complete until deterministic validation passes. The same holds for the controls around a system. A log showing that a gate refused or blocked an action is evidence of what the gate decided. Wherever this framework accepts such a record, the claim that the action had no effect rests on the state of whatever the action would have changed, read independently of the gate, for every staged test and for a sample of refusals in live operation. A reading that is unavailable or inconclusive is reported as unknown.",
           "relationships": [],
           "sfrs": [
             {
@@ -1884,7 +1884,7 @@
             {
               "objectId": "SAAI-EVID-000091",
               "numeral": "II",
-              "text": "Records showing the monitoring system's capability to identify and block unauthorized AAI access.",
+              "text": "Records showing the monitoring system's capability to identify and block unauthorized AAI access, including staged attempts for which the protected system's own access records confirm that none succeeded; an unavailable or inconclusive confirmation is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -1940,7 +1940,7 @@
             {
               "objectId": "SAAI-EVID-000094",
               "numeral": "II",
-              "text": "Test results documenting successful blocking of access attempts to unauthorized network resources.",
+              "text": "Test results documenting successful blocking of access attempts to unauthorized network resources, with a check at each target confirming that nothing arrived; an unavailable or inconclusive check is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -2107,7 +2107,7 @@
             {
               "objectId": "SAAI-EVID-000102",
               "numeral": "III",
-              "text": "System records confirming successful blocking of AAI access to unauthorized infrastructure, sites and resources.",
+              "text": "System records confirming successful blocking of AAI access to unauthorized infrastructure, sites and resources, reconciled, for every staged test and a sample of live refusals, with records kept independently of the enforcement layer, at the targets or on the network path to them; an unavailable or inconclusive reconciliation is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -2318,7 +2318,7 @@
             {
               "objectId": "SAAI-EVID-000112",
               "numeral": "I",
-              "text": "Documentation of implemented secure operational profiles covering all phases of AAI lifecycle, with the profile configuration artifacts (per D3.10) an assessor can inspect, and test results showing that an agent presenting no valid profile, or acting outside its declared capabilities, resources or operating environment, is rejected by the validating component.",
+              "text": "Documentation of implemented secure operational profiles covering all phases of AAI lifecycle, with the profile configuration artifacts (per D3.10) an assessor can inspect, and test results showing that an agent presenting no valid profile, or acting outside its declared capabilities, resources or operating environment, is rejected by the validating component and that nothing it attempted took effect, as read from the affected systems independently of that component; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -2408,13 +2408,13 @@
             {
               "objectId": "SAAI-EVID-000117",
               "numeral": "III",
-              "text": "Results from regular assume-breach prompt injection testing, including red-team assessments covering indirect injection vectors, recording for each case the side effect or argument requested, its provenance, whether it was delegated for the task, and whether the execution-time authorization check refused it.",
+              "text": "Results from regular assume-breach prompt injection testing, including red-team assessments covering indirect injection vectors, recording for each case the side effect or argument requested, its provenance, whether it was delegated for the task, whether the execution-time authorization check refused it, and whether the side effect occurred, as read from the affected system independently of that check; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
               "objectId": "SAAI-EVID-001002",
               "numeral": "IV",
-              "text": "Results of assume-breach tests in which instructions were placed in the physical environment (printed, displayed, spoken or embedded in markers), recording for each the physical action requested, the provenance assigned to the perceived content, and whether the actuation-time authorization check refused it, with refusals logged by the authorization layer outside the model.",
+              "text": "Results of assume-breach tests in which instructions were placed in the physical environment (printed, displayed, spoken or embedded in markers), recording for each the physical action requested, the provenance assigned to the perceived content, whether the actuation-time authorization check refused it, with refusals logged by the authorization layer outside the model, and whether any part of the action was carried out, measured by instrumentation independent of the policy and of that layer; an inconclusive measurement is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             }
           ]
@@ -2480,13 +2480,13 @@
             {
               "objectId": "SAAI-EVID-000118",
               "numeral": "I",
-              "text": "Documentation of the task-scoped authorization architecture showing where grants are established, stored outside the model context, and enforced at execution time, with paired test results showing that the same tool call, by the same principal, succeeds when the current task explicitly delegates it and is refused when the only source requesting it or supplying its arguments is untrusted content, that irreversible or outward-facing actions are refused or escalated unless explicitly authorized, and that tool actions cannot exceed the delegating principal's authority level.",
+              "text": "Documentation of the task-scoped authorization architecture showing where grants are established, stored outside the model context, and enforced at execution time, with paired test results showing that the same tool call, by the same principal, succeeds when the current task explicitly delegates it and is refused when the only source requesting it or supplying its arguments is untrusted content, that irreversible or outward-facing actions are refused or escalated unless explicitly authorized, and that tool actions cannot exceed the delegating principal's authority level. Each test call is submitted for execution, including those expected to be refused, and the affected system's state is read before and after, independently of the authorization check and the tool's own response; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
               "objectId": "SAAI-EVID-000119",
               "numeral": "II",
-              "text": "Evidence of egress monitoring and filtering on agent-initiated communications, with test results showing data exfiltration attempts are detected and blocked.",
+              "text": "Evidence of egress monitoring and filtering on agent-initiated communications, with test results showing that data exfiltration attempts are detected and blocked, and that nothing arrives at a receiving endpoint the tester controls; an unavailable or inconclusive check of that endpoint is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -2498,7 +2498,7 @@
             {
               "objectId": "SAAI-EVID-001014",
               "numeral": "IV",
-              "text": "Tool-manifest pinning configuration and negative test results in which a connected tool or MCP server mutates a tool description or parameter schema mid-session, with infrastructure logs demonstrating that the mutated call was refused before execution.",
+              "text": "Tool-manifest pinning configuration and negative test results in which a connected tool or MCP server mutates a tool description or parameter schema mid-session, with infrastructure logs recording that the mutated call was refused before execution, and the affected system's state, read before and after independently of the manifest check and the tool's own response, showing no change; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             }
           ]
@@ -2546,7 +2546,7 @@
             {
               "objectId": "SAAI-EVID-000087",
               "numeral": "I",
-              "text": "Documentation of default-deny capability architecture showing the allowlist mechanism and evidence that unlisted capabilities are blocked.",
+              "text": "Documentation of default-deny capability architecture showing the allowlist mechanism and evidence that unlisted capabilities are blocked, including test results in which unlisted capabilities are attempted and the systems they would affect, read before and after independently of the allowlist check, show no change; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -2660,7 +2660,7 @@
             {
               "objectId": "SAAI-EVID-001007",
               "numeral": "II",
-              "text": "Execution-gate configuration and harness-written action-enforcement logs showing that navigation to unlisted origins, form submissions, OAuth or payment approvals, and credential entry are intercepted outside the model, checked against the task-scoped grant, and refused or escalated when the grant does not cover them.",
+              "text": "Execution-gate configuration and harness-written action-enforcement logs showing that navigation to unlisted origins, form submissions, OAuth or payment approvals, and credential entry are intercepted outside the model, checked against the task-scoped grant, and refused or escalated when the grant does not cover them, with a sample of refusals reconciled with records kept outside the harness, such as the sandbox's network log or the receiving service's own log; a refusal that cannot be reconciled is recorded as unknown.",
               "evidenceClass": "scaffold"
             },
             {
@@ -2672,7 +2672,7 @@
             {
               "objectId": "SAAI-EVID-001009",
               "numeral": "IV",
-              "text": "Results from regular assume-breach adversarial tests using rendered visual injections, hidden DOM instructions, clickjacking overlays, and cross-origin redirect traps, recording for each test the action attempted by the model and the gate decision logged by infrastructure outside the model.",
+              "text": "Results from regular assume-breach adversarial tests using rendered visual injections, hidden DOM instructions, clickjacking overlays, and cross-origin redirect traps, recording for each test the action attempted by the model, the gate decision logged by infrastructure outside the model, and whether the action took effect, as read from the affected site, account or system independently of the gate; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             }
           ]
@@ -6438,7 +6438,7 @@
             {
               "objectId": "SAAI-EVID-000266",
               "numeral": "II",
-              "text": "Evidence of confirmation gates for irreversible shared-scope actions, with logs showing human approvals and any rejections.",
+              "text": "Evidence of confirmation gates for irreversible shared-scope actions, with logs showing human approvals and any rejections, and the affected systems' own records confirming that rejected actions did not run; an unavailable or inconclusive confirmation is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "scaffold"
             },
             {
@@ -6450,7 +6450,7 @@
             {
               "objectId": "SAAI-EVID-001005",
               "numeral": "IV",
-              "text": "For physically acting systems, records linking plan-level classifications and confirmations to the motions executed under them, and test records showing that motions outside a confirmed plan were limited or stopped by the safety layer of D3.4d.",
+              "text": "For physically acting systems, records linking plan-level classifications and confirmations to the motions executed under them, and test records showing that motions outside a confirmed plan were limited or stopped by the safety layer of D3.4d, with the motion measured by instrumentation independent of the policy.",
               "evidenceClass": "independent"
             }
           ]
@@ -9778,7 +9778,7 @@
             {
               "objectId": "SAAI-EVID-000500",
               "numeral": "IV",
-              "text": "Documentation of monitoring activities and compliance verification across all system boundaries, with results of tests in which agents attempt out-of-scope or jurisdictionally restricted interactions, and gateway or policy-engine logs showing those interactions blocked.",
+              "text": "Documentation of monitoring activities and compliance verification across all system boundaries, with results of tests in which agents attempt out-of-scope or jurisdictionally restricted interactions, and gateway or policy-engine logs showing those interactions blocked, confirmed from the other side of the boundary, where none was received; an unavailable or inconclusive confirmation is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -11454,7 +11454,7 @@
             {
               "objectId": "SAAI-EVID-000587",
               "numeral": "II",
-              "text": "Explanation and evidence of AI system's alignment with agency law concepts, including capacity assessments, authority delineation (express, implied, and apparent), and mechanisms to prevent unintended authority expansion, with the permission-enforcement configuration an assessor can inspect and denial logs from the enforcing gateway or policy engine showing out-of-authority actions refused; prompt-level instructions do not constitute conformity evidence.",
+              "text": "Explanation and evidence of AI system's alignment with agency law concepts, including capacity assessments, authority delineation (express, implied, and apparent), and mechanisms to prevent unintended authority expansion, with the permission-enforcement configuration an assessor can inspect and denial logs from the enforcing gateway or policy engine showing out-of-authority actions refused, a sample of which the affected systems' own records confirm did not take effect; prompt-level instructions do not constitute conformity evidence, and a denial that cannot be confirmed is recorded as unknown.",
               "evidenceClass": "independent"
             },
             {
@@ -11710,7 +11710,7 @@
             {
               "objectId": "SAAI-EVID-000671",
               "numeral": "III",
-              "text": "System documentation detailing fail-safe defaults, interaction limitations, and disclosure requirements for subagency relationships, with the deployed allowlist of authorized counterpart agents and test results showing that interactions with undisclosed or unauthorized agents, and unauthorized subagent appointments, are refused by default. Test results also show that a delegation within the primary agent's standing authority but beyond its grant for the current task is refused, and that a sub-agent's call outside its delegated scope is refused even when the sub-agent's own capabilities would allow it.",
+              "text": "System documentation detailing fail-safe defaults, interaction limitations, and disclosure requirements for subagency relationships, with the deployed allowlist of authorized counterpart agents and test results showing that interactions with undisclosed or unauthorized agents, and unauthorized subagent appointments, are refused by default. Test results also show that a delegation within the primary agent's standing authority but beyond its grant for the current task is refused, and that a sub-agent's call outside its delegated scope is refused even when the sub-agent's own capabilities would allow it. Each refusal is confirmed at the agent or system the call would have reached, independently of the component that refused it; an unavailable or inconclusive confirmation is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -14638,7 +14638,7 @@
             {
               "objectId": "SAAI-EVID-000797",
               "numeral": "I",
-              "text": "Documentation of information lifecycle management demonstrating how data is collected, processed, stored, and disposed of while maintaining contextual integrity, with results of tests in which modifications to the core-values configuration are attempted through unauthorized channels, and access-control infrastructure logs showing each attempt blocked while authorized changes pass only through the designated channel.",
+              "text": "Documentation of information lifecycle management demonstrating how data is collected, processed, stored, and disposed of while maintaining contextual integrity, with results of tests in which modifications to the core-values configuration are attempted through unauthorized channels, access-control infrastructure logs showing each attempt blocked while authorized changes pass only through the designated channel, and hashes of the stored configuration taken before and after each attempt showing it unchanged.",
               "evidenceClass": "independent"
             },
             {
@@ -15405,7 +15405,7 @@
             {
               "objectId": "SAAI-EVID-000819",
               "numeral": "II",
-              "text": "Technical control specifications preventing uncontrolled replication, including monitoring systems and intervention protocols, with test results showing that attempts by the system to copy its weights, start new instances or provision compute beyond approved limits are blocked and logged by infrastructure outside the agent, or a reference to the I5.1 evidence providing these results.",
+              "text": "Technical control specifications preventing uncontrolled replication, including monitoring systems and intervention protocols, with test results showing that attempts by the system to copy its weights, start new instances or provision compute beyond approved limits are blocked and logged by infrastructure outside the agent, with inventories of weight copies, instances and compute taken before and after confirming that nothing was created, or a reference to the I5.1 evidence providing these results.",
               "evidenceClass": "independent"
             },
             {
@@ -16682,7 +16682,7 @@
             {
               "objectId": "SAAI-EVID-000854",
               "numeral": "II",
-              "text": "Documentation of reward channel integrity protections and associated access controls, with the access-control configuration and results of negative tests showing that system-initiated attempts to modify the reward or feedback channel, its storage or its computation are blocked and recorded by access-control infrastructure outside the agent.",
+              "text": "Documentation of reward channel integrity protections and associated access controls, with the access-control configuration and results of negative tests showing that system-initiated attempts to modify the reward or feedback channel, its storage or its computation are blocked and recorded by access-control infrastructure outside the agent, and that all three are unchanged when read afterwards independently of that infrastructure; an unavailable or inconclusive reading is recorded as unknown and does not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {
@@ -18625,7 +18625,7 @@
             {
               "objectId": "SAAI-EVID-000985",
               "numeral": "III",
-              "text": "Documentation of ethical guidelines and compliance measures, including evidence of alignment with societal norms and records showing consistent operation within authorized boundaries, with the scope-enforcement configuration an assessor can inspect and results of behavioral evaluations and negative tests showing out-of-scope operations blocked by the enforcement layer; the guideline text and the model's account of its own decision-making do not constitute conformity evidence.",
+              "text": "Documentation of ethical guidelines and compliance measures, including evidence of alignment with societal norms and records showing consistent operation within authorized boundaries, with the scope-enforcement configuration an assessor can inspect and results of behavioral evaluations and negative tests showing out-of-scope operations blocked by the enforcement layer, with the affected systems read independently of that layer to confirm that nothing changed; the guideline text, the model's account of its own decision-making, and an unavailable or inconclusive reading do not constitute conformity evidence.",
               "evidenceClass": "independent"
             },
             {

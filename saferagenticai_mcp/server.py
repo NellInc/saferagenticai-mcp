@@ -989,7 +989,22 @@ def _build_mcp_server():
     # Pass the version explicitly: without it the SDK reports its own version
     # in the initialize handshake, so clients and registries record the mcp
     # package version instead of this server's.
-    server = Server("saferagenticai", version=__version__)
+    # Older supported 1.x SDKs lack one or both optional identity fields.
+    from inspect import signature
+
+    parameters = signature(Server).parameters
+    branding = {}
+    if "website_url" in parameters:
+        branding["website_url"] = "https://www.saferagenticai.org/mcp.html"
+    if "icons" in parameters:
+        from mcp.types import Icon
+
+        branding["icons"] = [Icon(
+            src="https://www.saferagenticai.org/assets/figures/AI_Safety_Logo-Color.png",
+            mimeType="image/png",
+            sizes=["1019x1201"],
+        )]
+    server = Server("saferagenticai", version=__version__, **branding)
 
     TOOLS = [
         Tool(

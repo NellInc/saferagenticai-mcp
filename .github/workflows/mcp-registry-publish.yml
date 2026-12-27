@@ -1,0 +1,119 @@
+name: Publish Safer MCP registry record
+on:
+  workflow_dispatch:
+permissions: {}
+concurrency:
+  group: safer-mcp-registry
+  cancel-in-progress: false
+env:
+  VERSION: '0.4.8'
+  MANIFEST: 'f5807a8c26db80d2ebb9b60f02865cbaa81694c776d49d4800ed7d5bddeb3b07'
+  CANDIDATE: ${{ github.sha }}
+jobs:
+  verify:
+    if: github.repository == 'NellInc/saferagenticai-mcp' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Match the official PyPI downloads to the release
+        run: |
+          python3 -I - <<'PY'
+          import hashlib, json, os, urllib.request, urllib.parse
+          version = os.environ['VERSION']
+          expected = {
+              "saferagenticai_mcp-0.4.8-py3-none-any.whl": "eb760db9fa550df578d3882ce886037e6553919f518757c947415f7247dada55",
+              "saferagenticai_mcp-0.4.8.tar.gz": "c5a835f150b0b91e88b90fdf33fd3d5555fd0471d3ae0151bcd832f1b9084571"
+          }
+          def read(url, host):
+              assert urllib.parse.urlparse(url).netloc == host and url.startswith('https://')
+              with urllib.request.urlopen(url, timeout=25) as response:
+                  assert response.url == url
+                  return response.read()
+          release = json.loads(read(f'https://pypi.org/pypi/saferagenticai-mcp/{version}/json', 'pypi.org'))
+          info = release['info']
+          assert info['name'] == 'saferagenticai-mcp' and info['version'] == version
+          assert 'mcp-name: io.github.NellInc/saferagenticai-mcp' in info['description']
+          assert info['license_expression'] == 'MIT'
+          assert {f['filename'] for f in release['urls']} == set(expected)
+          for f in release['urls']:
+              assert not f['yanked'] and f['digests']['sha256'] == expected[f['filename']]
+              assert hashlib.sha256(read(f['url'], 'files.pythonhosted.org')).hexdigest() == expected[f['filename']]
+          PY
+  publish:
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - name: Verify the manifest and previous entry, publish and check both records
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9.0.0
+        with:
+          script: |
+            const assert = require('node:assert/strict')
+            const { createHash } = require('node:crypto')
+            const { CANDIDATE, MANIFEST, VERSION } = process.env
+            const repo = context.repo
+            const { data } = await github.rest.repos.getContent({
+              ...repo, ref: CANDIDATE, path: 'server.json'
+            })
+            const bytes = Buffer.from(data.content, 'base64')
+            assert.equal(createHash('sha256').update(bytes).digest('hex'), MANIFEST)
+            const record = JSON.parse(bytes)
+            assert.equal(record.name, 'io.github.NellInc/saferagenticai-mcp')
+            assert.equal(record.version, VERSION)
+            const registry = 'https://registry.modelcontextprotocol.io'
+            const path = '/v0.1/servers/' + encodeURIComponent(record.name) + '/versions/'
+            async function request(route, body, token, allowMissing = false) {
+              const headers = { Accept: 'application/json', 'Cache-Control': 'no-cache' }
+              if (token) headers.Authorization = 'Bearer ' + token
+              if (body) headers['Content-Type'] = 'application/json'
+              const res = await fetch(registry + route, {
+                method: body ? 'POST' : 'GET', headers, body, redirect: 'error',
+                signal: AbortSignal.timeout(25000)
+              })
+              if (allowMissing && res.status === 404) return null
+              if (!res.ok) throw new Error('Registry request failed: HTTP ' + res.status)
+              return res.json()
+            }
+            function active(result) {
+              assert.deepEqual(result.server, record)
+              const meta = result._meta['io.modelcontextprotocol.registry/official']
+              assert.equal(meta.status, 'active')
+              assert.equal(meta.isLatest, true)
+            }
+            const previous = await request(path + 'latest')
+            const existing = await request(path + VERSION, null, null, true)
+            if (existing) {
+              active(existing)
+              active(previous)
+              core.info('Approved record is already active and latest.')
+              return
+            }
+            const expected = structuredClone(record)
+            expected.version = expected.packages[0].version = '0.4.7'
+            const before = previous._meta['io.modelcontextprotocol.registry/official']
+            assert.equal(before.status, 'active')
+            assert.equal(before.isLatest, true)
+            assert.deepEqual(previous.server, expected)
+            const main = await github.rest.repos.getBranch({ ...repo, branch: 'main' })
+            assert.equal(main.data.commit.sha, context.sha)
+            // Use the registry's native OIDC exchange without a token file.
+            const identity = await core.getIDToken(registry)
+            const auth = await request('/v0/auth/github-oidc', JSON.stringify({ oidc_token: identity }))
+            if (!auth.registry_token) throw new Error('Missing registry credential')
+            core.setSecret(auth.registry_token)
+            const published = await request('/v0/publish', bytes, auth.registry_token)
+            assert.deepEqual(published.server, record)
+            for (const delay of [0, 2000, 5000, 10000, 20000]) {
+              await new Promise(resolve => setTimeout(resolve, delay))
+              const exact = await request(path + VERSION, null, null, true)
+              const latest = await request(path + 'latest')
+              if (!exact || latest.server.version === expected.version) continue
+              active(exact)
+              active(latest)
+              core.info('Verified exact and latest Safer Agentic AI ' + VERSION)
+              return
+            }
+            throw new Error('Read back both official registry views before retrying.')

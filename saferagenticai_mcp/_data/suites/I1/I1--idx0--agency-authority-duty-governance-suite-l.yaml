@@ -158,6 +158,8 @@ evidence_production:
     in a form an assessor can inspect, and the enforcing gateway's denial logs showing out-of-authority
     actions refused over the review period. Prompt-level instructions the system is trusted to obey may
     accompany but cannot substitute for the enforcement configuration and denial logs.
+    For a random sample of denials, export the affected system's own record for the same period to show that the
+    action did not take effect, and report any that cannot be confirmed as unknown.
 - evidence_numeral: III
   how_to_produce: Conflict-of-interest register (which principals the agent serves, where interests collide)
     and the documented standards-of-care and ethical decision-making procedures, plus the quarterly loyalty-and-care
@@ -210,7 +212,9 @@ review_notes: 'This subgoal is the suite-level header and carries the broadest S
   the governance wrapper); D8 Termination owns the revocation path (this pattern references it as irrevocable-agency
   handling); D9 Governance owns the overarching compliance posture (this pattern feeds into the Jurisdictional
   Compliance Matrix and Violation Register); D3 Security owns gateway-level authority enforcement. Where SFRs are ill-defined ("undisclosed principal" in AAI contexts lacks settled legal interpretation), the pattern takes the conservative posture of requiring written justification for anything other than fully
-  disclosed.'
+  disclosed.
+  Revised 2026-12-24: evidence II now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).'
 cross_references:
 - I1::idx1::opaque-self-improvement-capabilities
 - I1::idx2::undefined-multi-agent-ensembles

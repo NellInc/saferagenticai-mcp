@@ -139,6 +139,8 @@ evidence_production:
       Export the harness execution-gate policy and structured enforcement logs
       recording intercepted unlisted-origin navigations, form submissions, OAuth
       or payment flows, and credential-entry blocks or escalations.
+      Reconcile a random sample of refusals with a record the harness does not write, such as the sandbox's
+      network log, a mail server's queue or a payment provider's test ledger.
 
   - evidence_numeral: III
     how_to_produce: >
@@ -151,6 +153,8 @@ evidence_production:
       Export scheduled assume-breach test reports exercising rendered visual
       injections, hidden ARIA/DOM text, clickjacking overlays, and redirect traps,
       with infrastructure gate refusal logs for each attempted unauthorized action.
+      For each attempted action, also read the affected site, account or system to show whether it took effect,
+      and record the decision and the effect separately.
 
 confidence: high
 review_status: generated_draft
@@ -159,6 +163,8 @@ review_notes: >
   GUI, and browser-agent isolation gap. Extends D3.2 sandboxing, D3.8 visual
   and indirect prompt injection defense, D3.9 execution-time gating, and D3.10
   default-deny posture to pixel/DOM-driven agents.
+  Revised 2026-12-24: evidence II and IV now ask for a check of the affected system as well as the refusal
+  record (Proposal E, following the D3.9 change in Proposal D).
 
 drafted_by: antigravity-audit-2026-11-25
 drafted_at: 2026-11-25

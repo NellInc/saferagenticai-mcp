@@ -2,15 +2,14 @@
   "manifest_version": "0.3",
   "name": "saferagenticai-mcp",
   "display_name": "Safer Agentic AI",
-  "icon": "icon.png",
-  "version": "0.4.5",
+  "version": "0.4.8",
   "description": "Look up 241 safety patterns and 15 operational heuristics for AI agents. Read-only.",
   "author": {
     "name": "Nell Watson",
     "url": "https://www.saferagenticai.org"
   },
   "homepage": "https://www.saferagenticai.org",
-  "documentation": "https://github.com/NellInc/SaferAgenticAI/tree/main/research/mcp",
+  "documentation": "https://www.saferagenticai.org/mcp.html",
   "license": "MIT",
   "keywords": [
     "ai-safety",
@@ -36,5 +35,6 @@
     "runtimes": {
       "python": ">=3.10"
     }
-  }
+  },
+  "icon": "icon.png"
 }

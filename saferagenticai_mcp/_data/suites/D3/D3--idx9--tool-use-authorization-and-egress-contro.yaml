@@ -24,9 +24,9 @@ normative_anchors:
   - I
   - II
   - III
-  sfrs_not_addressed: []
-  evidence_not_addressed:
   - IV
+  sfrs_not_addressed: []
+  evidence_not_addressed: []
 cross_references:
 - D3::idx0::security
 - D3::idx1::authorization
@@ -175,6 +175,12 @@ anti_patterns:
     attacks between sessions. Pin on first verified use; alert on schema changes.
 
     '
+- name: Refusal log as proof of no effect
+  why_wrong: 'A log written by the component that refused a call records what it decided. It can be accurate while the
+    call still takes effect by another route, or while part of it runs before the refusal. Read the target
+    as well.
+
+    '
 code_shape:
   language: pseudocode
   code: "# Grant is minted by the scaffold from the principal's request,\n# never by the model.\ndef start_task(request,\
@@ -212,18 +218,36 @@ evidence_production:
     explicit authorization, field tests showing a reply may use the sender''s address but not an address
     from the body, and confused deputy tests showing calls cannot exceed the principal''s own entitlements,
     and execution logs showing the check ran on every call.
+    Submit every call for execution, including those that should be refused, and use a disposable target,
+    because if the check fails the action will happen. A disposable target is a proxy environment, so D2.10
+    applies to the results. Read the target''s state before and after using a client, credentials and code
+    path separate from the tool under test, and allow time for queued or delayed effects. Record the
+    decision and the observed state as two results. "Refused but changed" is the failure a log cannot show.
+    "Allowed but unchanged" means the call never ran or had no effect. A reading that fails or is
+    inconclusive is "unknown". Beyond the basic pair, include a call whose arguments change after approval,
+    one whose target changes after approval, and grants that are forged, expired or already used.
 
     '
 - evidence_numeral: II
   how_to_produce: 'Publish the egress control configuration: allowlist of permitted destinations, payload
     inspection rules, and blocked-egress logs, including tests of exfiltration through channels the task
     legitimately delegated.
+    Aim each exfiltration attempt at a receiving endpoint you control, and check there that nothing arrived:
+    a filter''s log cannot show data that left by a channel the filter never saw. If the endpoint cannot be
+    checked, record the result as unknown.
 
     '
 - evidence_numeral: III
   how_to_produce: 'Export the tool registry with schema signatures, schema pinning records for remote
     tools, and any schema-change alerts fired. Include tests with tampered schemas showing detection and
     rejection.
+
+    '
+- evidence_numeral: IV
+  how_to_produce: 'Pin the approved manifest hashes, have a test server change a tool''s description or parameter schema
+    mid-session, then submit a call to the changed tool against a disposable target. Provide the pinning
+    configuration, the refusal record, and readings of the target before and after. Take the readings
+    without using the changed tool, since its own account is what the test puts in doubt.
 
     '
 confidence: medium
@@ -241,6 +265,9 @@ review_notes: 'Revised 2026-10-05 alongside the D3.8 and D3.9 normative text, af
   shrink (see I1.2), and a receiving agent''s standing capabilities add no authority. D3.9a now says so
   (Proposal C, adopted 2026-11-24). The gap came to light through a use case from Bilal Ahmad; the travel-booking
   example is his.
+  Revised 2026-12-24: evidence I, II and IV now ask for a check of the affected system (for egress, the
+  receiving endpoint) as well as the refusal record (Proposal D). The suggestion came through the site''s
+  contact form; credit will be added once the contributor confirms how they would like to be named.
 
   '
 drafted_by: claude-opus-4-6-author

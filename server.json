@@ -3,7 +3,7 @@
   "name": "io.github.NellInc/saferagenticai-mcp",
   "title": "Safer Agentic AI",
   "description": "Look up 241 safety patterns and 15 operational heuristics for AI agents. Read-only.",
-  "version": "0.4.5",
+  "version": "0.4.8",
   "websiteUrl": "https://www.saferagenticai.org/mcp.html",
   "icons": [
     {
@@ -22,7 +22,7 @@
     {
       "registryType": "pypi",
       "identifier": "saferagenticai-mcp",
-      "version": "0.4.5",
+      "version": "0.4.8",
       "transport": {
         "type": "stdio"
       }

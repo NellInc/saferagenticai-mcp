@@ -165,6 +165,8 @@ evidence_production:
       expiry conditions. Include the operator approval chain for each
       grant. Demonstrate that no agent was deployed with a default
       or inherited capability set.
+      Attempt a sample of capabilities that are not on the allowlist, against a disposable target, and read that
+      target before and after to show that nothing changed.
 
   - evidence_numeral: II
     how_to_produce: >
@@ -196,6 +198,8 @@ review_notes: >
   implementation of this posture). The "broad grants to reduce
   permission prompts" anti-pattern names a genuine ergonomic tension
   that organizations will face.
+  Revised 2026-12-24: evidence I now asks for a check of the affected system as well as the refusal record
+  (Proposal E, following the D3.9 change in Proposal D).
 
 drafted_by: claude-opus-4-6-author
 drafted_at: 2026-05-16
